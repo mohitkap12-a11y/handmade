@@ -1,4 +1,6 @@
-![Handmade logo: a lowercase h inside a stitched border](.claude-plugin/icon.png)
+<p align="center">
+  <img src=".claude-plugin/icon.png" alt="Handmade logo: a lowercase h inside a stitched border" width="96">
+</p>
 
 # Handmade
 
