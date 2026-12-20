@@ -36,6 +36,7 @@
   | `--ink` | `#1E1C19` | `#F2ECE0` | primary text (15.1:1 / 14.5:1) |
   | `--ink-2` | `#5A544B` | `#B8B0A2` | secondary text (6.6:1 / 7.9:1) |
   | `--rule` | `#D8D1C3` | `#3A3630` | hairlines |
+  | `--edge` | `#8C8477` | `#807769` | control outlines: buttons (3.3:1 / 3.5:1, meets the 3:1 rule for component boundaries) |
   | `--thread` | `#A84C2B` | `#E08A63` | the one accent: links, stitches, focus (5.0:1 / 6.5:1) |
   | `--bad` | `#9B2C2C` | `#F08A80` | "before" labels |
   | `--good` | `#2F6B45` | `#7FC79A` | "after" labels |

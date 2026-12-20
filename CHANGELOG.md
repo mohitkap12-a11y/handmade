@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+Website fixes from a Handmade review of the site itself:
+- Install command now sits in the first screen on 1280×720 laptops (smaller desktop h1, even hero columns, 18 px lede).
+- Button outlines meet 3:1 (new `--edge` token); Copy buttons have distinct names and announce the result; 44 px targets on touch screens.
+- Demo keeps keyboard focus when the Undo toast closes or the last item is deleted; the toast waits while focused or hovered and no longer covers a row.
+- Fraunces subset and trimmed to the weights and axes in use (271 KB → 88 KB); 64 px and 180 px icons instead of the 1024 px PNG.
+- Version and release date in the hero, `sitemap.xml`, OS-aware copy fallback, labelled terminal samples, a header on the 404 page.
+
 ## 1.0.0 — 2026-12-21
 First public release.
 - `handmade` master skill: core principles, the async action and destructive-action contracts, states and copy, accessibility, and anti-slop rules.

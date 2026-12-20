@@ -22,13 +22,28 @@
     });
   }
 
+  var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  var copyKey = isMac ? "⌘C" : "Ctrl+C";
+  var copyStatus = document.querySelector("[data-copy-status]");
+  function announce(text) {
+    if (!copyStatus) return;
+    copyStatus.textContent = "";
+    setTimeout(function () { copyStatus.textContent = text; }, 50);
+  }
+
   document.querySelectorAll("button.copy").forEach(function (btn) {
     var timer;
     btn.addEventListener("click", function () {
       clearTimeout(timer);
       copyText(btn.getAttribute("data-copy"))
-        .then(function () { btn.textContent = "Copied"; btn.dataset.state = "done"; })
-        .catch(function () { btn.textContent = "Press ⌘C"; btn.dataset.state = "failed"; selectCode(btn); })
+        .then(function () {
+          btn.textContent = "Copied"; btn.dataset.state = "done";
+          announce("Copied to clipboard.");
+        })
+        .catch(function () {
+          btn.textContent = "Press " + copyKey; btn.dataset.state = "failed"; selectCode(btn);
+          announce("Couldn’t copy automatically. The text is selected: press " + copyKey + ".");
+        })
         .finally(function () {
           timer = setTimeout(function () { btn.textContent = "Copy"; delete btn.dataset.state; }, 1500);
         });
@@ -53,7 +68,6 @@
     { id: 4, text: "apple.com/design", meta: "Safari · yesterday" }
   ];
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -110,6 +124,7 @@
       list.innerHTML = "";
       if (!items.length) {
         var empty = el("li", "empty", "No items left. Copy something and it appears here.");
+        empty.tabIndex = -1;
         list.appendChild(empty);
         return;
       }
@@ -120,8 +135,25 @@
       });
     }
 
-    function showToast(item) {
+    // The toast waits while someone is reading it or has focus in it.
+    var toastHold = false;
+    var toastDelay = 0;
+    function scheduleHide(ms) {
       clearTimeout(toastTimer);
+      toastDelay = ms;
+      if (!toastHold) toastTimer = setTimeout(hideToast, ms);
+    }
+    function hold(on) {
+      toastHold = on;
+      if (on) clearTimeout(toastTimer);
+      else if (!toast.hidden) toastTimer = setTimeout(hideToast, Math.min(toastDelay, 3000));
+    }
+    toast.addEventListener("mouseenter", function () { hold(true); });
+    toast.addEventListener("mouseleave", function () { hold(toast.contains(document.activeElement)); });
+    toast.addEventListener("focusin", function () { hold(true); });
+    toast.addEventListener("focusout", function (e) { if (!toast.contains(e.relatedTarget)) hold(false); });
+
+    function showToast(item) {
       toast.hidden = false;
       toast.innerHTML = "";
       var msg = el("span", null, "Deleted “" + truncate(item.text, 26) + "”");
@@ -130,9 +162,21 @@
       undo.addEventListener("click", function () { doUndo(true); });
       toast.appendChild(msg);
       toast.appendChild(undo);
-      toastTimer = setTimeout(hideToast, 6000);
+      scheduleHide(6000);
+      return undo;
     }
-    function hideToast() { toast.hidden = true; toast.innerHTML = ""; }
+    // Never let focus fall back to the top of the page: park it on the list.
+    function parkFocus() {
+      var target = list.querySelector(".is-selected button") || list.querySelector("button") || list.querySelector(".empty");
+      if (target) target.focus();
+    }
+    function hideToast() {
+      var hadFocus = toast.contains(document.activeElement);
+      toastHold = false;
+      toast.hidden = true;
+      toast.innerHTML = "";
+      if (hadFocus) parkFocus();
+    }
 
     function remove(id) {
       var index = items.findIndex(function (it) { return it.id === id; });
@@ -140,14 +184,15 @@
       var item = items[index];
       var node = list.querySelector('[data-id="' + id + '"]');
       var nextItem = items[index + 1] || items[index - 1];
+      var hadFocus = pane.contains(document.activeElement);
 
       function finish() {
         items.splice(index, 1);
         undoStack.push({ item: item, index: index });
         render(nextItem && nextItem.id);
+        var undoBtn = showToast(item);
         var focusBtn = nextItem && list.querySelector('[data-id="' + nextItem.id + '"] button');
-        if (focusBtn && pane.contains(document.activeElement)) focusBtn.focus();
-        showToast(item);
+        if (hadFocus) (focusBtn || undoBtn).focus();
       }
       if (node && !reduceMotion.matches) {
         node.querySelector("button").disabled = true;
@@ -163,13 +208,12 @@
       if (!last) return;
       items.splice(Math.min(last.index, items.length), 0, last.item);
       render(last.item.id);
-      hideToast();
-      toast.hidden = false;
-      toast.textContent = "Restored “" + truncate(last.item.text, 26) + "”";
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(hideToast, 2500);
       var btn = list.querySelector('[data-id="' + last.item.id + '"] button');
       if (btn && fromButton) btn.focus();
+      toast.innerHTML = "";
+      toast.hidden = false;
+      toast.textContent = "Restored “" + truncate(last.item.text, 26) + "”";
+      scheduleHide(2500);
     }
 
     list.addEventListener("click", function (e) {
