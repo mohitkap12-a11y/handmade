@@ -1,0 +1,33 @@
+{
+  "name": "handmade",
+  "displayName": "Handmade",
+  "version": "1.0.0",
+  "description": "UX that feels handmade, not generated. Anti-slop UX review and build guidance for macOS, iOS, Windows/Linux desktop, websites, web apps and CLI/TUI tools - with a fresh-eyes auditor agent, a verifier agent, a project DESIGN.md, a scanner and evals.",
+  "author": {
+    "name": "Mohit Kapoor",
+    "url": "https://github.com/mohitkap12-a11y"
+  },
+  "homepage": "https://github.com/mohitkap12-a11y/handmade",
+  "repository": "https://github.com/mohitkap12-a11y/handmade",
+  "license": "MIT",
+  "keywords": [
+    "ux",
+    "ui",
+    "design",
+    "anti-slop",
+    "accessibility",
+    "macos",
+    "swiftui",
+    "ios",
+    "web",
+    "cli",
+    "tui",
+    "electron",
+    "tauri",
+    "review"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/mohitkap12-a11y/handmade#readme",
+  "supportUrl": "https://github.com/mohitkap12-a11y/handmade/issues",
+  "privacyPolicyUrl": "https://github.com/mohitkap12-a11y/handmade/blob/main/PRIVACY.md"
+}

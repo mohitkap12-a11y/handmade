@@ -1,0 +1,15 @@
+{
+  "name": "handmade",
+  "description": "Handmade: UX that feels handmade, not generated. Anti-slop UX skills and agents for apps, websites and CLIs.",
+  "owner": {
+    "name": "Mohit Kapoor",
+    "url": "https://github.com/mohitkap12-a11y"
+  },
+  "plugins": [
+    {
+      "name": "handmade",
+      "source": "./",
+      "description": "UX that feels handmade, not generated. Anti-slop UX review and build guidance for every surface you ship."
+    }
+  ]
+}
