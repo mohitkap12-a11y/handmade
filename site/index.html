@@ -15,11 +15,13 @@
   <meta property="og:url" content="https://mohitkap12-a11y.github.io/handmade/">
   <meta property="og:image" content="https://mohitkap12-a11y.github.io/handmade/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icon-64.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Handmade","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mohit Kapoor"},"license":"https://opensource.org/licenses/MIT","url":"https://mohitkap12-a11y.github.io/handmade/"}
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Handmade","softwareVersion":"1.0.0","datePublished":"2026-12-21","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mohit Kapoor"},"license":"https://opensource.org/licenses/MIT","url":"https://mohitkap12-a11y.github.io/handmade/"}
   </script>
 </head>
 <body>
@@ -28,7 +30,7 @@
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="./" aria-label="Handmade home">
-        <img src="assets/icon.png" alt="" width="28" height="28">
+        <img src="assets/icon-64.png" alt="" width="28" height="28">
         <span>Handmade</span>
       </a>
       <nav aria-label="Primary">
@@ -55,10 +57,10 @@
           <div class="cmd" role="group" aria-labelledby="install-hero-label">
             <pre tabindex="0"><code><span class="prompt" aria-hidden="true">›</span> /plugin marketplace add mohitkap12-a11y/handmade
 <span class="prompt" aria-hidden="true">›</span> /plugin install handmade@handmade</code></pre>
-            <button class="copy" type="button" data-copy="/plugin marketplace add mohitkap12-a11y/handmade&#10;/plugin install handmade@handmade">Copy</button>
+            <button class="copy" type="button" aria-label="Copy install commands" data-copy="/plugin marketplace add mohitkap12-a11y/handmade&#10;/plugin install handmade@handmade">Copy</button>
           </div>
         </div>
-        <p class="meta">Free · MIT and CC&nbsp;BY&nbsp;4.0 · Works in Claude Code and Cowork, and in any agent that reads <code>SKILL.md</code> · <a href="https://github.com/mohitkap12-a11y/handmade">Read the source</a></p>
+        <p class="meta">Version 1.0.0, released Dec&nbsp;21, 2026 · <a href="https://github.com/mohitkap12-a11y/handmade/blob/main/CHANGELOG.md">Changelog</a><br>Free · MIT and CC&nbsp;BY&nbsp;4.0 · Works in Claude Code and Cowork, and in any agent that reads <code>SKILL.md</code> · <a href="https://github.com/mohitkap12-a11y/handmade">Read the source</a></p>
       </div>
 
       <figure class="demo stitched" aria-labelledby="demo-title">
@@ -129,7 +131,7 @@
         <div class="pair-grid">
           <div class="side">
             <p class="tag tag-bad">Before</p>
-<pre class="term" tabindex="0"><code>$ stash sync
+<pre class="term" tabindex="0" aria-label="Before: terminal output"><code>$ stash sync
 Oops! Something went wrong!
 Error: ENOENT: no such file or directory,
   open '/Users/sam/.config/stash/config.toml'
@@ -139,7 +141,7 @@ $ echo $?
           </div>
           <div class="side">
             <p class="tag tag-good">After</p>
-<pre class="term" tabindex="0"><code>$ stash sync
+<pre class="term" tabindex="0" aria-label="After: terminal output"><code>$ stash sync
 error: no config found at ~/.config/stash/config.toml
   Stash needs a config before it can sync.
   fix: run `stash init`, or pass --config &lt;path&gt;
@@ -277,26 +279,26 @@ $ echo $?
       </div>
       <div class="install-grid">
         <div>
-          <h3>Claude Code, in a session</h3>
+          <h3 id="install-session">Claude Code, in a session</h3>
           <div class="cmd">
-            <pre tabindex="0"><code>/plugin marketplace add mohitkap12-a11y/handmade
+            <pre tabindex="0" aria-labelledby="install-session"><code>/plugin marketplace add mohitkap12-a11y/handmade
 /plugin install handmade@handmade</code></pre>
-            <button class="copy" type="button" data-copy="/plugin marketplace add mohitkap12-a11y/handmade&#10;/plugin install handmade@handmade">Copy</button>
+            <button class="copy" type="button" aria-label="Copy session commands" data-copy="/plugin marketplace add mohitkap12-a11y/handmade&#10;/plugin install handmade@handmade">Copy</button>
           </div>
         </div>
         <div>
-          <h3>Claude Code, from your shell</h3>
+          <h3 id="install-shell">Claude Code, from your shell</h3>
           <div class="cmd">
-            <pre tabindex="0"><code>claude plugin marketplace add mohitkap12-a11y/handmade
+            <pre tabindex="0" aria-labelledby="install-shell"><code>claude plugin marketplace add mohitkap12-a11y/handmade
 claude plugin install handmade@handmade</code></pre>
-            <button class="copy" type="button" data-copy="claude plugin marketplace add mohitkap12-a11y/handmade&#10;claude plugin install handmade@handmade">Copy</button>
+            <button class="copy" type="button" aria-label="Copy shell commands" data-copy="claude plugin marketplace add mohitkap12-a11y/handmade&#10;claude plugin install handmade@handmade">Copy</button>
           </div>
         </div>
         <div>
-          <h3>Codex, Cursor, Gemini CLI and others</h3>
+          <h3 id="install-skills">Codex, Cursor, Gemini CLI and others</h3>
           <div class="cmd">
-            <pre tabindex="0"><code>npx skills add https://github.com/mohitkap12-a11y/handmade</code></pre>
-            <button class="copy" type="button" data-copy="npx skills add https://github.com/mohitkap12-a11y/handmade">Copy</button>
+            <pre tabindex="0" aria-labelledby="install-skills"><code>npx skills add https://github.com/mohitkap12-a11y/handmade</code></pre>
+            <button class="copy" type="button" aria-label="Copy npx command" data-copy="npx skills add https://github.com/mohitkap12-a11y/handmade">Copy</button>
           </div>
         </div>
       </div>
@@ -316,6 +318,7 @@ claude plugin install handmade@handmade</code></pre>
     </div>
   </footer>
 
+  <p class="sr-only" aria-live="polite" data-copy-status></p>
   <script src="assets/site.js" defer></script>
 </body>
 </html>
