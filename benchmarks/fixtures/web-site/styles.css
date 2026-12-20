@@ -1,0 +1,4 @@
+button:focus { outline: none; } /* seed: C12 */
+.muted { color: #9a9a9a; background: #ffffff; } /* seed: C12 */
+.container { width: 1400px; margin: 0 auto; } /* seed: W1 */
+.ok { color: #1a1a1a; background-color: #ffffff; }

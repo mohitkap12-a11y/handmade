@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handmade: UX rules and reviewers for coding agents</title>
+  <meta name="description" content="A Claude Code plugin that stops coding agents from shipping generic, janky UI. Rules, examples, a scanner and two reviewer agents for macOS, iOS, Windows, Linux, web and CLI work.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1E1C19" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://mohitkap12-a11y.github.io/handmade/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Handmade: UX that feels handmade, not generated">
+  <meta property="og:description" content="Rules, examples, a scanner and two reviewer agents that stop coding agents from shipping generic, janky UI.">
+  <meta property="og:url" content="https://mohitkap12-a11y.github.io/handmade/">
+  <meta property="og:image" content="https://mohitkap12-a11y.github.io/handmade/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Handmade","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mohit Kapoor"},"license":"https://opensource.org/licenses/MIT","url":"https://mohitkap12-a11y.github.io/handmade/"}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="Handmade home">
+        <img src="assets/icon.png" alt="" width="28" height="28">
+        <span>Handmade</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#commands">Commands</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="https://github.com/mohitkap12-a11y/handmade">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Claude Code plugin · open source</p>
+        <h1 id="hero-title">Your agent writes the UI. <em>Handmade</em> makes sure it doesn’t look like it.</h1>
+        <p class="lede">Rules, real examples, a scanner and two reviewer agents for macOS, iOS, Windows, Linux, web and CLI work. Handmade catches the hanging delete button, the purple gradient and the CLI that exits&nbsp;0 on failure, before your users do.</p>
+
+        <div class="install-block">
+          <p class="install-label" id="install-hero-label">Install in Claude Code</p>
+          <div class="cmd" role="group" aria-labelledby="install-hero-label">
+            <pre tabindex="0"><code><span class="prompt" aria-hidden="true">›</span> /plugin marketplace add mohitkap12-a11y/handmade
+<span class="prompt" aria-hidden="true">›</span> /plugin install handmade@handmade</code></pre>
+            <button class="copy" type="button" data-copy="/plugin marketplace add mohitkap12-a11y/handmade&#10;/plugin install handmade@handmade">Copy</button>
+          </div>
+        </div>
+        <p class="meta">Free · MIT and CC&nbsp;BY&nbsp;4.0 · Works in Claude Code and Cowork, and in any agent that reads <code>SKILL.md</code> · <a href="https://github.com/mohitkap12-a11y/handmade">Read the source</a></p>
+      </div>
+
+      <figure class="demo stitched" aria-labelledby="demo-title">
+        <figcaption>
+          <h2 id="demo-title" class="demo-title">Try it: delete a clipboard item</h2>
+          <p>Same feature, built twice. The left version followed no rules. The right one followed Handmade’s <a href="https://github.com/mohitkap12-a11y/handmade/blob/main/skills/handmade/references/core/interaction-feedback.md">async and undo contract</a>.</p>
+        </figcaption>
+        <div class="demo-panes">
+          <section class="pane" aria-labelledby="before-label" data-variant="before">
+            <h3 id="before-label" class="tag tag-bad">Without</h3>
+            <ul class="rows" data-list><li class="row"><span class="row-text">Invoice #4471<small>Mail · 2 min ago</small></span><button type="button" disabled>Delete</button></li><li class="row"><span class="row-text">git rebase -i HEAD~3<small>Terminal · 14 min ago</small></span><button type="button" disabled>Delete</button></li><li class="row"><span class="row-text">Thursday, 4:30 pm<small>Messages · 1 hr ago</small></span><button type="button" disabled>Delete</button></li><li class="row"><span class="row-text">apple.com/design<small>Safari · yesterday</small></span><button type="button" disabled>Delete</button></li></ul>
+            <p class="pane-status" aria-live="polite" data-status></p>
+          </section>
+          <section class="pane" aria-labelledby="after-label" data-variant="after">
+            <h3 id="after-label" class="tag tag-good">With Handmade</h3>
+            <ul class="rows" data-list><li class="row"><span class="row-text">Invoice #4471<small>Mail · 2 min ago</small></span><button type="button" disabled>Delete</button></li><li class="row"><span class="row-text">git rebase -i HEAD~3<small>Terminal · 14 min ago</small></span><button type="button" disabled>Delete</button></li><li class="row"><span class="row-text">Thursday, 4:30 pm<small>Messages · 1 hr ago</small></span><button type="button" disabled>Delete</button></li><li class="row"><span class="row-text">apple.com/design<small>Safari · yesterday</small></span><button type="button" disabled>Delete</button></li></ul>
+            <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+          </section>
+        </div>
+        <div class="demo-foot">
+          <button type="button" class="link-button" data-reset>Reset both lists</button>
+          <span class="hint">The undo shortcut is <kbd>⌘</kbd><kbd>Z</kbd> on Mac and <kbd>Ctrl</kbd><kbd>Z</kbd> elsewhere.</span>
+        </div>
+        <noscript><p class="noscript">The demo needs JavaScript. Everything else on this page works without it.</p></noscript>
+      </figure>
+    </section>
+
+    <hr class="stitch" aria-hidden="true">
+
+    <!-- What it catches -->
+    <section class="wrap section" aria-labelledby="catches-title">
+      <div class="section-head">
+        <h2 id="catches-title">What it catches</h2>
+        <p>Agents repeat the same mistakes. Here are three, with the output Handmade asks for instead.</p>
+      </div>
+
+      <article class="pair">
+        <header class="pair-head">
+          <h3>Landing page copy</h3>
+          <p>Rule <code>C15</code> and <code>W10</code>: no slop phrases, and never invent social proof.</p>
+        </header>
+        <div class="pair-grid">
+          <div class="side">
+            <p class="tag tag-bad">Before</p>
+            <!-- handmade-ignore: deliberate "before" example of slop copy -->
+            <blockquote class="copy-sample">
+              <p class="big">Supercharge your workflow with Stash</p> <!-- handmade-ignore: C15 -->
+              <p>Unlock seamless, AI-powered clipboard management. Trusted by 50,000+ developers.</p> <!-- handmade-ignore: C15,W10 -->
+              <p class="fake-buttons"><span>Get started</span> <span>Learn more</span></p>
+            </blockquote>
+          </div>
+          <div class="side">
+            <p class="tag tag-good">After</p>
+            <blockquote class="copy-sample">
+              <p class="big">Everything you copy, searchable in one keystroke.</p>
+              <p>Stash keeps your clipboard history on your Mac. Press <kbd>⌥</kbd><kbd>Space</kbd>, type two letters, paste.</p>
+              <p class="fake-buttons"><span class="primary">Download for macOS</span> Free · macOS 14+ · 6&nbsp;MB</p>
+            </blockquote>
+          </div>
+        </div>
+      </article>
+
+      <article class="pair">
+        <header class="pair-head">
+          <h3>CLI errors</h3>
+          <p>Rules <code>T1</code>, <code>T4</code> and <code>T6</code>: say what, why and how to fix it. Errors go to stderr, and the exit code is never 0 on failure.</p>
+        </header>
+        <div class="pair-grid">
+          <div class="side">
+            <p class="tag tag-bad">Before</p>
+<pre class="term" tabindex="0"><code>$ stash sync
+Oops! Something went wrong!
+Error: ENOENT: no such file or directory,
+  open '/Users/sam/.config/stash/config.toml'
+    at Object.openSync (node:fs:601:3)
+$ echo $?
+0</code></pre>
+          </div>
+          <div class="side">
+            <p class="tag tag-good">After</p>
+<pre class="term" tabindex="0"><code>$ stash sync
+error: no config found at ~/.config/stash/config.toml
+  Stash needs a config before it can sync.
+  fix: run `stash init`, or pass --config &lt;path&gt;
+$ echo $?
+1</code></pre>
+          </div>
+        </div>
+      </article>
+
+      <article class="pair">
+        <header class="pair-head">
+          <h3>Review reports that point at the line</h3>
+          <p>The <code>ux-auditor</code> agent reviews in a fresh context, so the session that wrote the code doesn’t grade itself.</p>
+        </header>
+<pre class="report" tabindex="0" aria-label="Example review report"><code><span class="sev sev-1">[P1]</span> Delete button hangs with no feedback  C5
+  Where: Sources/Items/ItemRow.swift:142 (delete())
+  User experiences: clicks Delete → nothing for ~1.5 s → row vanishes;
+                    failures are silent.
+  Fix: optimistic removal with animation, register undo (⌘Z),
+       restore + inline error on failure, block re-entry.
+
+<span class="sev sev-0">[P0]</span> Pricing card shows "Trusted by 50,000+ teams"  W10<!-- handmade-ignore: W10 -->
+  Where: site/pricing.html:31
+  Fix: remove, or replace with a number you can verify.</code></pre>
+      </article>
+    </section>
+
+    <hr class="stitch" aria-hidden="true">
+
+    <!-- How it works -->
+    <section class="wrap section" id="how" aria-labelledby="how-title">
+      <div class="section-head">
+        <h2 id="how-title">How it works</h2>
+        <p>Generic output mostly comes from having no stated direction. Handmade gives your project one, then separates building from reviewing.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Set a direction</h3>
+          <p><code>/handmade:ux-init</code> writes a <code>DESIGN.md</code> covering personality, the products you admire and what to borrow from them, color and type tokens with checked contrast, voice, and a glossary. <a href="https://github.com/mohitkap12-a11y/handmade/blob/main/DESIGN.md">See the one for this site</a>.</p>
+        </li>
+        <li>
+          <h3>Plan the feature</h3>
+          <p><code>/handmade:ux-spec</code> lists every action, its pending and failure states, undo or confirm, empty and error states, the keyboard path, and the final copy, before any code.</p>
+        </li>
+        <li>
+          <h3>Build as usual</h3>
+          <p>The <code>handmade</code> skill loads by itself when your agent touches UI, copy or CLI output, and reads only the guides for that surface.</p>
+        </li>
+        <li>
+          <h3>Check the diff</h3>
+          <p><code>/handmade:slop-check</code> reviews only the lines you changed, using the scanner plus a read-through.</p>
+        </li>
+        <li>
+          <h3>Review with fresh eyes, then fix</h3>
+          <p><code>/handmade:ux-audit</code> hands the review to <code>ux-auditor</code>, and with <code>--verify</code>, to <code>ux-verifier</code>, which runs the product and looks at it. <code>/handmade:ux-polish</code> fixes the issues you pick.</p>
+        </li>
+      </ol>
+    </section>
+
+    <hr class="stitch" aria-hidden="true">
+
+    <!-- Commands & agents -->
+    <section class="wrap section" id="commands" aria-labelledby="commands-title">
+      <div class="section-head">
+        <h2 id="commands-title">Commands and agents</h2>
+        <p>Everything is plain Markdown plus one standard-library Python script. Nothing runs unless you or your agent call it.</p>
+      </div>
+      <div class="table-scroll" role="region" aria-label="Commands and agents table" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Name</th><th scope="col">Run it with</th><th scope="col">What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>handmade</code></th><td>Loads automatically</td><td>Core rules, surface guides, examples and templates</td></tr>
+            <tr><th scope="row"><code>ux-init</code></th><td><code>/handmade:ux-init</code></td><td>Writes the project’s <code>DESIGN.md</code></td></tr>
+            <tr><th scope="row"><code>ux-spec</code></th><td><code>/handmade:ux-spec &lt;feature&gt;</code></td><td>Plans a feature’s UX, including the final copy</td></tr>
+            <tr><th scope="row"><code>slop-check</code></th><td><code>/handmade:slop-check</code></td><td>Checks only the lines you changed</td></tr>
+            <tr><th scope="row"><code>ux-audit</code></th><td><code>/handmade:ux-audit [--verify]</code></td><td>Full review, ranked P0 to P3, with <code>file:line</code></td></tr>
+            <tr><th scope="row"><code>ux-polish</code></th><td><code>/handmade:ux-polish C5 W4</code></td><td>Fixes the issues you pick, then verifies each one</td></tr>
+            <tr><th scope="row"><code>ux-auditor</code></th><td><code>@agent-handmade:ux-auditor</code></td><td>Read-only reviewer that didn’t write the code</td></tr>
+            <tr><th scope="row"><code>ux-verifier</code></th><td><code>@agent-handmade:ux-verifier</code></td><td>Runs the product: screenshots, axe, Lighthouse, piped and <code>NO_COLOR</code> runs</td></tr>
+            <tr><th scope="row"><code>ux_scan.py</code></th><td><code>python3 …/ux_scan.py . --diff main</code></td><td>48 heuristic rules; JSON output; CI gate with <code>--fail-on</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="stitch" aria-hidden="true">
+
+    <!-- Coverage -->
+    <section class="wrap section" aria-labelledby="covers-title">
+      <div class="section-head">
+        <h2 id="covers-title">What it covers</h2>
+      </div>
+      <dl class="covers">
+        <div><dt>macOS</dt><dd>Menus and standard shortcuts, menu bar apps, windows and full screen, Settings, SwiftUI for macOS 14+, Electron and Tauri without web habits</dd></div>
+        <div><dt>iOS and iPadOS</dt><dd>Dynamic Type, touch targets, navigation, permissions in context, haptics, iPad multitasking</dd></div>
+        <div><dt>Windows and Linux</dt><dd>Fluent and High Contrast, Snap Layouts, DPI; GNOME and KDE guidelines, Wayland, Flatpak</dd></div>
+        <div><dt>Web</dt><dd>Product sites, web apps and forms, docs sites, email, charts, Core Web Vitals</dd></div>
+        <div><dt>Terminal</dt><dd>Help text, stdout and stderr, exit codes, <code>NO_COLOR</code>, Windows consoles, TUIs that restore the terminal</dd></div>
+        <div><dt>Flows</dt><dd>Onboarding, fair paywalls and pricing, localization and right-to-left layouts</dd></div>
+      </dl>
+    </section>
+
+    <hr class="stitch" aria-hidden="true">
+
+    <!-- Numbers -->
+    <section class="wrap section" aria-labelledby="numbers-title">
+      <div class="section-head">
+        <h2 id="numbers-title">Numbers, honestly</h2>
+      </div>
+      <div class="numbers">
+        <div class="number">
+          <p class="figure">55 / 55</p>
+          <p>seeded issues found by the scanner, with no false positives, across SwiftUI, web, Electron, Go, Python, Rust and email fixtures.</p>
+          <p class="footnote">The fixtures were written alongside the rules, so treat this as a regression test, not a promise about your code.</p>
+        </div>
+        <div class="number">
+          <p class="figure">9 · 17 · 16</p>
+          <p>leads on three open-source repos: GitHub CLI (671 files), Maccy (120) and a Next.js template (150). Leads are prompts for review, not confirmed bugs.</p>
+        </div>
+        <div class="number">
+          <p class="figure">10 cases</p>
+          <p>in the <code>claude plugin eval</code> suite. Each case runs with and without the plugin, so you can measure what it adds on your own account.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="stitch" aria-hidden="true">
+
+    <!-- Install -->
+    <section class="wrap section" id="install" aria-labelledby="install-title">
+      <div class="section-head">
+        <h2 id="install-title">Install</h2>
+      </div>
+      <div class="install-grid">
+        <div>
+          <h3>Claude Code, in a session</h3>
+          <div class="cmd">
+            <pre tabindex="0"><code>/plugin marketplace add mohitkap12-a11y/handmade
+/plugin install handmade@handmade</code></pre>
+            <button class="copy" type="button" data-copy="/plugin marketplace add mohitkap12-a11y/handmade&#10;/plugin install handmade@handmade">Copy</button>
+          </div>
+        </div>
+        <div>
+          <h3>Claude Code, from your shell</h3>
+          <div class="cmd">
+            <pre tabindex="0"><code>claude plugin marketplace add mohitkap12-a11y/handmade
+claude plugin install handmade@handmade</code></pre>
+            <button class="copy" type="button" data-copy="claude plugin marketplace add mohitkap12-a11y/handmade&#10;claude plugin install handmade@handmade">Copy</button>
+          </div>
+        </div>
+        <div>
+          <h3>Codex, Cursor, Gemini CLI and others</h3>
+          <div class="cmd">
+            <pre tabindex="0"><code>npx skills add https://github.com/mohitkap12-a11y/handmade</code></pre>
+            <button class="copy" type="button" data-copy="npx skills add https://github.com/mohitkap12-a11y/handmade">Copy</button>
+          </div>
+        </div>
+      </div>
+      <p class="after-install">Then run <code>/handmade:ux-init</code> once per project, and build as usual. You need Claude Code (or any agent that supports skills), plus Python 3.8 or later for the optional scanner. The full reference is in the <a href="https://github.com/mohitkap12-a11y/handmade#readme">README</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>Made by Mohit Kapoor in Bengaluru. Code is MIT; guidance is CC&nbsp;BY&nbsp;4.0. This site has no analytics and sets no cookies.</p>
+      <ul>
+        <li><a href="https://github.com/mohitkap12-a11y/handmade">GitHub</a></li>
+        <li><a href="https://github.com/mohitkap12-a11y/handmade/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/mohitkap12-a11y/handmade/blob/main/PRIVACY.md">Privacy</a></li>
+        <li><a href="https://github.com/mohitkap12-a11y/handmade/issues">Report an issue</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>
