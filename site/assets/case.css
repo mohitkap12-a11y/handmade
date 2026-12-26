@@ -1,0 +1,67 @@
+/* Case study page. Tokens and base styles come from style.css. */
+.scores { display: flex; flex-wrap: wrap; gap: var(--s5) var(--s7); margin-bottom: 0; }
+.scores dt { font-size: 14px; color: var(--ink-2); }
+.scores dd { margin: 0; font-size: 14px; color: var(--ink-2); }
+.scores .figure { font-size: 64px; color: var(--ink); margin: var(--s1) 0; }
+.scores .figure.wait { font-size: 30px; line-height: 64px; color: var(--ink-2); font-style: italic; }
+.checkmap { margin: 0; }
+.checkmap figcaption p { color: var(--ink-2); font-size: 15px; margin-top: var(--s2); }
+.cm-group { margin-top: var(--s4); }
+.cm-group > p { font-size: 14px; color: var(--ink-2); margin-bottom: var(--s2); }
+.checkmap ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.checkmap li { width: 52px; height: 44px; border: 1px solid var(--edge); border-radius: var(--r-ctl); overflow: hidden; background: var(--card); }
+.checkmap li > a, .checkmap .cm-id { position: relative; display: block; height: 100%; font: 600 13px/42px var(--mono); text-align: center; color: inherit; }
+.checkmap a { text-decoration: underline; }
+.checkmap a:focus-visible { outline-offset: -4px; }
+/* Partial: the lower half is filled, so it reads without color */
+.checkmap .cm-partial { background: linear-gradient(var(--card) 50%, var(--rule) 50%); }
+.checkmap .cm-pass { background: var(--good-bg); border-color: var(--good); color: var(--good); }
+.checkmap .cm-fail { background: var(--bad); border-color: var(--bad); color: var(--paper); }
+.checkmap .cm-key { margin-top: var(--s5); }
+.checkmap .cm-key li { width: 84px; height: 32px; }
+.checkmap .cm-key .cm-id { font: 600 13px/30px var(--body); }
+.issue { scroll-margin-top: var(--s5); }
+.pair.issue + .pair.issue { margin-top: var(--s8); padding-top: var(--s7); border-top: 1px solid var(--rule); }
+.issue .pair-head { max-width: 46em; }
+.issue .pair-head h3 { font-size: 30px; }
+.issue .pair-head p { font-size: 17px; margin-top: var(--s2); }
+.gap { margin-top: var(--s5); }
+.also { margin-top: var(--s4); max-width: 46em; }
+.cap { font-size: 14px; color: var(--ink-2); margin-top: var(--s2); }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--r-ctl); }
+.shot img + img { margin-top: var(--s2); }
+.shot.stack img { max-width: 395px; }
+.shot-label { font-size: 14px; font-weight: 600; margin: var(--s3) 0 var(--s1); }
+.shot .frame { aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; background: var(--card); border: 1px solid var(--rule); border-radius: var(--r-card); color: var(--ink-2); font: 500 22px/1.2 var(--display); }
+.shot figcaption, .product figcaption { font-size: 14px; color: var(--ink-2); margin-top: var(--s2); }
+.product { margin-block: 0 var(--s8); max-width: 1040px; }
+.product img { display: block; border: 1px solid var(--rule); border-radius: var(--r-card); }
+.proof { margin: var(--s5) 0 0; border-top: 1px solid var(--rule); font-size: 15px; }
+.proof > div { display: grid; gap: var(--s1) var(--s5); padding-block: 10px; border-bottom: 1px solid var(--rule); }
+.proof dt { font-weight: 600; }
+.proof dd { margin: 0; color: var(--ink-2); }
+@media (min-width: 640px) { .proof > div { grid-template-columns: 170px 1fr; } }
+.sw { display: inline-block; font-size: 11.5px; padding: 3px 8px; border-radius: 4px; margin-right: 8px; border: 1px solid var(--rule); }
+.ba td { width: 36%; }
+.ba tbody th { white-space: normal; }
+.demo h4, .demo h5 { margin: 0; }
+.demo h4 { font-family: var(--display); font-weight: 560; line-height: 1.1; }
+.demo .pane h5.tag { margin: 0; }
+.demo .pane, .demo .pane[data-variant="after"] { padding-bottom: var(--s3); }
+.paused-slot { float: right; font-size: 13px; line-height: 22px; color: var(--ink-2); min-height: 22px; }
+.demo .rows { clear: both; }
+.demo .row { padding-inline: 4px; }
+.demo .row-text small { font-variant-numeric: tabular-nums; }
+.copy.run { order: 0; margin: 0; min-width: 88px; min-height: 36px; font-size: 14px; }
+.demo-foot .hint { flex: 1 1 280px; }
+.lists ul { margin: var(--s3) 0 0; padding-left: 1.1em; }
+.lists li + li { margin-top: var(--s2); }
+.numbers.two { grid-template-columns: minmax(0, 46em); }
+.cmd.one { max-width: 480px; }
+.site-header nav a[aria-current] { color: var(--ink); font-weight: 600; }
+@media (max-width: 640px) {
+  .ba td { width: auto; padding-block: 6px; }
+  .ba td::before { content: attr(data-l); display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+}
+@media (pointer: coarse) { .copy.run { min-height: 44px; } }
