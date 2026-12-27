@@ -6,7 +6,7 @@ The 82 rules in `ux_scan.py` 2.0.0, written by `python3 docs/build_site.py`. Eve
 
 | ID | Severity | Finding | Suggested fix |
 |---|---|---|---|
-| `W10` | P0 | Social-proof number — verify it is real and current | Remove unless verifiable; never fabricate users, teams, ratings or logos. |
+| `W10` | P0 | Social-proof number: verify it is real and current | Remove unless verifiable; never fabricate users, teams, ratings or logos. |
 | `A0` | P2 | Several AI-look tells on one page | Decide a direction first (design/direction.md), then fix the deepest tell, not the colour. |
 | `A17` | P2 | Content hidden until a script reveals it on scroll | Visible by default. Animate one thing, and only when scripting and motion are allowed. |
 | `A18` | P2 | Drawn window buttons around something that may not be a real screen | Show a real capture, or say plainly that it is an illustration. |
@@ -45,7 +45,7 @@ The 82 rules in `ux_scan.py` 2.0.0, written by `python3 docs/build_site.py`. Eve
 | `C12` | P1 | Focus outline removed with no :focus-visible replacement in file | Provide a visible :focus-visible style (2px ring with ≥3:1 contrast). |
 | `C12` | P1 | Text/background contrast below 4.5:1 | Darken/lighten text or background until ≥ 4.5:1 (3:1 for large text). |
 | `W1` | P1 | Zoom disabled in viewport meta | Remove user-scalable=no / maximum-scale=1. |
-| `W4` | P1 | Clickable div/span — not keyboard or screen-reader accessible | Use <button> for actions or <a href> for navigation. |
+| `W4` | P1 | Clickable div/span: not keyboard or screen-reader accessible | Use <button> for actions or <a href> for navigation. |
 | `W4` | P1 | <img> without alt | Add meaningful alt text, or alt="" for decorative images. |
 | `W5` | P1 | <input> without an associated label | Add a visible <label for> (or aria-label if a visible label is truly impossible). |
 | `AG1` | P2 | Rotating made-up status phrases while an AI works | Show what is really happening, from real events, or one quiet indicator. |
@@ -53,7 +53,7 @@ The 82 rules in `ux_scan.py` 2.0.0, written by `python3 docs/build_site.py`. Eve
 | `MO5` | P2 | Movement on the page and no reduced-motion rule anywhere *(whole project)* | Add @media (prefers-reduced-motion: reduce) that drops movement and keeps opacity. |
 | `MW1` | P2 | height: 100vh hides the bottom of the screen behind a phone's browser bar | Use 100svh for things that must fit, 100dvh for panels that follow the bar. |
 | `MW2` | P2 | Field text under 16 px makes iOS Safari zoom on focus | Set 16 px on phones. |
-| `W1` | P2 | Large fixed width — horizontal scroll on mobile | Use max-width with fluid width; test at 320 px. |
+| `W1` | P2 | Large fixed width: horizontal scroll on mobile | Use max-width with fluid width; test at 320 px. |
 | `W3` | P2 | <img> without width and height (layout shift) | Set width/height (or aspect-ratio) to reserve space; use modern formats and lazy-loading below the fold. |
 | `W4` | P2 | Heading level skipped | Go down one level at a time so the outline makes sense to a screen reader. |
 | `W6` | P2 | Link used as a button (href="#" / javascript:) | Use <button> for actions; <a href> only for navigation. |
@@ -77,15 +77,15 @@ The 82 rules in `ux_scan.py` 2.0.0, written by `python3 docs/build_site.py`. Eve
 | `C2` | P0 | Possible blocking I/O or wait on the main thread | Move to async Task / background; update UI on @MainActor. |
 | `C3` | P0 | Error swallowed on a (likely) user action | Catch the error, roll back optimistic state, show specific inline error with Retry. |
 | `MB1` | P0 | MenuBarExtra app with no Quit action anywhere *(whole project)* | Add a Quit button (⌘Q → NSApp.terminate(nil)) inside the menu/popover. |
-| `C11` | P1 | onTapGesture used — should this be a Button (keyboard, a11y, pressed state)? | Use Button with a plain style, or add accessibility traits + keyboard handling. |
+| `C11` | P1 | onTapGesture used: should this be a Button (keyboard, a11y, pressed state)? | Use Button with a plain style, or add accessibility traits + keyboard handling. |
 | `C12` | P1 | Icon-only button without accessibilityLabel or .help() | Use Label("Delete", systemImage:) or add .accessibilityLabel and .help(). |
-| `C5` | P1 | Button starts a Task — verify pending state, disabled re-entry and error UI | Disable while pending, inline ProgressView at the button, guard re-entry, surface errors. |
+| `C5` | P1 | Button starts a Task: verify pending state, disabled re-entry and error UI | Disable while pending, inline ProgressView at the button, guard re-entry, surface errors. |
 | `M14` | P1 | macOS/iOS 26 API used without an availability check in this file | Wrap in `if #available(macOS 26, *)` / iOS 26 with a system-material fallback. |
-| `M4` | P1 | Fixed width+height frame — clipping at other sizes/fonts | Use min/ideal/max frames, windowResizability(.contentMinSize), or let content size itself. |
+| `M4` | P1 | Fixed width+height frame: clipping at other sizes/fonts | Use min/ideal/max frames, windowResizability(.contentMinSize), or let content size itself. |
 | `M5` | P1 | macOS app with no Settings scene *(whole project)* | Add a `Settings { … }` scene so ⌘, works (skip if the app truly has no preferences). |
 | `C14` | P2 | Alert used for a success message | Show success inline or let the visible result be the confirmation; keep alerts for blocking issues. |
 | `M8` | P2 | Hard-coded color or font size | Use semantic colors (Color.primary/.secondary, asset colors) and text styles (.body, .headline). |
-| `M13` | P3 | High-frequency timer — idle CPU/battery cost | Prefer event-driven updates; if polling, use ≥ 0.5–1 s with tolerance and pause when hidden. |
+| `M13` | P3 | High-frequency timer: idle CPU/battery cost | Prefer event-driven updates; if polling, use ≥ 0.5–1 s with tolerance and pause when hidden. |
 
 ## Android
 
@@ -106,7 +106,7 @@ The 82 rules in `ux_scan.py` 2.0.0, written by `python3 docs/build_site.py`. Eve
 | `T4` | P1 | Error message printed to stdout | Print errors to stderr (fmt.Fprintln(os.Stderr…), eprintln!, console.error, print(file=sys.stderr)). |
 | `T11` | P2 | Path built by string concatenation | Use filepath.Join / pathlib / path.join / PathBuf for Windows-safe paths. |
 | `T5` | P2 | CLI shows progress/spinners but never checks for a TTY *(whole project)* | Disable spinners/progress and color when stdout/stderr is not a TTY or CI is set. |
-| `T9` | P2 | Raw ANSI escape codes — gate on TTY + NO_COLOR | Use a color library that honours NO_COLOR, or check isatty + NO_COLOR before emitting. |
+| `T9` | P2 | Raw ANSI escape codes: gate on TTY + NO_COLOR | Use a color library that honours NO_COLOR, or check isatty + NO_COLOR before emitting. |
 
 ## Terminal apps
 

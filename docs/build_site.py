@@ -127,17 +127,21 @@ MOMENTS = [("Decide", ["ux-init", "ux-direct", "ux-prototype"]), ("Plan and writ
 assert set(SAY) == set(SKILLS) == {c for _, cs in MOMENTS for c in cs}, "a skill is missing from the docs tables"
 
 
+def nob(t):
+    return re.sub(r"(--[a-z-]+)", r'<span class="nob">\1</span>', t)
+
+
 def commands():
-    out = []
+    waits = [f"<code>{n}</code>" for _, names in MOMENTS for n in names if "disable-model-invocation" in SKILLS[n]]
+    out = [f"<p>{' and '.join([', '.join(waits[:-1]), waits[-1]])} start only when you type the command. Claude can start the others when your request fits.</p>"]
     for moment, names in MOMENTS:
         rows = ""
         for n in names:
             say, does, changes = SAY[n]
             hint = SKILLS[n].get("argument-hint", "")
-            call = "Loads by itself" if n == "handmade" else f"<code>/handmade:{n}</code>" + (f"<br><span class=\"quiet\">{html.escape(hint)}</span>" if hint else "")
-            auto = "" if "disable-model-invocation" in SKILLS[n] else " Claude can also start it when your request fits." if n != "handmade" else ""
-            rows += f'<tr id="{n}"><th scope="row">{call}</th><td data-l="Say:">“{html.escape(say, quote=False)}”</td><td data-l="Does:">{does}.{auto}</td><td data-l="Changes:">{changes}</td></tr>'
-        out.append(f'<h2>{moment}</h2><table class="stack"><thead><tr><th scope="col">Command</th><th scope="col">Or say</th><th scope="col">What it does</th><th scope="col">What it changes</th></tr></thead><tbody>{rows}</tbody></table>')
+            call = "Loads by itself" if n == "handmade" else f"<code>/handmade:{n}</code>" + (f"<br><span class=\"args\">{nob(html.escape(hint))}</span>" if hint else "")
+            rows += f'<tr id="{n}"><th scope="row">{call}</th><td data-l="Say:">“{html.escape(say, quote=False)}”</td><td data-l="Does:">{does}.</td><td data-l="Changes:">{nob(changes)}</td></tr>'
+        out.append(f'<h2>{moment}</h2><table class="stack cmds"><thead><tr><th scope="col">Command</th><th scope="col">Or say</th><th scope="col">What it does</th><th scope="col">What it changes</th></tr></thead><tbody>{rows}</tbody></table>')
     return "".join(out)
 
 
