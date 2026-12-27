@@ -31,17 +31,6 @@ jobs:
           cat out-after.txt
           mv out-before.txt out-after.txt out/ || true
           exit $code
-      - name: TEMP measure references
-        if: always()
-        run: |
-          for u in https://clig.dev/ https://impeccable.style/demo https://en.wikipedia.org/wiki/Atkinson_Hyperlegible https://www.protoolreviews.com/tape-measure-markings-what-are-they-for/; do
-            n=$(echo $u | cut -d/ -f3); timeout 50 python3 skills/handmade/scripts/render_check.py "$u" --widths 390,1280 --theme light --out out/ref/$n --json > out/ref-$n.json || true
-            python3 - "$n" <<'P' || true
-          import json,sys
-          r=json.load(open(f'out/ref-{sys.argv[1]}.json')); print('REF',sys.argv[1],json.dumps(r['metrics'])[:900])
-          P
-          done
-          for d in out/ref/*; do cp $d/*-1280-light.png out/clicks/ref-$(basename $d).png || true; done
       - name: Press the buttons
         run: python3 docs/click_site.py --out out/clicks
       - name: Lighthouse, both versions
