@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handmade: the Claude Code plugin for interfaces</title>
+<meta name="description" content="Handmade helps your coding agent decide, make and check an interface from start to finish. A free, open source plugin for Claude Code.">
+<meta name="theme-color" content="#d5d1cb">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/national-park-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<noscript><style>.copy, .call { display: none }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#install-first">Skip to install</a>
+
+<!-- First screen. Everything on the picture is placed in frame pixels (--u), so it can't drift off the render. Scene: work/panel.py -->
+<main>
+<div class="lift" id="top">
+  <picture class="steel">
+    <source media="(max-width: 559px)" type="image/avif" srcset="img/panel-phone.avif" width="975" height="2500">
+    <source media="(max-width: 559px)" srcset="img/panel-phone.webp" width="975" height="2500">
+    <source type="image/avif" srcset="img/panel.avif">
+    <img src="img/panel.webp" width="2700" height="1290" fetchpriority="high" alt="A brushed steel lift panel with three buttons of the same kind. Open. Close. And drop, whose sign shows a lift car with a snapped cable.">
+  </picture>
+  <picture class="lit" aria-hidden="true">
+    <source media="(max-width: 559px)" srcset="img/drop-lit-phone.webp">
+    <img src="img/drop-lit.webp" width="378" height="378" alt="">
+  </picture>
+
+  <header class="bar">
+    <a class="name" href="#top" aria-label="Handmade, home">
+      <img src="img/mark.svg" width="32" height="32" alt="">
+      <span>Handmade</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="real-fixes.html">Real fixes</a>
+      <a href="docs/">Docs</a>
+      <a href="https://github.com/mohitkap12-a11y/handmade">GitHub</a>
+    </nav>
+  </header>
+
+  <button id="drop" type="button" aria-label="Drop"></button>
+
+  <div class="words">
+    <h1>The Claude Code plugin that catches this.</h1>
+    <p>Handmade helps your coding agent decide, make and check an interface from start to finish.</p>
+    <div class="order" id="install-first" tabindex="-1">
+      <pre><code>claude plugin marketplace add <span>mohitkap12-a11y/handmade</span>
+claude plugin install <span>handmade@handmade</span></code></pre>
+      <button class="copy" type="button" data-say="Both commands copied. Paste them in a terminal.">Copy</button>
+    </div>
+  </div>
+</div>
+
+<section class="real" id="real">
+  <h2 tabindex="-1">This one was in a real Mac app</h2>
+  <p>&ldquo;Remove This Mac&rdquo; sat beside &ldquo;Sign out&rdquo; and looked the same. One click deleted that Mac&rsquo;s keys. The app is MacPeek Remote, by the maker of Handmade. All its pictures here show sample data.</p>
+  <img src="img/account-before-1.webp" width="1290" height="488" loading="lazy" alt="Account settings with four buttons drawn alike. Remove This Mac is right beside Sign out." class="before">
+  <div class="then">
+    <div>
+      <h3>Now it asks first</h3>
+      <p>The question says what gets deleted and how to get back in.</p>
+    </div>
+    <img src="img/account-after-1.webp" width="1290" height="488" loading="lazy" alt="A question over the same settings: Remove this Mac from your account? This Mac's keys are deleted and it signs out. Buttons: Remove This Mac, and Cancel.">
+  </div>
+</section>
+
+<!-- Scene: work/guard.py. The same button from close by, at night. Lifting the guard is the real first step; DROP works only after it. -->
+<div class="guard" id="guard">
+  <picture class="shut">
+    <source media="(max-width: 559px)" type="image/avif" srcset="img/guard-phone.avif" width="900" height="1200">
+    <source media="(max-width: 559px)" srcset="img/guard-phone.webp" width="900" height="1200">
+    <source type="image/avif" srcset="img/guard.avif">
+    <img src="img/guard.webp" width="1920" height="1050" loading="lazy" alt="The DROP button again, now under a clear hinged guard screwed to the steel.">
+  </picture>
+  <picture class="up" aria-hidden="true">
+    <source media="(max-width: 559px)" type="image/avif" data-srcset="img/guard-open-phone.avif">
+    <source media="(max-width: 559px)" data-srcset="img/guard-open-phone.webp">
+    <source type="image/avif" data-srcset="img/guard-open.avif">
+    <img data-src="img/guard-open.webp" width="1920" height="1050" alt="">
+  </picture>
+  <button id="drop2" type="button" aria-label="Drop, under a guard" hidden></button>
+  <div class="guard-words">
+    <h2>On a lift panel, the same fix is a guard</h2>
+    <p>You have to lift it before you can press. The lift on this page is a render, made in Blender.</p>
+    <button class="key" id="lid" type="button" hidden>Lift the guard</button>
+  </div>
+</div>
+
+<section class="more" id="more">
+  <header>
+    <h2 tabindex="-1">Five more from the same app</h2>
+    <p>MacPeek Remote was already released: 20,000 lines of code. Handmade&rsquo;s review gave it 43 out of 100 on 40 checks, on December 21, 2026, before anything was fixed.</p>
+  </header>
+  <img class="app" src="img/macs-list.webp" srcset="img/macs-list-small.webp 1100w, img/macs-list.webp 2080w" sizes="(max-width: 559px) 720px, min(1400px, 93vw)" width="2080" height="1362" loading="lazy" alt="The whole MacPeek Remote window: five Macs in a list with their CPU, memory, disk and network.">
+
+  <article class="silent">
+    <div class="say">
+      <h3>An action failed and nothing on screen said so</h3>
+      <p>Now it says what went wrong and what to try.</p>
+    </div>
+    <figure class="a"><figcaption>Before</figcaption><img src="img/usehere-before-1.webp" width="920" height="285" loading="lazy" alt="A banner: MacPeek Remote is in use on Office iMac. No sign that anything failed."></figure>
+    <figure class="b"><figcaption>After</figcaption><img src="img/usehere-after-1.webp" width="920" height="285" loading="lazy" alt="The same banner, now with a warning in red: Could not reach MacPeek. Check your connection and try again."></figure>
+  </article>
+
+  <article class="moved">
+    <h3>The list moved as you clicked</h3>
+    <p>It was sorted by CPU and kept re-sorting under the pointer. Now the order holds while the pointer is on it, and the app says so. (The pointers here are drawn on.)</p>
+    <figure class="a"><figcaption>You aim at Studio Mac</figcaption><span class="ptr"><img src="img/list-before-2.webp" width="395" height="200" loading="lazy" alt="A list sorted by CPU. Studio Mac is in the top row."></span></figure>
+    <figure class="b"><figcaption>You open Build Mini</figcaption><span class="ptr"><img src="img/list-before-3.webp" width="395" height="200" loading="lazy" alt="The same list a moment later. Build Mini is now in the top row."></span></figure>
+    <figure class="c"><figcaption>After</figcaption><img src="img/list-after-1.webp" width="395" height="52" loading="lazy" alt="The toolbar above the list now says: Order paused."><img src="img/list-after-3.webp" width="395" height="200" loading="lazy" alt="The list, with its order held."></figure>
+  </article>
+</section>
+
+<section class="pale">
+  <div class="strips">
+    <figure><figcaption>Before, 2.87:1</figcaption><img src="img/text-before-1.webp" width="650" height="62" loading="lazy" alt="Column headings in pale grey: Mac, CPU, Memory."><img src="img/text-before-2.webp" width="650" height="56" loading="lazy" alt="Status line in pale grey: Local network, end-to-end encrypted."></figure>
+    <figure><figcaption>After, 4.57:1</figcaption><img src="img/text-after-1.webp" width="650" height="62" loading="lazy" alt="The same headings, darker."><img src="img/text-after-2.webp" width="650" height="56" loading="lazy" alt="The same status line, darker."></figure>
+  </div>
+  <div class="say">
+    <h3>Small grey text was too pale</h3>
+    <p>Small text needs a contrast of at least 4.5:1 against what&rsquo;s behind it. This is the app&rsquo;s light theme, Bento.</p>
+  </div>
+</section>
+
+<section class="more last">
+  <article class="undo">
+    <div class="say">
+      <h3>&ldquo;Restore defaults&rdquo; wiped every alert rule</h3>
+      <p>Undo was grey in the Edit menu. Now it brings the rules back.</p>
+    </div>
+    <figure class="a"><figcaption>Before</figcaption><img src="img/undo-before-1.webp" width="428" height="212" loading="lazy" alt="The Edit menu with Undo greyed out."></figure>
+    <figure class="b"><figcaption>After</figcaption><img src="img/undo-after-1.webp" width="428" height="212" loading="lazy" alt="The Edit menu with Undo Alert Rule Change available."></figure>
+  </article>
+  <article class="promise">
+    <figure class="a"><figcaption>Before</figcaption><img src="img/welcome-before-1.webp" width="850" height="430" loading="lazy" alt="The first screen. Live, every second: with 30 days of history. Further down, Free for up to 3 Macs: with 24 hours of history."></figure>
+    <div class="say">
+      <h3>The first screen promised 30 days of history</h3>
+      <p>The free plan keeps 24 hours, as the same screen says further down. Now the promise is only &ldquo;with history&rdquo;.</p>
+      <figure class="b"><figcaption>After</figcaption><img src="img/welcome-after-1.webp" width="850" height="430" loading="lazy" alt="The same line now reads: with history, alerts and remote Peeks."></figure>
+    </div>
+  </article>
+  <p class="on"><a href="real-fixes.html">See all six fixes in full</a></p>
+</section>
+
+<section class="how" id="how">
+  <div class="say-how">
+  <h2>How it works</h2>
+  <p class="big">You say what you&rsquo;re making. Handmade settles a direction and writes it down, makes the picture and the words, and builds every state. An agent that didn&rsquo;t build it reviews the result. You pick what gets fixed. When you correct something, the correction is saved as a dated rule.</p>
+  </div>
+
+  <div class="story">
+    <h3>Four home pages for Handmade were thrown away</h3>
+    <div>
+    <p>They were built with an earlier draft and passed every rule it had. The owner rejected all four as looking AI-made.</p>
+    <p>So the skill changed. It now asks for real references, one idea, one made picture, and a review by someone who sees only screenshots. Here is what the scanner says today about one of the four.</p>
+    </div>
+  </div>
+  <div class="scan" tabindex="0" role="region" aria-label="Scanner output, unedited"><pre><code><span class="l">handmade ux_scan 2.0.0 — /tmp/rejected-page</span><span class="l">Surfaces: web · files scanned: 1</span><span class="l">Leads: P2 3 · P3 1</span><span class="l e">
+</span><span class="l g">== P2 ==</span><span class="l f">[A0] index.html:1 — Several AI-look tells on one page: A3, A4, A21</span><span class="l i">      fix: Decide a direction first (design/direction.md), then fix the deepest tell, not the colour.</span><span class="l i">      code: Small label above a heading; One word of a headline set apart; Default page skeleton, with nothing made on it</span><span class="l f">[W6] index.html:63 — Link used as a button (href="#" / javascript:)</span><span class="l i">      fix: Use &lt;button&gt; for actions; &lt;a href&gt; only for navigation.</span><span class="l i">      code: &lt;a class="brand" href="#"</span><span class="l f">[C15] index.html:85 — Generic AI-slop phrase</span><span class="l i">      fix: Replace with a specific capability + concrete detail (see core/anti-slop.md).</span><span class="l i">      code: Supercharge</span><span class="l e">
+</span><span class="l g">== P3 ==</span><span class="l f">[A21] index.html:65 — Default page skeleton, with nothing made on it</span><span class="l i">      fix: Fine for docs, plain documents and work screens. Otherwise make one thing that carries the first screen (design/making.md).</span><span class="l i">      code: no picture on a page of 3 sections</span><span class="l e">
+</span><span class="l">Leads only (max 25 per rule). Confirm each, then walk references/review-checklist.md.</span><span class="l">Suppress a confirmed false positive with a `handmade-ignore: &lt;ID&gt;` comment.</span></code></pre></div>
+</section>
+
+<!-- Scene: work/lamps.py. One lamp for each sample page, lit where the scanner flagged it. -->
+<section class="counts" aria-label="What was measured">
+  <picture>
+    <source media="(max-width: 799px)" type="image/avif" srcset="img/lamps-phone.avif" width="1000" height="897">
+    <source media="(max-width: 799px)" srcset="img/lamps-phone.webp" width="1000" height="897">
+    <source type="image/avif" srcset="img/lamps.avif">
+    <img src="img/lamps.webp" width="2400" height="450" loading="lazy" alt="Two groups of small lamps on a black panel. In the first, 24 of 33 are lit. In the second, none of 85.">
+  </picture>
+  <p class="n1">33 samples with the AI look. The scanner flagged 24, up from 5 with version 1.</p>
+  <p class="n2">85 samples made by people. It called none of them AI-made.</p>
+  <div class="method">
+    <div>
+      <p>These samples were kept aside and never used to write the rules. This was the first run on them.</p>
+      <p>The scanner also finds all 90 problems planted in its own test files, with no false alarms. That shows it still works. It doesn&rsquo;t promise anything about your code.</p>
+    </div>
+    <p>A second script opens the finished page in your own browser and measures it at 320, 390, 768 and 1280 pixels, in light and dark.</p>
+    <p>Three test pages made with the new version were mixed with real sites and shown to reviewers who saw only pictures. In the second round, every reviewer said a person had made two of them. The third, a photo app, left two of its three reviewers unsure.</p>
+  </div>
+</section>
+
+<!-- Scene: work/board.py prints where every slat is. The words sit on them in the same units. -->
+<section class="scene commands" id="commands">
+  <picture class="scene-pic">
+    <source media="(max-width: 999px)" type="image/avif" srcset="img/board-phone.avif" width="1260" height="2485">
+    <source media="(max-width: 999px)" srcset="img/board-phone.webp" width="1260" height="2485">
+    <source type="image/avif" srcset="img/board.avif">
+    <img src="img/board.webp" width="2400" height="1262" loading="lazy" alt="">
+  </picture>
+  <div class="top">
+    <h2>15 commands</h2>
+    <p>Each starts with <code>/handmade:</code> in Claude Code. You can also ask in plain words, like &ldquo;check what you just changed&rdquo;.</p>
+  </div>
+  <div class="slats">
+    <section>
+      <h3>Decide</h3>
+      <dl>
+        <div><dt><code>ux-init</code></dt><dd>Writes your design decisions into DESIGN.md</dd></div>
+        <div><dt><code>ux-direct</code></dt><dd>Works out what it should look like</dd></div>
+        <div><dt><code>ux-page</code></dt><dd>One finished page around one made picture</dd></div>
+        <div><dt><code>ux-prototype</code></dt><dd>Working versions to choose from</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h3>Plan and write</h3>
+      <dl>
+        <div><dt><code>ux-spec</code></dt><dd>Every action, state and failure, before any code</dd></div>
+        <div><dt><code>ux-copy</code></dt><dd>The words</dd></div>
+        <div><dt><code>ux-system</code></dt><dd>Design tokens and components</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h3>Check</h3>
+      <dl>
+        <div><dt><code>slop-check</code></dt><dd>Only what you just changed</dd></div>
+        <div><dt><code>ux-audit</code></dt><dd>A full review with fresh eyes. Changes nothing</dd></div>
+        <div><dt><code>ux-stress</code></dt><dd>Your screen with worst-case data in it</dd></div>
+        <div><dt><code>ux-motion</code></dt><dd>The animation</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h3>Improve</h3>
+      <dl>
+        <div><dt><code>ux-polish</code></dt><dd>Fixes the issues you pick</dd></div>
+        <div><dt><code>ux-tune</code></dt><dd>One quality, up or down</dd></div>
+        <div><dt><code>ux-redesign</code></dt><dd>A new design. Nothing that works goes missing</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h3>Remember</h3>
+      <dl>
+        <div><dt><code>ux-learn</code></dt><dd>Turns your correction into a dated rule</dd></div>
+      </dl>
+    </section>
+  </div>
+</section>
+
+<!-- Scene: work/landing.py. The lit button is a real one: it copies the two commands. -->
+<section class="scene install" id="install">
+  <picture class="scene-pic">
+    <source media="(max-width: 999px)" type="image/avif" srcset="img/landing-phone.avif" width="1260" height="910">
+    <source media="(max-width: 999px)" srcset="img/landing-phone.webp" width="1260" height="910">
+    <source type="image/avif" srcset="img/landing.avif">
+    <img src="img/landing.webp" width="2400" height="1075" loading="lazy" alt="A lift landing at night: a steel call plate with one lit button, beside the doors.">
+  </picture>
+  <button class="call" type="button" data-copy="#session" data-say="Both commands copied. Paste them in Claude Code." aria-label="Copy both commands for Claude Code"><span>Copy</span><small>for Claude Code</small></button>
+  <div class="cmds">
+    <h2>Install it</h2>
+    <h3>In Claude Code</h3>
+    <div class="order"><pre><code id="session">/plugin marketplace add <span>mohitkap12-a11y/handmade</span>
+/plugin install <span>handmade@handmade</span></code></pre></div>
+    <p>Then run <code>/handmade:ux-audit</code> on something you&rsquo;ve already made. It changes nothing.</p>
+    <h3>In Codex, Cursor, Gemini CLI and others</h3>
+    <div class="order"><pre><code>npx skills add <span>https://github.com/mohitkap12-a11y/handmade</span></code></pre>
+      <button class="copy" type="button" data-say="Command copied. Paste it in a terminal.">Copy</button></div>
+    <p>The guides work there. The slash commands are for Claude Code.</p>
+    <p class="needs">Free and open source. The scripts need Python 3.8 or later and nothing else. Only the photo studio needs Blender.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- Scene: work/plate.py -->
+<footer class="scene maker">
+  <picture class="scene-pic">
+    <source media="(max-width: 999px)" type="image/avif" srcset="img/plate-phone.avif" width="1260" height="1225">
+    <source media="(max-width: 999px)" srcset="img/plate-phone.webp" width="1260" height="1225">
+    <source type="image/avif" srcset="img/plate.avif">
+    <img src="img/plate.webp" width="2400" height="650" loading="lazy" alt="">
+  </picture>
+  <div class="fields">
+    <p class="who"><img src="img/mark.svg" width="44" height="44" alt=""><b>Handmade</b><span>A plugin for Claude Code</span></p>
+    <p class="ver">Version<b>2.0.0</b></p>
+    <p class="lic">Code<b>MIT</b></p>
+    <p class="gui">Guidance<b>CC BY 4.0</b></p>
+    <p class="by">Made by Mohit Kapoor in Bengaluru.</p>
+    <p class="no">No analytics, no cookies.</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/mohitkap12-a11y/handmade">GitHub</a>
+      <a href="docs/">Docs</a>
+      <a href="https://github.com/mohitkap12-a11y/handmade/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="https://github.com/mohitkap12-a11y/handmade/blob/main/PRIVACY.md">Privacy</a>
+      <a href="https://github.com/mohitkap12-a11y/handmade/issues">Report a problem</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="sr" role="status" id="say"></p>
+<script src="site.js"></script>
+</body>
+</html>
