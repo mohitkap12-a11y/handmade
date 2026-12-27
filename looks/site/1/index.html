@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Look 1: two versions of one page</title><meta name="description" content="Handmade homepage, look 1"><link rel="icon" href="../f/icon.png">
+<style>
+@font-face{font-family:Schib;src:url(../f/schibsted.woff2);font-weight:400 900;font-display:swap}
+@font-face{font-family:Famil;src:url(../f/familjen.woff2);font-weight:400 700;font-display:swap}
+*{box-sizing:border-box}body,h1,h2,h3,p,ul,ol,figure,pre,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+:root{--ink:#11161C;--quiet:#535C66;--line:#D9DEE3;--blue:#1238C8}
+body{background:#fff;color:var(--ink);font:400 18px/1.55 Schib,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+.w{width:min(1200px,100% - 48px);margin-inline:auto}
+header .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:24px;padding-block:14px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:20px;text-decoration:none;min-height:44px}
+nav ul{display:flex;gap:24px;flex-wrap:wrap}nav a{display:inline-flex;min-height:44px;align-items:center;font-size:16px;text-decoration:none}nav a:hover{text-decoration:underline}
+.top{display:grid;gap:20px 64px;padding-block:36px 32px}
+h1{font-size:clamp(40px,5.6vw,76px);line-height:1;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+.top p{font-size:19px;color:var(--quiet);max-width:32em;line-height:1.5}
+.cmd{display:flex;border:1px solid #868F99;border-radius:8px;overflow:hidden;margin-top:18px}
+.cmd code{flex:1;min-width:0;padding:12px 16px;font:15px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.cmd button{font:700 16px Schib,sans-serif;color:#fff;background:var(--blue);border:0;min-width:92px;cursor:pointer}.cmd button:hover{background:#0B2693}
+@media(min-width:960px){.top{grid-template-columns:1.12fr 1fr;align-items:end}}
+/* the page, twice */
+.cmp{position:relative;overflow:hidden;border-block:1px solid var(--line);--x:50%}
+.cmp>.pg{grid-area:1/1;min-width:0}.cmp .stackd{display:grid}
+.stackd>.pg{grid-area:1/1;min-width:0}
+.old{background:#F6F1E7;color:#2B2520;font-family:Georgia,"Times New Roman",serif}
+.new{background:#0E3B43;color:#F4FAFA;font-family:Famil,sans-serif;clip-path:inset(0 0 0 var(--x))}
+.pg>div{width:min(1200px,100% - 48px);margin-inline:auto;padding-block:56px;height:100%}
+.old .eye{font:12px/1 system-ui;letter-spacing:.16em;text-transform:uppercase;color:#8A5A44}
+.old h2{font-weight:400;font-size:clamp(34px,4.4vw,60px);line-height:1.08;margin-top:18px;letter-spacing:-.01em}.old h2 i{color:#B4532F}
+.old .l{font:17px/1.6 system-ui;color:#6B6056;margin-top:14px;max-width:26em}
+.old .pill{display:inline-block;margin-top:22px;background:#2B2520;color:#F6F1E7;border-radius:99px;padding:12px 24px;font:15px system-ui}
+.old .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;font:15px/1.4 system-ui;color:#6B6056}
+.old .tri li{background:#FFFCF5;border:1px solid #E5DBC9;border-radius:16px;padding:18px}.old .tri b{display:block;font:20px Georgia,serif;color:#2B2520;margin-bottom:4px}
+.new>div{position:relative}
+.new .where{font-size:18px;font-weight:600}
+.new h2{font-weight:700;font-size:clamp(38px,5.6vw,80px);line-height:.95;letter-spacing:-.035em;margin-top:14px;max-width:9.5em}
+.new .cols{display:grid;gap:24px 56px;margin-top:32px;align-items:start}
+.new .price li{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #4C7A81;padding:9px 0;font-size:19px}
+.new .price b{font-variant-numeric:tabular-nums}
+.new .slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.new .slots span{background:#FFB931;color:#1B1500;font-weight:700;font-size:18px;padding:10px 14px;border-radius:4px}
+.new svg{position:absolute;right:-60px;top:-40px;width:560px;opacity:.34;pointer-events:none}
+@media(min-width:900px){.new .cols{grid-template-columns:400px 330px}}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.bar{position:absolute;inset-block:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.bar b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:var(--ink);border-radius:8px;padding:10px 14px;font:700 15px/1.2 Schib,sans-serif;white-space:nowrap;border:1px solid #868F99}
+.cmp input:focus-visible~.bar b{outline:3px solid var(--blue);outline-offset:3px}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:12px;font-size:16px;color:var(--quiet)}
+/* rows of pairs */
+.pairs{padding-block:72px}
+.pairs h2.t{font-size:clamp(30px,3.8vw,48px);line-height:1.05;letter-spacing:-.03em;font-weight:800;max-width:15em}
+.row{display:grid;gap:12px 0;margin-top:44px}
+.row h3{font-size:22px;font-weight:800;letter-spacing:-.01em}.row .why{color:var(--quiet);max-width:34em}
+.row .two{display:grid;margin-top:8px}
+.a,.b{padding:24px;min-width:0}.a{background:#EEF0F2}.b{background:#0E3B43;color:#F4FAFA}
+.k{font-size:15px;font-weight:700;margin-bottom:12px}.a .k{color:#535C66}.b .k{color:#BFE0E0}
+.two pre{font:15px/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.two .big{font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.015em}
+.li{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;color:var(--ink);padding:10px 14px;border-radius:6px}.li button,.un button{font:700 15px Schib,sans-serif;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid #868F99;background:#fff;color:var(--ink);cursor:pointer}
+.un{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#11161C;color:#fff;padding:10px 14px;border-radius:6px}
+@media(min-width:820px){.row .two{grid-template-columns:1fr 1fr}.row .hd{display:grid;grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><div class="w"><a class="brand" href="#"><img src="../f/icon.png" width="30" height="30" alt="">Handmade</a><nav aria-label="Main"><ul><li><a href="#">Docs</a></li><li><a href="#">Commands</a></li><li><a href="#">Real fixes</a></li><li><a href="#">GitHub</a></li></ul></nav></div></header>
+<main>
+<div class="w top"><h1>The difference between generated and designed</h1>
+<div><p>Handmade is a free plugin that gives your coding agent a designer’s rules, and a reviewer that didn’t write the code. Drag across the page to see what changes.</p>
+<div class="cmd"><code>/plugin marketplace add mohitkap12-a11y/handmade<br>/plugin install handmade@handmade</code><button type="button">Copy</button></div></div></div>
+<figure><div class="cmp" id="c"><div class="stackd">
+<div class="pg old" data-handmade-ignore="the bad half of the comparison"><div><p class="eye">Repair, reimagined</p><h2>Your bike,<br><i>quietly</i> restored</h2><p class="l">No jargon. No fuss. Just the joy of riding.</p><span class="pill">Get started</span><ul class="tri"><li><b>Expert care</b>We love what we do</li><li><b>Fast service</b>Back on the road</li><li><b>Fair prices</b>Always honest</li></ul></div></div>
+<div class="pg new"><div><svg viewBox="0 0 400 400" aria-hidden="true" id="wheel"></svg><p class="where">Leith Bike Repair, 14 Dock Street</p><h2>In today, home on Friday</h2><div class="cols"><ul class="price"><li>Puncture, while you wait <b>£12</b></li><li>Brakes, per wheel <b>£18</b></li><li>Full service <b>£65</b></li></ul><div><p>We ring before anything costs more than the quote. Next free times:</p><p class="slots"><span>Tue 9:00</span><span>Tue 14:30</span><span>Wed 8:30</span></p></div></div></div></div>
+</div><input type="range" min="0" max="100" value="50" aria-label="Compare the two pages. Left shows the generated page, right shows the designed one"><span class="bar" aria-hidden="true"><b>Drag</b></span></div>
+<figcaption class="w cap"><span>Left: what agents tend to make.</span><span>Right: with Handmade’s rules. The shop is invented.</span></figcaption></figure>
+<section class="w pairs"><h2 class="t">It holds up when you use it, too</h2>
+<div class="row"><div class="hd"><h3>Deleting something</h3><p class="why">Press both. One hangs and forgets. One answers, and lets you change your mind.</p></div><div class="two"><div class="a"><p class="k">Generated</p><div class="li" id="d1"><span>Invoice #4471</span><button type="button">Delete</button></div></div><div class="b"><p class="k">With Handmade</p><div class="li" id="d2"><span>Invoice #4471</span><button type="button">Delete</button></div></div></div></div>
+<div class="row"><div class="hd"><h3>A command that fails</h3><p class="why">What went wrong, why, and what to type next. And it never exits 0.</p></div><div class="two"><div class="a"><p class="k">Generated</p><pre>$ stash sync
+Oops! Something went wrong!
+Error: ENOENT: no such file or directory
+$ echo $?
+0</pre></div><div class="b"><p class="k">With Handmade</p><pre>$ stash sync
+error: no config found at ~/.config/stash
+  Stash needs a config before it can sync.
+  fix: run `stash init`
+$ echo $?
+1</pre></div></div></div>
+<div class="row"><div class="hd"><h3>A headline</h3><p class="why">Say what it does. Leave out what nobody can check.</p></div><div class="two"><div class="a"><p class="k">Generated</p><p class="big">Supercharge your workflow with seamless clipboard management</p></div><div class="b"><p class="k">With Handmade</p><p class="big">Everything you copy, searchable in one keystroke</p></div></div></div>
+</section></main>
+<script>
+(function(){var c=document.getElementById('c'),r=c.querySelector('input');r.addEventListener('input',function(){c.style.setProperty('--x',r.value+'%')});
+if(matchMedia('(max-width:640px)').matches){r.value=42;c.style.setProperty('--x','42%')}
+var s='<g fill="none" stroke="#9FD0D2"><circle cx="200" cy="200" r="190" stroke-width="10"/><circle cx="200" cy="200" r="174" stroke-width="2"/><circle cx="200" cy="200" r="16" stroke-width="6"/>';for(var i=0;i<32;i++){var a=i*Math.PI/16,o=(i%2?1:-1)*1.15;s+='<path stroke-width="1.6" d="M'+(200+16*Math.cos(a+o))+' '+(200+16*Math.sin(a+o))+'L'+(200+174*Math.cos(a))+' '+(200+174*Math.sin(a))+'"/>'}document.getElementById('wheel').innerHTML=s+'</g>';
+var d1=document.getElementById('d1'),d2=document.getElementById('d2');d1.querySelector('button').onclick=function(){setTimeout(function(){d1.style.visibility='hidden'},1500)};
+var h=d2.innerHTML;(function on(){d2.className='li';d2.innerHTML=h;d2.querySelector('button').onclick=function(){d2.className='un';d2.innerHTML='<span role="status">Deleted “Invoice #4471”</span><button type="button">Undo</button>';d2.querySelector('button').onclick=on;d2.querySelector('button').focus()}})()})();
+</script></body></html>
