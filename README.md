@@ -150,7 +150,7 @@ Nothing by itself. There are no hooks, no servers and no telemetry. The scanner 
 
 The first line only shows that nothing broke, because the problems were planted along with the rules. [How each test was run, and its limits](benchmarks/RESULTS.md).
 
-There are <!--n:evals-->10<!--/n--> cases for `claude plugin eval .`, which compares the agent with and without the plugin. They use your own Claude usage, and no results are published yet.
+There are <!--n:evals-->15<!--/n--> cases for `claude plugin eval .`, which compares the agent with and without the plugin. They use your own Claude usage, and no results are published yet.
 
 ## Common questions
 

@@ -1,83 +1,97 @@
-# DESIGN.md — Handmade
+# DESIGN.md: Handmade
 
-> How Handmade's own surfaces (website, README, CLI output, reports) look, sound and behave. This file was written with `/handmade:ux-init`. It doubles as a real example of the template.
+> How Handmade's own surfaces look, sound and behave: website, README, scanner output, reports. Written with `/handmade:ux-init` and `/handmade:ux-direct`. It is also a real example of the template.
 
 ## 1. Product
-- **What it is:** a Claude Code plugin (skills, two subagents, a scanner and evals) that makes coding agents design and review UX like a careful product designer.
-- **Who uses it, and in what moment:** solo developers and small teams who ship apps, sites and CLIs with coding agents. They meet the website once while deciding to install, and the README while installing. Later they see reports and scanner output while working, in 10–30 second glances.
-- **The job it does better than anything else:** turning "make it not look AI-made" into specific, checkable rules plus a reviewer that didn't write the code.
-- **Surfaces:** website (GitHub Pages), README, scanner CLI output, review reports in the terminal.
-- **Platforms & minimums:** evergreen browsers; the site works without JavaScript (JS only adds the demo and copy buttons); Python 3.8+ for the scanner.
+- **What it is:** a design plugin for coding agents. Skills, two reviewer agents, a source scanner and a page check.
+- **Who uses it, and in what moment:** developers who ship apps, sites and command-line tools with an agent. They meet the website once, on a phone or between two terminal windows, while deciding whether to install. Later they come back to the docs for one command.
+- **The job it does better than anything else:** turns "make it not look AI-made" into things you can check, and hands the check to someone who didn't write the code.
+- **Kind of page:** the home page sells, the docs are for reading, the reports are a tool.
+- **Platforms and minimums:** evergreen browsers. Everything reads without JavaScript. Python 3.8 or later for the scripts.
 
 ## 2. Personality
-- **Is:** precise, calm, crafted
-- **Is not:** loud, salesy, cute
-- **If it were a physical object:** a well-made canvas tool roll: stitched edges, everything in its place, a little warmth.
+- **Is:** exact, plain, friendly
+- **Is not:** loud, precious, clever
+- **If it were a physical object:** a tailor's tape measure. It is yellow so you can find it, and it only says how long things are.
 
-## 3. References — steal from these
-| Product | What to take | What NOT to take |
+## 3. References
+| Product | What to take | What not to take |
 |---|---|---|
-| clig.dev | opinionated, example-first tone; long readable page | — |
-| Things (culturedcode.com) | calm, warm restraint; real UI as the illustration | the brand blue, their illustrations |
-| Linear changelog / docs | tight copy, generous whitespace, crisp code blocks | dark gradient glow |
-| Panic app pages | personality in small details while the content stays clear | playful mascots |
+| Tailor's and builder's tapes | Black marks on yellow, numbers you read at a glance, red for the points that matter | Wear, metal, stitching, any texture |
+| Atkinson Hyperlegible, by the Braille Institute | Letters made to be told apart, which suits a tool that checks legibility | |
+| clig.dev | One long page that is worth reading, examples before rules | |
+| A teacher's marks on a page | Numbered marks beside the exact spot, one plain sentence each | Handwriting, red ink splashes |
 
 ## 4. Platform stance
-- Website: semantic HTML, works without JS, follows `prefers-color-scheme` and `prefers-reduced-motion`, readable at 320 px.
-- Deliberate deviation: one serif display face (Fraunces), self-hosted, for warmth. Body uses the system UI font so it reads natively on every OS.
+- Semantic HTML, no framework, no build step in the browser, no third-party request.
+- Follows the reader's light or dark setting and their reduced motion setting. Works from 320 pixels and at 200% zoom.
 
 ## 5. Visual tokens
-- **Type:** display `Fraunces` (variable, self-hosted, SOFT 50, opsz auto), used for headings only. Body is `system-ui` (SF Pro, Segoe UI, Adwaita Sans, Roboto) and code is `ui-monospace` (SF Mono, Cascadia, Menlo). Scale: 14 / 16 / 18 / 22 / 30 / 44 / 64 px. Body text is 17 px with line-height 1.6; measure 68ch max.
-- **Color (light / dark):**
+- **Type:** Atkinson Hyperlegible Next for everything, Atkinson Hyperlegible Mono for commands and code. Both self-hosted, SIL Open Font License. Weights 400, 700 to 800. Steps in px: 15, 16, 17 (body, line height 1.55), 20, 21, 28 to 40 (section), 38 to 68 (page title). Lines stop at about 75 characters.
+- **Colour:**
   | Token | Light | Dark | Use |
   |---|---|---|---|
-  | `--paper` | `#F4F1EA` | `#1E1C19` | page background |
-  | `--card` | `#FBF9F4` | `#272420` | raised surfaces, code |
-  | `--ink` | `#1E1C19` | `#F2ECE0` | primary text (15.1:1 / 14.5:1) |
-  | `--ink-2` | `#5A544B` | `#B8B0A2` | secondary text (6.6:1 / 7.9:1) |
-  | `--rule` | `#D8D1C3` | `#3A3630` | hairlines |
-  | `--edge` | `#8C8477` | `#807769` | control outlines: buttons (3.3:1 / 3.5:1, meets the 3:1 rule for component boundaries) |
-  | `--thread` | `#A84C2B` | `#E08A63` | the one accent: links, stitches, focus (5.0:1 / 6.5:1) |
-  | `--bad` | `#9B2C2C` | `#F08A80` | "before" labels |
-  | `--good` | `#2F6B45` | `#7FC79A` | "after" labels |
-  Contrast was checked against `--paper` and `--card`. The first accent pick, `#B4532F`, measured 4.4:1 and was darkened. Never use color alone: before/after always carry a text label.
-- **Spacing scale:** 4, 8, 12, 16, 24, 32, 48, 72, 112 px.
-- **Radius:** 6 px for controls and code, 12 px for cards. No pills except the small inline labels.
-- **Elevation:** none. Hairlines and paper tones do the layering. No drop shadows.
-- **Iconography:** none beyond the logo; text labels instead. No emoji.
-- **Motion:** 160 ms ease-out for state changes and 220 ms for the demo row collapse. Nothing animates on scroll. Reduced motion means instant changes.
-- **Density:** comfortable, editorial.
+  | `--ground` | `#FFFFFF` | `#17181A` | page |
+  | `--sheet` | `#F2F3F5` | `#232629` | a surface that groups things |
+  | `--ink` | `#17181A` | `#F1F2F3` | text |
+  | `--quiet` | `#53575C` | `#B3B8BD` | secondary text |
+  | `--line` | `#D3D6DA` | `#3A3E43` | separators, never the only sign of a control |
+  | `--edge` | `#7C8288` | `#868C92` | outlines of controls, 3:1 or more |
+  | `--tape` | `#FFD21F` | `#FFD21F` | the tape, the lead on light, the row you jumped to |
+  | `--mark` | `#C21F2B` | `#FF8583` | a problem, and nothing else |
+  | `--done` | `#1C6B3F` | `#7BCB97` | a problem that is fixed, and nothing else |
+  Every text pair is 4.5:1 or better on the surface it sits on. Red and green always come with a word or a number. In dark the lead turns grey, because a screen of yellow at night is unkind; the tape itself stays yellow.
+- **Spacing:** 4, 8, 12, 16, 24, 32, 48, 72, 112 px.
+- **Corners:** 6 px on controls and commands, square on everything else.
+- **Shadows:** none.
+- **Icons:** none beyond the logo. Words instead.
+- **Motion:** the answer to a press, 160 ms, ease out. Nothing moves by itself, and nothing on scroll. Reduced motion means instant.
 
 ## 6. Signature detail
-**The stitch.** The logo's dashed "stitched" border becomes the site's divider and frame. Section breaks are a dashed `--thread` line, and the live demo sits inside a stitched frame. It's used only for dividers and the demo frame, nowhere else.
+**The tape is a real ruler.** One mark is ten CSS pixels, counted from the left edge of the window. The red arrows sit at 320, 390, 768 and 1280, the widths the page check opens. Narrow the window and you can read how wide it is. It appears once, under the header, and is never used as decoration.
 
-## 7. Voice & copy
-- Plain, specific and a little dry. Show the problem with a real example before naming the fix.
-- Sentence case everywhere on the web. Commands are in `code`.
-- Never use: unlock, supercharge, seamless, effortless, revolutionize, elevate, empower, cutting-edge, next-gen, AI-powered, "simply", "just".
-- Numbers are real and come with their caveat (the benchmark footnote).
-- Error pattern for the scanner CLI: `error: <what>` / `<why>` / `fix: <command>`.
+## 7. Voice
+- Say the thing, then stop. Name the problem with a real example before the rule.
+- "I" when it is Mohit's own experience, on the case study only. "Handmade" everywhere else, and "you" for the reader.
+- Sentence case. Commands in code. British spelling on the site and in the docs.
+- Never: unlock, supercharge, seamless, effortless, elevate, empower, revolutionise, next-gen, "simply", "just".
+- Every number says what was measured and links to how. No testimonials, user counts or stars.
+- Scanner errors: `error: <what>`, `<why>`, `fix: <command>`.
 
 ## 8. Glossary
 | Concept | Our word | Never call it |
 |---|---|---|
 | a scanner hit | lead | violation, error |
-| P0–P3 | severity | priority |
+| P0 to P3 | level | priority |
 | `/handmade:*` | command | slash prompt, macro |
-| `ux-auditor`, `ux-verifier` | agent | bot, assistant |
-| generic AI-made output | slop | cringe, garbage |
+| `ux-auditor`, `ux-verifier` | reviewer, agent | bot, assistant |
+| the generic result | the AI look | slop, on the site. "Slop" stays in command names |
 
 ## 9. Interaction commitments
-- Copy buttons on every command; "Copied" feedback lasts 1.5 s, at the button.
-- The demo is reachable and operable by keyboard, announces state changes with `aria-live`, and works with reduced motion.
-- Everything important is readable with JS off.
+- Every command has a copy button. "Copied" shows on the button, and the text stays selectable.
+- Both demos work by keyboard, tell a screen reader what changed, and can be put back.
+- Without JavaScript, the demos say so and link to the same content as text.
 
-## 10. Do / Don't
-- Do: show real output (reports, scanner, before/after) instead of describing it.
-- Do: put install commands near the top and again at the bottom.
-- Don't: use testimonials, star counts, "trusted by", feature-card grids, gradients, glow or glass.
+## 10. Do and don't
+- Do show the real output of the plugin.
+- Do put the install command in the first screen, and again at the end.
+- Don't add a section because other product pages have one.
+- Don't use yellow for a second meaning. It marks where to look first.
 
 ## 11. Accessibility commitments
-Contrast ≥ 4.5:1 for all text, visible `:focus-visible` rings in `--thread`, a skip link, landmarks, full keyboard support, reduced motion respected, and 200% zoom without horizontal scroll.
+Text 4.5:1, control edges 3:1, visible focus everywhere, a skip link, landmarks, full keyboard use, targets of at least 24 px (44 for main controls), nothing lost at 320 px or 200% zoom.
 
-_Last reviewed: 2026-12-21_
+## Kept on purpose
+- **A yellow and black lead (looks like a construction site or a taxi):** it is the tape. It is also the easiest pair to read there is.
+- **The case study's grid of 40 small squares:** each one is a check from the first review, and the underlined ones link to the story. It is data, not decoration.
+- **Low contrast in the case study's colour samples:** they show the app's real before and after colours. The numbers beside them are normal text.
+
+## Learned
+- 2026-12-27: keep MacPeek Remote's new score off the case study until its release is out. ("Wait for the release")
+
+## Direction log
+- **2026-12-21, first site:** cream paper, a soft serif (Fraunces), a terracotta accent, dashed stitches from the logo. Replaced. By the end of the year it was the look agents reach for when told to avoid purple gradients, and Handmade's own scanner now flags it.
+- **2026-12-27, chosen:** the tape measure, described above.
+- **2026-12-27, rejected:** a dark console page (every developer tool has one), and a printed style guide with a serif (the first site again, in black and white).
+
+_Last reviewed: 2026-12-27_
