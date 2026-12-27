@@ -874,7 +874,7 @@ RULES: List[Rule] = [
          pattern=r"<a\b[^>]*href\s*=\s*[\"'](?:#|javascript:[^\"']*)[\"']"),
     Rule("W1", "P2", "web", CSS_LIKE, "Large fixed width — horizontal scroll on mobile",
          "Use max-width with fluid width; test at 320 px.",
-         pattern=r"(?<![-\w])(?:min-)?width\s*:\s*[1-9]\d{3}px"),
+         pattern=r"(?<![-\w(])(?:min-)?width\s*:\s*[1-9]\d{3}px"),
     Rule("E2", "P2", "electron", WEB_CODE, "BrowserWindow without show:false (white flash on open)",
          "Create with show:false + backgroundColor, show on 'ready-to-show'.",
          check=first_match(r"new\s+BrowserWindow\s*\("), unless_in_file=r"show\s*:\s*false"),

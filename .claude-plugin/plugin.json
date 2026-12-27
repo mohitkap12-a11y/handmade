@@ -1,7 +1,7 @@
 {
   "name": "handmade",
   "displayName": "Handmade",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "UX that feels handmade, not generated. Anti-slop UX review and build guidance for macOS, iOS, Windows/Linux desktop, websites, web apps and CLI/TUI tools - with a fresh-eyes auditor agent, a verifier agent, a project DESIGN.md, a scanner and evals.",
   "author": {
     "name": "Mohit Kapoor",

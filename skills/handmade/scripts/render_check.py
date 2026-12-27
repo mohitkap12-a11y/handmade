@@ -9,11 +9,15 @@ that never appears, and a few looks from core/ai-tells.md. Findings are leads.
 Usage:
   python3 render_check.py TARGET [--paths a.html,b.html] [--widths 320,390,768,1280]
                           [--theme light|dark|both] [--stress] [--out DIR]
-                          [--json] [--fail-on P0|P1|P2|P3] [--chrome PATH]
+                          [--base /sub/path/] [--json] [--fail-on P0|P1|P2|P3]
+                          [--chrome PATH]
 
 TARGET is a folder of HTML, one HTML file, or an http(s) address such as a local
 dev server. Nothing is installed and nothing is uploaded: a folder is served on
 127.0.0.1 only while the check runs. --out saves full-page screenshots and report.json.
+
+A deliberate exception goes in the page: data-handmade-ignore="why" on an element
+skips what is inside it. The report counts them.
 
 Exit codes: 0 ran fine, 1 a finding at or above --fail-on, 2 bad arguments or no browser.
 Standard library only. Python 3.8+.
@@ -66,7 +70,7 @@ STRESS = r"""
   while (w.nextNode()) list.push(w.currentNode);
   for (const t of list) {
     const p = t.parentElement, v = t.data.trim();
-    if (!v || v.length > 60 || !p || p.closest('script,style,noscript,pre,code,svg,textarea,select,[aria-hidden=true]')) continue;
+    if (!v || v.length > 60 || !p || p.closest('script,style,noscript,pre,code,kbd,svg,textarea,select,[aria-hidden=true],[data-handmade-ignore]')) continue;
     if (!/^(H[1-6]|TD|TH|LI|A|BUTTON|SPAN|LABEL|DT|DD|B|STRONG|SMALL|FIGCAPTION|P)$/.test(p.tagName)) continue;
     t.data = v + ' ' + v + ' ' + long; n++;
   }
@@ -88,7 +92,7 @@ AUDIT = r"""
   const over = (f, b) => [0, 1, 2].map(i => f[i] * f[3] + b[i] * (1 - f[3])).concat(1);
   const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
-  const all = [...document.body.querySelectorAll('*')].filter(e => !e.closest('script,style,noscript,template') && !(e.closest('svg') && e.tagName !== 'svg'));
+  const all = [...document.body.querySelectorAll('*')].filter(e => !e.closest('script,style,noscript,template') && !(e.closest('svg') && e.tagName !== 'svg') && !e.closest('[data-handmade-ignore]'));
   const css = new Map(); const st = e => { let v = css.get(e); if (!v) css.set(e, v = getComputedStyle(e)); return v; };
   const box = e => e.getBoundingClientRect();
   const off = e => { const b = box(e); return b.width <= 1 || b.height <= 1 || b.right < 0 || b.bottom + scrollY < 0; };
@@ -100,7 +104,7 @@ AUDIT = r"""
   // sideways scrolling
   const sw = document.documentElement.scrollWidth;
   if (sw > W + 1) { const c = all.filter(e => box(e).right + scrollX > W + 1 && !scroller(e) && !gone(e)).pop();
-    add('W1', 'P1', `Page scrolls sideways at ${W}px`, c, `${sw}px wide`); }
+    add('W1', mode === 'stress' ? 'P2' : 'P1', mode === 'stress' ? 'Long text makes the page scroll sideways' : 'The page scrolls sideways', c, `${sw}px wide at ${W}`); }
 
   // text: contrast, size, clipping, invisible content
   let words = 0, hidden = 0, unmeasured = 0; const sizes = {}, faces = {}, inks = {}, grounds = {}, low = [], tiny = [], cut = [];
@@ -130,13 +134,13 @@ AUDIT = r"""
   for (const e of all) { const c = st(e).backgroundColor; if (rgb(c)[3] > 0 && !gone(e)) grounds[c] = 1; }
   if (low.length) { low.sort((a, b) => a[1] - b[1]); add('C12', 'P1', `${low.length} text${low.length > 1 ? 's' : ''} below the contrast minimum`, low[0][0], `lowest ${low[0][1].toFixed(2)}:1`); }
   if (tiny.length) add('V2', 'P3', `${tiny.length} text${tiny.length > 1 ? 's' : ''} under 12 px`, tiny[0][0], tiny[0][1] + 'px');
-  if (cut.length) add(mode === 'stress' ? 'C18' : 'C17', mode === 'stress' ? 'P1' : 'P2', `${cut.length} text${cut.length > 1 ? 's' : ''} cut off with no ellipsis`, cut[0]);
+  if (cut.length) add(mode === 'stress' ? 'C18' : 'C17', 'P2', `${cut.length} text${cut.length > 1 ? 's' : ''} cut off with no ellipsis`, cut[0]);
   const share = hidden / Math.max(1, hidden + words);
   if (share > .15) add('A17', share > .5 ? 'P1' : 'P2', `${Math.round(share * 100)}% of the text is invisible until something happens`, null, 'opacity 0 at rest');
 
   if (mode === 'stress') {
     const act = all.filter(e => e.matches('a[href],button') && !gone(e) && !scroller(e) && (box(e).right > W + 1 || box(e).left < -1));
-    if (act.length) add('C18', 'P1', `${act.length} control${act.length > 1 ? 's' : ''} pushed off screen by long text`, act[0]);
+    if (act.length) add('C18', 'P2', `${act.length} control${act.length > 1 ? 's' : ''} pushed off screen by long text`, act[0]);
     return JSON.stringify({ issues, metrics: { width: W, words } });
   }
 
@@ -187,7 +191,8 @@ AUDIT = r"""
   const res = performance.getEntriesByType('resource'), nav = performance.getEntriesByType('navigation')[0] || {};
   const spaces = {}; for (const e of all) for (const k of ['marginTop', 'paddingTop', 'rowGap']) { const v = parseFloat(st(e)[k]); if (v > 0 && !gone(e)) spaces[Math.round(v)] = 1; }
   const radii = {}, shadows = {}; for (const e of all) { if (gone(e)) continue; const r = st(e).borderTopLeftRadius, h = st(e).boxShadow; if (r !== '0px') radii[r] = 1; if (h !== 'none') shadows[h] = 1; }
-  return JSON.stringify({ issues, metrics: { width: W, height: document.documentElement.scrollHeight, words, unmeasured, cls: +s.cls.toFixed(4), lcp: Math.round(s.lcp), load: Math.round(nav.loadEventEnd || 0),
+  const kept = [...document.querySelectorAll('[data-handmade-ignore]')].map(e => e.dataset.handmadeIgnore || 'no reason given');
+  return JSON.stringify({ issues, metrics: { width: W, kept, height: document.documentElement.scrollHeight, words, unmeasured, cls: +s.cls.toFixed(4), lcp: Math.round(s.lcp), load: Math.round(nav.loadEventEnd || 0),
     requests: res.length + 1, bytes: Math.round(res.reduce((a, r) => a + (r.encodedBodySize || 0), nav.encodedBodySize || 0)), scripts: Math.round(res.filter(r => r.initiatorType === 'script').reduce((a, r) => a + (r.encodedBodySize || 0), 0)),
     font_sizes: Object.keys(sizes).length, faces: Object.keys(faces), text_colours: Object.keys(inks).length, grounds: Object.keys(grounds).length, spacing_values: Object.keys(spaces).length, radii: Object.keys(radii).length, shadows: Object.keys(shadows).length, controls: live.length, headings: heads.length } });
 })
@@ -423,7 +428,15 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def pages_for(target: str, paths: Optional[str]) -> Tuple[List[Tuple[str, str]], Optional[http.server.ThreadingHTTPServer]]:
+class Based(Quiet):
+    """Serves the folder under a sub-path, the way a project site is hosted."""
+    base = "/"
+
+    def translate_path(self, path: str) -> str:
+        return super().translate_path("/" + path[len(self.base):] if path.startswith(self.base) else "/__outside__" + path)
+
+
+def pages_for(target: str, paths: Optional[str], base_path: str = "/") -> Tuple[List[Tuple[str, str]], Optional[http.server.ThreadingHTTPServer]]:
     if re.match(r"https?://", target):
         base = target if target.endswith("/") or "." in target.rsplit("/", 1)[-1] else target + "/"
         return ([(p, urllib.parse.urljoin(base, p)) for p in paths.split(",")] if paths else [("/", target)]), None
@@ -439,15 +452,16 @@ def pages_for(target: str, paths: Optional[str]) -> Tuple[List[Tuple[str, str]],
             names = names[:30]
     else:
         raise SystemExit(f"error: {target} is not a folder, an HTML file or an http address")
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=folder))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(type("Handler", (Based,), {"base": base_path}), directory=folder))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    return [(n, f"http://127.0.0.1:{srv.server_address[1]}/{urllib.parse.quote(n)}") for n in names], srv
+    return [(n, f"http://127.0.0.1:{srv.server_address[1]}{base_path}{urllib.parse.quote(n)}") for n in names], srv
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(prog="render_check", description="Measure a finished page in the browser you already have")
     ap.add_argument("target", help="folder of HTML, an HTML file, or an http(s) address")
     ap.add_argument("--paths", help="comma-separated pages, relative to TARGET")
+    ap.add_argument("--base", default="/", metavar="/PATH/", help="serve the folder under this path, for sites hosted in a sub-folder")
     ap.add_argument("--widths", default="320,390,768,1280", help="comma-separated widths in px (default %(default)s)")
     ap.add_argument("--theme", choices=("light", "dark", "both"), default="both")
     ap.add_argument("--stress", action="store_true", help="also fill short texts with long ones and see what breaks")
@@ -469,7 +483,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if not exe:
         print("error: no Chrome, Chromium, Edge or Brave found\n  Nothing was installed or checked.\n  fix: install one, or pass --chrome PATH", file=sys.stderr)
         return 2
-    pages, srv = pages_for(a.target, a.paths)
+    pages, srv = pages_for(a.target, a.paths, "/" + a.base.strip("/") + "/" if a.base.strip("/") else "/")
     if a.out:
         os.makedirs(a.out, exist_ok=True)
     themes = ["light", "dark"] if a.theme == "both" else [a.theme]
@@ -530,6 +544,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             m = per[str(max(widths))]
             print(f"\n{name}: {m['words']} words, {m['bytes'] / 1024:.0f} KB in {m['requests']} requests, {m['scripts'] / 1024:.1f} KB of script, CLS {m['cls']}, "
                   f"{m['font_sizes']} text sizes, {len(m['faces'])} face{'' if len(m['faces']) == 1 else 's'}, {m['text_colours']} text colours, {m['spacing_values']} spacing values, {m['radii']} radii, {m['shadows']} shadows")
+            for why in m.get("kept", []):
+                print(f"  skipped on purpose: {why}")
         if a.out:
             print(f"\nScreenshots and report.json are in {a.out}")
     if a.fail_on and any(SEV[f["severity"]] <= SEV[a.fail_on] for f in items):

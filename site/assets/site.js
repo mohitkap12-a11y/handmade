@@ -1,4 +1,4 @@
-// Handmade site: copy buttons and the before/after delete demo.
+// Handmade site: copy buttons, the marked-up page and the before/after delete demo.
 // The page works without this file; it only adds interaction.
 (function () {
   "use strict";
@@ -60,12 +60,47 @@
     sel.addRange(range);
   }
 
+  // ---------- The marked-up page: fix one problem, or all five ----------
+  var marked = document.getElementById("marked");
+  if (marked) {
+    var fixes = [].slice.call(marked.querySelectorAll("[data-fix]"));
+    var allBtn = marked.querySelector("[data-fix-all]");
+    var fixStatus = marked.querySelector("[data-fix-status]");
+    var set = function (li, done) {
+      var part = marked.querySelector('[data-part="' + li.dataset.fix + '"]');
+      [li, part].forEach(function (n) { if (done) n.dataset.done = ""; else delete n.dataset.done; });
+      var b = li.querySelector("button");
+      b.textContent = done ? "Undo" : "Fix";
+      b.setAttribute("aria-label", (done ? "Undo fix " : "Fix ") + li.dataset.fix + ": " + li.querySelector(".said").textContent);
+    };
+    var tell = function () {
+      var left = fixes.filter(function (li) { return !("done" in li.dataset); }).length;
+      fixStatus.textContent = left ? left + (left === 1 ? " problem" : " problems") : "All fixed. Now it could only be this shop.";
+      allBtn.textContent = left ? (left === fixes.length ? "Fix all five" : "Fix the rest") : "Put them back";
+      return left;
+    };
+    fixes.forEach(function (li) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn";
+      li.appendChild(b);
+      set(li, false);
+      b.addEventListener("click", function () { set(li, !("done" in li.dataset)); tell(); });
+    });
+    allBtn.hidden = false;
+    allBtn.addEventListener("click", function () {
+      var fix = fixes.some(function (li) { return !("done" in li.dataset); });
+      fixes.forEach(function (li) { set(li, fix); });
+      tell();
+    });
+    tell();
+  }
+
   // ---------- Demo ----------
   var ITEMS = [
-    { id: 1, text: "Invoice #4471", meta: "Mail · 2 min ago" },
-    { id: 2, text: "git rebase -i HEAD~3", meta: "Terminal · 14 min ago" },
-    { id: 3, text: "Thursday, 4:30 pm", meta: "Messages · 1 hr ago" },
-    { id: 4, text: "apple.com/design", meta: "Safari · yesterday" }
+    { id: 1, text: "Invoice #4471", meta: "Mail, 2 min ago" },
+    { id: 2, text: "git rebase -i HEAD~3", meta: "Terminal, 14 min ago" },
+    { id: 3, text: "Thursday, 4:30 pm", meta: "Messages, 1 hr ago" },
+    { id: 4, text: "apple.com/design", meta: "Safari, yesterday" }
   ];
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -250,6 +285,9 @@
     var resetBefore = setupBefore(before);
     var resetAfter = setupAfter(after);
     var resetBtn = document.querySelector("[data-reset]");
-    if (resetBtn) resetBtn.addEventListener("click", function () { resetBefore(); resetAfter(); });
+    if (resetBtn) {
+      resetBtn.hidden = false;
+      resetBtn.addEventListener("click", function () { resetBefore(); resetAfter(); });
+    }
   }
 })();

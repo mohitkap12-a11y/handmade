@@ -1,0 +1,61 @@
+<!-- description: Run Handmade's source scanner and page check yourself, set them up for your project, and add them to CI. -->
+<p class="intro">Two scripts do the measuring. One reads your source. The other opens the finished page in a browser. Both run without an agent, so you can use them in CI.</p>
+
+<h2 id="scan">The scanner</h2>
+<p><code>ux_scan.py</code> reads your files with <a href="rules.html">{{n:rules}} rules</a> and lists leads: places worth a look. It can’t tell whether a design is good, and it is sometimes wrong. Open the code before you believe it.</p>
+<pre class="term" tabindex="0" aria-label="Scanner commands"><code>python3 skills/handmade/scripts/ux_scan.py .                   # everything
+python3 skills/handmade/scripts/ux_scan.py . --diff main       # only lines you changed
+python3 skills/handmade/scripts/ux_scan.py . --fail-on P1      # exit 1 for CI</code></pre>
+<table class="stack"><thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>--json</code></th><td>Output for other tools</td></tr>
+<tr><th scope="row"><code>--sarif</code></th><td>SARIF 2.1.0, for GitHub code scanning and editors</td></tr>
+<tr><th scope="row"><code>--github</code></th><td>Notes on the lines of a pull request, from GitHub Actions</td></tr>
+<tr><th scope="row"><code>--diff [BASE]</code></th><td>Only changed lines, against a branch if you name one, plus work you haven’t committed</td></tr>
+<tr><th scope="row"><code>--fail-on LEVEL</code></th><td>Exit 1 if anything at that level or above is found</td></tr>
+<tr><th scope="row"><code>--unused-ignores</code></th><td>Lists ignore comments that no longer hide anything</td></tr>
+<tr><th scope="row"><code>--max-per-rule N</code></th><td>Shows at most N per rule. The default is 25</td></tr>
+<tr><th scope="row"><code>--include-tests</code></th><td>Reads test files too</td></tr>
+<tr><th scope="row"><code>--config PATH</code></th><td>Uses another settings file</td></tr>
+</tbody></table>
+
+<h2 id="page">The page check</h2>
+<p><code>render_check.py</code> opens each page in the Chrome, Edge, Chromium or Brave you already have, at 320, 390, 768 and 1280 pixels, in light and dark. It measures what a visitor gets: sideways scrolling, contrast, tap targets, cut-off text, content that never appears, layout that jumps, missing focus rings, and movement that ignores the reduced motion setting.</p>
+<pre class="term" tabindex="0" aria-label="Page check commands"><code>python3 skills/handmade/scripts/render_check.py site/
+python3 skills/handmade/scripts/render_check.py http://localhost:3000 --paths /,/pricing
+python3 skills/handmade/scripts/render_check.py site/ --stress --out shots/</code></pre>
+<table class="stack"><thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>--widths 390,1280</code></th><td>Chooses the widths</td></tr>
+<tr><th scope="row"><code>--theme light</code></th><td>Light, dark or both</td></tr>
+<tr><th scope="row"><code>--stress</code></th><td>Also fills short texts with long ones and reports what breaks</td></tr>
+<tr><th scope="row"><code>--out DIR</code></th><td>Saves full-page screenshots and <code>report.json</code></td></tr>
+<tr><th scope="row"><code>--base /docs/</code></th><td>Serves the folder under a path, for sites hosted in a sub-folder</td></tr>
+<tr><th scope="row"><code>--fail-on LEVEL</code></th><td>Exit 1 if anything at that level or above is found</td></tr>
+<tr><th scope="row"><code>--chrome PATH</code></th><td>Uses a browser you name</td></tr>
+</tbody></table>
+<p>A folder is served to your own computer only while the check runs. Nothing is uploaded or installed.</p>
+
+<h2 id="exceptions">When a finding is wrong, or right on purpose</h2>
+<ul>
+<li><strong>One place:</strong> put <code>handmade-ignore: C5 -- why</code> in a comment on that line or the one above.</li>
+<li><strong>Part of a page:</strong> <code>data-handmade-ignore="why"</code> on an element makes the page check skip what is inside it, and say so in its report.</li>
+<li><strong>A look you chose:</strong> list it under <code>keep</code> with the reason. The scan repeats the reason every time, so nobody has to ask again.</li>
+</ul>
+<p>Settings live in <code>.handmaderc.json</code> at the root of your project:</p>
+<pre class="term" tabindex="0" aria-label="Example settings"><code>{
+  "disable": ["C11"],
+  "exclude": ["Generated/", "legacy/"],
+  "severity": { "M8": "P3" },
+  "keep": { "A1": "cream and oxblood since 1974" },
+  "words": ["leverage", "synergy"]
+}</code></pre>
+<p><code>words</code> are ones your product never uses. The scan reports them as slop.</p>
+
+<h2 id="ci">In GitHub Actions</h2>
+<pre class="term" tabindex="0" aria-label="GitHub Actions example"><code>- uses: actions/checkout@v4
+  with: { fetch-depth: 0 }
+- run: git clone --depth 1 https://github.com/mohitkap12-a11y/handmade ../handmade
+- run: python3 ../handmade/skills/handmade/scripts/ux_scan.py . --diff origin/${{ github.base_ref }} --github --fail-on P0</code></pre>
+<p>Stop the build only for P0. The other levels need someone to look.</p>
+
+<h2 id="score">Scores</h2>
+<p><code>/handmade:ux-audit --score</code> marks each check that applies as pass, partial or fail, weighs it by level, and gives a number out of 100. It is for comparing one product before and after with the same checks. It isn’t a grade to compare two products by. <a href="{{repo}}/blob/main/skills/handmade/references/core/scoring.md">How it is worked out</a>.</p>
