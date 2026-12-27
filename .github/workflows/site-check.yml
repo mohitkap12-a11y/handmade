@@ -31,7 +31,10 @@ jobs:
           cat out-after.txt
           mv out-before.txt out-after.txt out/ || true
           exit $code
+      - name: Press the buttons
+        run: python3 docs/click_site.py --out out/clicks
       - name: Lighthouse, both versions
+        if: always()
         run: |
           npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/lh" lighthouse@12.8.2 > /dev/null
           python3 -m http.server 8101 --bind 127.0.0.1 --directory .before/site > /dev/null 2>&1 &
@@ -53,11 +56,11 @@ jobs:
           python3 - <<'P'
           import base64,glob,io,os
           from PIL import Image
-          for f in sorted(glob.glob('out/after/*.png'))+sorted(glob.glob('out/before/index-*.png')):
+          for f in sorted(glob.glob('out/clicks/*.png'))+sorted(glob.glob('out/after/*.png'))+sorted(glob.glob('out/before/index-*.png')):
               n=f.replace('/','_')[4:-4]
               if '-320-' in n or '-768-' in n: continue
               im=Image.open(f).convert('RGB')
-              if '-390-' in n: im=im.resize((390*3//2,im.height*3//4))
+              if '-390-' in n and 'clicks' not in n: im=im.resize((390*3//2,im.height*3//4))
               im=im.crop((0,0,im.width,min(im.height,16000)))
               b=io.BytesIO(); im.save(b,'WEBP',quality=62,method=6)
               print('IMG',n,base64.b64encode(b.getvalue()).decode())
