@@ -153,11 +153,13 @@ pre { overflow-x: auto; line-height: 1.6; }
 .band { background: var(--sheet); }
 .band :not(pre) > code { background: var(--ground); }
 .band + .section { padding-top: var(--s8); }
-.section-head { max-width: 40em; margin-bottom: var(--s6); }
+.section-head { max-width: 34em; margin-bottom: var(--s6); }
 .section-head p { font-size: 19px; line-height: 1.5; color: var(--quiet); margin-top: var(--s3); }
 .split { display: grid; gap: var(--s6) var(--s7); }
 @media (min-width: 900px) { .split { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } .split .section-head { margin-bottom: 0; } }
 .split > * { min-width: 0; }
+@media (max-width: 899px) { .split { gap: 0; } .split .section-head { margin-bottom: var(--s5); } }
+@media (max-width: 640px) { .section { padding-block: var(--s7); } .band + .section { padding-top: var(--s7); } }
 
 /* Two versions side by side */
 .demo-panes { display: grid; gap: var(--s5); }
@@ -195,6 +197,11 @@ pre { overflow-x: auto; line-height: 1.6; }
 .moments > div { display: grid; gap: var(--s1) var(--s6); padding-block: var(--s4); border-bottom: 1px solid var(--line); }
 .moments dt { font-size: 21px; font-weight: 750; letter-spacing: -0.015em; }
 .moments dd + dd { font-size: 16px; color: var(--quiet); }
+.moments code { white-space: nowrap; }
+.moments dd a { display: inline-block; padding-block: 2px; }
+.figures tbody th { font-weight: 400; }
+.figures + p { margin-top: var(--s4); max-width: 38em; font-size: 16px; }
+.moments > div > *, .install-list > * { min-width: 0; }
 @media (min-width: 720px) {
   .moments > div { grid-template-columns: 200px minmax(0, 1fr); }
   .moments dt { grid-row: 1 / span 2; }
@@ -202,7 +209,14 @@ pre { overflow-x: auto; line-height: 1.6; }
 }
 
 /* Report */
-.report { background: var(--ground); border: 1px solid var(--edge); padding: var(--s5); font-size: 15px; line-height: 1.65; }
+.report { background: var(--ground); border: 1px solid var(--edge); padding: var(--s5); font: 400 15px/1.6 var(--code); }
+.report section + section { margin-top: var(--s5); padding-top: var(--s5); border-top: 1px solid var(--line); }
+.report h3 { font-size: 16px; line-height: 1.5; font-weight: 700; letter-spacing: 0; }
+.report dl { margin-top: var(--s2); }
+.report dt { color: var(--quiet); }
+.report dd { overflow-wrap: anywhere; }
+.report dd + dt { margin-top: var(--s2); }
+@media (min-width: 640px) { .report dl { display: grid; grid-template-columns: 11.5em minmax(0, 1fr); gap: var(--s1) var(--s4); } .report dd + dt { margin-top: 0; } }
 .sev { font-weight: 800; color: var(--mark); }
 
 /* Tables */

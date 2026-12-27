@@ -1,5 +1,6 @@
 /* Case study page. Tokens and base styles come from style.css. */
 .scores { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s7); margin-top: var(--s6); }
+.scores > * { min-width: 0; }
 .scores dt { font-weight: 750; }
 .scores dd { font-size: 16px; color: var(--lead-quiet); }
 .scores .figure { font-size: 76px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; color: var(--lead-ink); }

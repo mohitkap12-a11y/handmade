@@ -142,20 +142,16 @@
     <p>One agent reads your code and can’t change it. A second one runs the product. You decide what gets fixed.</p>
     <p><a href="real-fixes.html">See a full review of a released Mac app</a></p>
   </div>
-<pre class="report" tabindex="0" aria-label="Example of a review report"><code><span class="sev">P1</span>  Delete button hangs with no feedback  (C5)
-    Where     Sources/Items/ItemRow.swift:142
-    What a person sees
-              Clicks Delete. Nothing for 1.5 seconds. The row
-              vanishes. If it failed, nobody is told.
-    Fix       Remove the row at once, make it undoable with ⌘Z,
-              put it back with a message if the delete fails.
-
-<span class="sev">P2</span>  Several AI-look tells on one page  (A0)
-    Where     site/pricing.html
-    What      A label above every heading, three equal icon
-              cards, one accented word.
-    Fix       Decide the page's job first. Then lead with the
-              plan most people need.</code></pre>
+  <figure class="report" aria-label="Example of a review report">
+    <section><h3><span class="sev">P1</span> Delete button hangs with no feedback (C5)</h3>
+      <dl><dt>Where</dt><dd>Sources/Items/ItemRow.swift:142</dd>
+      <dt>What a person sees</dt><dd>Clicks Delete. Nothing for 1.5 seconds. The row vanishes. If it failed, nobody is told.</dd>
+      <dt>Fix</dt><dd>Remove the row at once, make it undoable with ⌘Z, put it back with a message if the delete fails.</dd></dl></section>
+    <section><h3><span class="sev">P2</span> Several signs of the AI look on one page (A0)</h3>
+      <dl><dt>Where</dt><dd>site/pricing.html</dd>
+      <dt>What a person sees</dt><dd>A label above every heading, three equal icon cards, one accented word.</dd>
+      <dt>Fix</dt><dd>Decide the page’s job first. Then lead with the plan most people need.</dd></dl></section>
+  </figure>
 </section>
 
 <section class="section wrap split" id="numbers">
@@ -163,8 +159,9 @@
     <h2>What we measured, and what it doesn’t prove</h2>
     <p>The scanner finds leads. It can’t tell you whether a design is good.</p>
   </div>
-  <table class="stack">
-    <thead><tr><th scope="col">Test</th><th scope="col">Version 1</th><th scope="col">Version 2</th></tr></thead>
+  <div>
+  <table class="stack figures">
+    <thead><tr><th scope="col">Test</th><th scope="col" class="num">Version 1</th><th scope="col" class="num">Version 2</th></tr></thead>
     <tbody>
       <tr><th scope="row">AI-look samples flagged, from other projects, kept aside while the rules were written</th><td class="num" data-l="Version 1:">5 of 33</td><td class="num" data-l="Version 2:">24 of 33</td></tr>
       <tr><th scope="row">Pages people made before mid-2022 wrongly called AI-made (three or more tells)</th><td class="num" data-l="Version 1:">not tested for</td><td class="num" data-l="Version 2:">0 of 85</td></tr>
@@ -172,6 +169,7 @@
     </tbody>
   </table>
   <p class="quiet">The planted problems were written with the rules, so that line only shows nothing broke. The 33 samples were made for other tools’ rules, and most show one tell. <a href="https://github.com/mohitkap12-a11y/handmade/blob/main/benchmarks/RESULTS.md">How each test was run</a></p>
+  </div>
 </section>
 
 <div class="band">
