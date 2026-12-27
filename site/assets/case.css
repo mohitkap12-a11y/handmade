@@ -26,7 +26,7 @@
 .product img, .shot img { display: block; border: 1px solid var(--line); }
 .issue { scroll-margin-top: var(--s5); }
 .issue + .issue { margin-top: var(--s8); padding-top: var(--s6); border-top: 2px solid var(--ink); }
-.pair-head { max-width: 40em; margin-bottom: var(--s5); }
+.pair-head { max-width: 34em; margin-bottom: var(--s5); }
 .pair-head h3 { font-size: 30px; letter-spacing: -0.02em; }
 .pair-head p { margin-top: var(--s2); }
 .pair-grid { display: grid; gap: var(--s5) var(--s6); }

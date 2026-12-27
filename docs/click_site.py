@@ -80,6 +80,7 @@ try:
         check(f"{w}: fixing one leaves four", text(p, "[data-fix-status]") == "Problems left: 4" and text(p, '[data-fix="2"] button') == "Undo")
         p.click("[data-fix-all]")
         check(f"{w}: Fix the rest fixes them all", text(p, "[data-fix-status]").startswith("All fixed") and p.js("[...document.querySelectorAll('#marked .was')].every(e => getComputedStyle(e).display === 'none' || getComputedStyle(e).visibility === 'hidden')"))
+        p.js("document.querySelector('#marked').scrollIntoView()"); p.sleep(200)
         p.shot(f"fixed-{w}")
         check(f"{w}: the page keeps its height while fixing", p.js("document.documentElement.scrollHeight") == tall)
         p.click("[data-fix-all]")

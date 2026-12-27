@@ -83,7 +83,7 @@
   </div>
 </section>
 
-<section class="section wrap split" id="commands">
+<section class="section wrap split" id="commands"><span id="how"></span>
   <div class="section-head">
     <h2>From a blank page to the last check</h2>
     <p>Ask in your own words, or use a command. There are <!--n:commands-->14<!--/n--> of them, and <a href="docs/commands.html">each one says what it changes</a>.</p>
@@ -121,21 +121,6 @@
 </section>
 </div>
 
-<section class="section wrap split" id="surfaces">
-  <div class="section-head">
-    <h2>It knows where it is</h2>
-    <p>A good web page makes a poor Mac app. Handmade looks at your project and opens only <a href="docs/guides.html">the guides that fit</a>.</p>
-  </div>
-  <dl class="moments">
-    <div><dt>Web</dt><dd>Product sites, web apps, dashboards, docs, charts and email, on phones first</dd></div>
-    <div><dt>AI features</dt><dd>Waiting, streaming, tool calls, approvals, and undo for what an agent did</dd></div>
-    <div><dt>Mac</dt><dd>Menus, shortcuts, menu bar apps and Settings, and Electron or Tauri without web habits</dd></div>
-    <div><dt>iPhone, iPad, Android</dt><dd>Each platform’s own navigation, text sizes, gestures and permissions</dd></div>
-    <div><dt>Windows, Linux</dt><dd>High contrast, display scaling, tray rules and installers</dd></div>
-    <div><dt>Terminal</dt><dd>Help text, errors, exit codes, colour only where it belongs, and full-screen apps that give the terminal back</dd></div>
-  </dl>
-</section>
-
 <section class="section wrap split" id="review">
   <div class="section-head">
     <h2>The review names the line and the fix</h2>
@@ -152,6 +137,38 @@
       <dt>What a person sees</dt><dd>A label above every heading, three equal icon cards, one accented word.</dd>
       <dt>Fix</dt><dd>Decide the page’s job first. Then lead with the plan most people need.</dd></dl></section>
   </figure>
+</section>
+
+<section class="section wrap" id="surfaces">
+  <div class="section-head">
+    <h2>A Mac app isn’t a web page</h2>
+    <p>Neither is a terminal. Handmade looks at your project and opens only <a href="docs/guides.html">the guides that fit</a>. Here is one failed command, written twice.</p>
+  </div>
+  <div class="terms">
+    <figure><figcaption class="tag tag-bad">What an agent often ships</figcaption>
+<pre class="term" tabindex="0" aria-label="Bad example: terminal output"><code>$ stash sync
+Oops! Something went wrong!
+Error: ENOENT: no such file or directory,
+  open '/Users/sam/.config/stash/config.toml'
+    at Object.openSync (node:fs:601:3)
+$ echo $?
+0</code></pre></figure>
+    <figure><figcaption class="tag tag-good">With Handmade’s rules</figcaption>
+<pre class="term" tabindex="0" aria-label="Good example: terminal output"><code>$ stash sync
+error: no config found at ~/.config/stash/config.toml
+  Stash needs a config before it can sync.
+  fix: run `stash init`, or pass --config &lt;path&gt;
+$ echo $?
+1</code></pre></figure>
+  </div>
+  <dl class="places">
+    <div><dt>Web</dt><dd>Product sites, web apps, dashboards, docs, charts and email, on phones first</dd></div>
+    <div><dt>AI features</dt><dd>Waiting, streaming, tool calls, approvals, and undo for what an agent did</dd></div>
+    <div><dt>Mac</dt><dd>Menus, shortcuts, menu bar apps and Settings, and Electron or Tauri without web habits</dd></div>
+    <div><dt>iPhone, iPad, Android</dt><dd>Each platform’s own navigation, text sizes, gestures and permissions</dd></div>
+    <div><dt>Windows, Linux</dt><dd>High contrast, display scaling, tray rules and installers</dd></div>
+    <div><dt>Terminal</dt><dd>Help text, errors, exit codes, colour only where it belongs, and full-screen apps that give the terminal back</dd></div>
+  </dl>
 </section>
 
 <section class="section wrap split" id="numbers">
@@ -186,8 +203,8 @@
       <div class="cmd"><pre tabindex="0" aria-label="Command for other agents"><code>npx skills add https://github.com/mohitkap12-a11y/handmade</code></pre><button class="copy" type="button" aria-label="Copy the command for other agents" data-copy="npx skills add https://github.com/mohitkap12-a11y/handmade">Copy</button></div></div>
     <ul class="facts">
       <li>Nothing runs by itself. There are no hooks, no servers and no telemetry.</li>
-      <li>There is no component library and no set of themes. It works with what your project already uses.</li>
-      <li>It won’t invent customers, numbers or screenshots for you.</li>
+      <li>It works with the components and styles your project already has.</li>
+      <li>Customers, numbers and screenshots come from you. It asks before it would make one up.</li>
     </ul>
     <p>Start with <code>/handmade:ux-init</code>, or read the <a href="docs/">quick start</a>.</p>
   </div>

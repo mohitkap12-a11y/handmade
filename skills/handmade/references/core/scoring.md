@@ -15,7 +15,7 @@ A failed P0 is listed above the score. No score makes up for lost data.
 
 ## Two more lenses, when asked
 
-**Can people use it?** Walk one real task and mark each of the ten usability heuristics (Nielsen) from 0, absent, to 4, nothing to add: status is visible, speaks the user's language, control and undo, consistent, prevents errors, recognition over recall, quick for experts, nothing unneeded, helps recovery, help where needed.. Give the screen or line that earned each low mark.
+**Can people use it?** Walk one real task and mark each of the ten usability heuristics (Nielsen) from 0, absent, to 4, nothing to add: status is visible, speaks the user's language, control and undo, consistent, prevents errors, recognition over recall, quick for experts, nothing unneeded, helps recovery, help where needed. Give the screen or line that earned each low mark.
 
 **How heavy is it?** At each decision point, count what the person must hold in mind. Up to four is comfortable. Beyond that, look for a default, a grouping, or a step that can wait. Watch for information needed on one screen and shown on another.
 

@@ -32,6 +32,10 @@ After that run we opened three of the missed samples and fixed one gap, styles w
 
 The files belong to their authors and aren't copied here.
 
+## Real repositories, version 1 only
+
+In December 2026 version 1 reported 9 leads in GitHub CLI (671 files), 17 in Maccy (120) and 16 in taxonomy, a Next.js template (150), with tests left out. These have not been run again with version 2.
+
 ## Not run
 
 - **`claude plugin eval .`**, the agent with and without the plugin. It uses the owner's Claude usage, so there are no published results yet. This is the test that would show whether the guidance makes better interfaces, and until it is run, nobody should claim that it does.

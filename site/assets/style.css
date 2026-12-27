@@ -121,10 +121,13 @@ pre { overflow-x: auto; line-height: 1.6; }
 @media (prefers-color-scheme: dark) { .marked { border-color: var(--edge); } }
 .marked > figcaption { padding: var(--s4) var(--s4) var(--s3); }
 .marked > figcaption p { font-size: 16px; color: var(--quiet); margin-top: var(--s1); }
-.mock { border-block: 1px solid var(--line); padding: var(--s5) var(--s5) var(--s5) 52px; min-height: 306px; }
-.part { position: relative; }
+.mock { border-block: 1px solid var(--line); padding: var(--s5) var(--s5) var(--s5) 52px; }
+/* Both versions share one cell, so fixing one never moves the page */
+.part { position: relative; display: grid; align-items: start; }
+.part > .was, .part > .now { grid-area: 1 / 1; min-width: 0; }
+.part > .go { justify-self: start; }
 .part + .part { margin-top: var(--s3); }
-.part[data-done] .was, .part:not([data-done]) .now { display: none; }
+.part[data-done] .was, .part:not([data-done]) .now { visibility: hidden; }
 .part > .pin { position: absolute; left: -40px; top: 0; width: 26px; height: 26px; border: 2px solid var(--mark); border-radius: 50%; color: var(--mark); font: 800 14px/22px var(--text); text-align: center; }
 .part[data-done] > .pin { visibility: hidden; }
 .mock .small-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--quiet); }
@@ -198,8 +201,19 @@ pre { overflow-x: auto; line-height: 1.6; }
 .moments dt { font-size: 21px; font-weight: 750; letter-spacing: -0.015em; }
 .moments dd + dd { font-size: 16px; color: var(--quiet); }
 .moments code { white-space: nowrap; }
+.terms { display: grid; gap: var(--s5) var(--s6); margin-bottom: var(--s6); }
+.terms > * { min-width: 0; }
+.term { background: var(--sheet); margin-top: var(--s2); padding: var(--s4); font-size: 15px; line-height: 1.6; }
+.places { display: grid; column-gap: var(--s6); }
+.places > div { padding-block: var(--s4); border-top: 1px solid var(--line); }
+.places dt { font-weight: 750; }
+.places dd { max-width: 34em; }
+@media (min-width: 820px) { .terms, .places { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .term { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; } }
 .moments dd a { display: inline-block; padding-block: 2px; }
-.figures tbody th { font-weight: 400; }
+.figures tbody th { font-weight: 400; overflow-wrap: anywhere; }
+.figures .num { overflow-wrap: anywhere; }
+@media (min-width: 641px) { .figures { table-layout: fixed; } .figures .num { width: 7.5em; } }
 .figures + p { margin-top: var(--s4); max-width: 38em; font-size: 16px; }
 .moments > div > *, .install-list > * { min-width: 0; }
 @media (min-width: 720px) {
@@ -226,10 +240,13 @@ th, td { text-align: left; vertical-align: top; padding: var(--s3) var(--s5) var
 thead th { border-bottom: 2px solid var(--ink); font-size: 15px; }
 tbody th { font-weight: 750; }
 .stack th code { white-space: nowrap; }
-.nob { white-space: nowrap; }
+@media (min-width: 641px) { .nob { white-space: nowrap; } }
 .args { font-weight: 400; font-size: 15px; color: var(--quiet); }
-@media (min-width: 641px) { .cmds { table-layout: fixed; } .cmds th:nth-child(1) { width: 32%; } .cmds th:nth-child(2) { width: 19%; } .cmds th:nth-child(4) { width: 19%; } }
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (min-width: 641px) {
+  .cmds, .rules, .tells { table-layout: fixed; } .cmds td, .rules td, .tells td, .tells th { overflow-wrap: anywhere; }
+  .rules th:nth-child(1) { width: 62px; } .rules th:nth-child(2) { width: 62px; } .tells tr > :nth-child(1) { width: 58px; }
+  .cmds th:nth-child(1) { width: 32%; } .cmds th:nth-child(2) { width: 19%; } .cmds th:nth-child(4) { width: 19%; } }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 caption { text-align: left; color: var(--quiet); font-size: 16px; padding-bottom: var(--s3); }
 
 /* Plain lists of facts */

@@ -155,7 +155,7 @@ def rules():
         mine = sorted((r for r in RULES if r[2] == key), key=lambda r: (scan.SEV_ORDER[r[1]], re.sub(r"\d", "", r[0]), int(re.sub(r"\D", "", r[0]))))
         rows = "".join(f'<tr><th scope="row"><code>{i}</code></th><td>{s}</td><td data-l="Finds:">{html.escape(m, quote=False)}{" (whole project)" if repo else ""}</td><td data-l="Try:">{html.escape(f, quote=False)}</td></tr>'
                        for i, s, _, m, f, repo in mine)
-        out += (f'<h2 id="{key}">{title}</h2><table class="stack"><thead><tr><th scope="col">ID</th><th scope="col">Level</th><th scope="col">What it finds</th>'
+        out += (f'<h2 id="{key}">{title}</h2><table class="stack rules"><thead><tr><th scope="col">ID</th><th scope="col">Level</th><th scope="col">What it finds</th>'
                 f'<th scope="col">What to do</th></tr></thead><tbody>{rows}</tbody></table>')
     assert {r[2] for r in RULES} == {g for g, _ in GROUPS}
     return out
@@ -167,7 +167,7 @@ def tells():
         body = src.split(f"## {sec}\n", 1)[1].split("\n## ", 1)[0]
         rows = [[c.strip() for c in ln.strip("|").split("|")] for ln in body.splitlines() if ln.startswith("| A")]
         heads = [c.strip() for c in next(ln for ln in body.splitlines() if ln.startswith("| ID")).strip("|").split("|")]
-        out += f'<h2>{sec}</h2><table class="stack"><thead><tr>' + "".join(f'<th scope="col">{h}</th>' for h in heads) + "</tr></thead><tbody>"
+        out += f'<h2>{sec}</h2><table class="stack tells"><thead><tr>' + "".join(f'<th scope="col">{h}</th>' for h in heads) + "</tr></thead><tbody>"
         for r in rows:
             out += f'<tr id="{r[0]}"><td><code>{r[0]}</code></td><th scope="row">{md(r[1])}</th>' + "".join(f'<td data-l="{h}:">{md(c)}</td>' for h, c in zip(heads[2:], r[2:])) + "</tr>"
         out += "</tbody></table>"
