@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handmade: design, write, build and check any interface with your agent</title>
+<meta name="description" content="A free plugin for Claude Code that covers the whole job of making an interface.">
+<style>
+@font-face{font-family:Solway;font-weight:400;src:url(fonts/solway-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Solway;font-weight:500;src:url(fonts/solway-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Solway;font-weight:700;src:url(fonts/solway-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Spline Sans Mono";font-weight:500;src:url(fonts/spline-sans-mono-latin-500-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+body{background:#14263a;color:#f6eedd;font-family:Solway,Georgia,serif}
+/* one unit is a hundredth of the picture's width, so the words keep their place on the roof */
+.house{--u:max(1vw,8.2px);position:relative;width:calc(100*var(--u));aspect-ratio:16/10;background:#14263a}
+.house>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.3em}
+header{position:absolute;left:calc(3.75*var(--u));top:calc(2.3*var(--u));display:flex;align-items:baseline;gap:calc(2.2*var(--u));font-size:max(15px,calc(1.25*var(--u)))}
+header a{text-decoration:none;padding:.35em 0}
+header a:hover{text-decoration:underline}
+header .name{font-weight:700;font-size:1.5em;margin-right:calc(.6*var(--u))}
+.words{position:absolute;left:calc(3.75*var(--u));bottom:calc(33.9*var(--u));width:calc(46*var(--u))}
+h1{font-weight:700;font-size:calc(3.45*var(--u));line-height:1.14;letter-spacing:-.018em}
+.words p{margin-top:calc(1.25*var(--u));font-size:max(15px,calc(1.42*var(--u)));line-height:1.5;max-width:29em;text-wrap:balance;color:#e9e4d8}
+/* the painted sign standing on the edge of the roof */
+.sign{position:absolute;left:3.9%;top:49.5%;width:34.0%;height:6.1%;display:flex;align-items:center;justify-content:space-between;padding:0 .9% 0 1.1%;color:#fbf3e1}
+.sign code{font:500 calc(1.16*var(--u))/1 "Spline Sans Mono",monospace;white-space:nowrap}
+.sign button{font:500 calc(1.12*var(--u))/1 Solway,serif;color:#ffd08a;background:none;border:0;padding:.7em .3em;cursor:pointer}
+.sign button:hover{text-decoration:underline;text-underline-offset:.3em}
+:focus-visible{outline:2px solid #ffd08a;outline-offset:3px;border-radius:3px}
+</style>
+</head>
+<body>
+<main class="house">
+<img src="house.webp" width="1920" height="1200" alt="A model workshop house at dusk, cut open to show its rooms. Plans and a model window in the attic, the word Send on the wall of the writing room, drawers of cards, a giant switch and a window frame being made on the ground floor, and a phone and a Mac window on stands under a lamp.">
+<header>
+<a class="name" href="#">Handmade</a>
+<a href="real-fixes.html">Real fixes</a>
+<a href="docs/">Docs</a>
+<a href="https://github.com/mohitkap12-a11y/handmade">GitHub</a>
+</header>
+<div class="words">
+<h1>Design, write, build<br> and check any interface<br> with your agent</h1>
+<p>A free plugin for Claude Code. It covers websites, Mac and phone apps, dashboards, email and the command line.</p>
+</div>
+<div class="sign"><code>claude plugin install handmade@handmade</code><button type="button" onclick="navigator.clipboard.writeText('claude plugin install handmade@handmade').then(()=>{this.textContent='Copied'})">Copy</button></div>
+</main>
+</body>
+</html>
