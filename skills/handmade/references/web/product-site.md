@@ -2,7 +2,8 @@
 
 Purpose of a tool's website: in ~5 seconds a visitor knows **what it is, who it's for, why it's better, and how to get it** — then can verify with real proof.
 
-## Page structure that works (adapt, don't template-copy)
+## Page structure that works for a tool (adapt, don't template-copy)
+Other jobs need other shapes: see `../design/page-shapes.md`. Decide the direction first with `../design/direction.md`.
 1. **Hero**: product name + one concrete sentence of what it does ("Search everything you've copied, instantly, from the menu bar."). Primary CTA = the real action (Download for macOS / `brew install x` / Open app). Secondary = docs or demo. Real product screenshot or short muted looping video at actual UI scale.
 2. **Proof of the core job**: 2–4 sections, each = one capability shown with a real screenshot/GIF + a specific sentence. Show, don't adjective.
 3. **Details power users check**: keyboard shortcuts, privacy (what data leaves the machine), system requirements (macOS 14+, Apple silicon/Intel, Windows/Linux builds), file size, open source link, changelog.
@@ -22,7 +23,7 @@ Purpose of a tool's website: in ~5 seconds a visitor knows **what it is, who it'
 - Product UI is the hero visual. Crisp @2x screenshots in a realistic window frame or none; same light/dark as site theme; no fake 3D tilted mockups by default.
 - Typography: body 16–18 px, line-height 1.5–1.7, measure 60–75 characters; clear heading scale (≤ 4 sizes).
 - Dark mode support via `prefers-color-scheme` if the product audience lives in dark mode (dev tools) — tested, not inverted.
-- Motion minimal: subtle reveal on hero at most; no scroll-jacking; respect `prefers-reduced-motion`.
+- Motion minimal: one authored moment at most, content visible without it (`../core/motion.md`); no scroll-jacking; respect `prefers-reduced-motion`.
 
 ## Performance (budget)
 - LCP < 2.5 s, INP < 200 ms, CLS < 0.1 on mobile 4G. Aim for static/SSG pages.

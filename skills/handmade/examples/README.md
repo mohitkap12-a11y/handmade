@@ -8,7 +8,12 @@ Agents learn more from examples than from rules. When building on a surface, rea
 | macos-menubar-popover.md | macOS menu bar | instant open, search focus, keyboard, Quit/Settings, template icon |
 | ios-onboarding.md | iOS | time-to-value, contextual permissions, fair paywall |
 | web-hero.md | website | specific headline, OS-aware download, real product visual, no fake proof |
+| web-second-wave.md | website | the tasteful default (cream, serif, labels, three cards) and a page built from the subject |
 | web-pricing.md | website | honest pricing table and terms |
+| motion-popover.md | web | a menu that opens from its trigger, reverses midway, and respects reduced motion |
+| stress-table-row.md | web | a table row that survives long names, missing values and phones |
+| agent-approval.md | AI features | asking before an agent sends something |
+| android-delete.md | Android Compose | delete with undo, insets, 48 dp targets, TalkBack |
 | empty-and-error-states.md | any | specific, actionable state copy |
 | cli-error.md | CLI | what/why/fix, stderr, exit codes |
 | cli-help.md | CLI | examples-first help |

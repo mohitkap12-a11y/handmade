@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><title>Scroll</title>
+<style>
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; } /* seed: A17 */
+.reveal.on { opacity: 1; transform: none; }
+.menu { transition: opacity .2s ease-in; } /* seed: MO2 */
+.card-hover { transition: all .3s; } /* seed: MO4 */
+.pop-in { transform: scale(0); } /* seed: MO2 */
+.shell { height: 100vh; } /* seed: MW1 */
+input { font-size: 14px; } /* seed: MW2 */
+.legal { font-size: 10px; } /* seed: V2 */
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(40px); } }
+</style></head>
+<body>
+<h1>One</h1>
+<section class="reveal"><p>First</p></section>
+<h3>Skipped a level</h3> <!-- seed: W4 -->
+<script>new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.add("on"); }); });</script>
+</body>
+</html>

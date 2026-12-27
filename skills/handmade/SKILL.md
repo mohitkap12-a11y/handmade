@@ -1,6 +1,6 @@
 ---
 name: handmade
-description: UX that feels handmade, not generated. Use whenever building, changing or reviewing anything a user sees or types into - app screens, menu bar apps, settings, lists, forms, delete/save/sync flows, onboarding, paywalls, websites, landing and docs pages, emails, charts, CLI commands, flags, help text, errors and TUIs - on macOS, iOS/iPadOS, Windows, Linux or the web. Also use for "review UX", "polish", "feels janky/generic/AI-made", "button hangs", "add undo", "loading/empty/error state", "native feel", "HIG", "accessibility", "keyboard shortcuts".
+description: UX that feels handmade, not generated. Use whenever building, changing or reviewing anything a user sees or types into - app screens, menu bar apps, settings, lists, forms, delete/save/sync flows, onboarding, paywalls, websites, landing and docs pages, emails, charts, dashboards, AI chat and agent interfaces, CLI commands, flags, help text, errors and TUIs - on macOS, iOS/iPadOS, Android, Windows, Linux or the web. Also use for "review UX", "polish", "redesign", "make it bolder", "feels janky/generic/AI-made", "button hangs", "add undo", "loading/empty/error state", "native feel", "HIG", "accessibility", "design tokens".
 when_to_use: Building or reviewing any user-facing UI, page, copy, command or output; fixing UX bugs; removing generic AI-looking design or copy.
 license: MIT (code) / CC-BY-4.0 (docs)
 ---
@@ -12,7 +12,7 @@ license: MIT (code) / CC-BY-4.0 (docs)
 Paths below are relative to this skill's directory (`${CLAUDE_SKILL_DIR}`).
 
 ## Step 0 — Read the project's direction
-1. Look for `DESIGN.md` (repo root, `docs/`, or `.handmade/`). If it exists, **it overrides generic taste defaults** in this skill (never overrides accessibility or interaction-safety rules). Follow its tokens, voice, references and glossary exactly.
+1. Look for `DESIGN.md` (repo root, `docs/`, or `.handmade/`). If it exists, **it overrides generic taste defaults** in this skill (never overrides accessibility or interaction-safety rules). Follow its tokens, voice, references and glossary exactly. Its "Kept on purpose" and "Learned" sections are decisions already made: don't raise them again.
 2. If it doesn't exist and you are building visible UI or copy: write a short provisional direction in your plan using `templates/DESIGN.md` headings, and suggest running `/handmade:ux-init` to make it permanent. Don't invent a brand silently.
 
 ## Step 1 — Detect surfaces, load only what applies
@@ -23,8 +23,10 @@ Paths below are relative to this skill's directory (`${CLAUDE_SKILL_DIR}`).
 | `import UIKit`, iOS deployment target, `TabView` + `NavigationStack` on iPhone | iOS / iPadOS | `references/ios/ios-ipados.md` |
 | `electron`, `@tauri-apps`, `src-tauri/` | desktop web-shell | `references/macos/electron-tauri.md`, `references/web/web-app.md`, + OS convention files |
 | `*.xaml`, WinUI/WPF/WinForms, `.csproj` with `UseWPF`/WinUI | Windows desktop | `references/desktop/windows.md` |
+| `AndroidManifest.xml`, Jetpack Compose, `res/layout`, React Native or Flutter with an `android/` folder | Android | `references/android/android.md` |
 | GTK/libadwaita, Qt/QML, `.desktop` files, Flatpak manifest | Linux desktop | `references/desktop/linux.md` |
-| `next`, `astro`, `vite`, `remix`, `nuxt`, `sveltekit`, `index.html`, Tailwind | web | `references/web/web-app.md`; marketing pages → `product-site.md`; docs → `docs-sites.md` |
+| `next`, `astro`, `vite`, `remix`, `nuxt`, `sveltekit`, `index.html`, Tailwind | web | `references/web/web-app.md`; phones and touch → `mobile-web.md`; tables, admin, analytics → `dashboards.md`; marketing pages → `product-site.md`; docs → `docs-sites.md` |
+| `ai`, `@ai-sdk`, `openai`, `@anthropic-ai/sdk`, streaming answers, tool calls, approvals | AI features | `references/web/ai-interfaces.md` |
 | `.mjml`, `react-email`, `emails/`, transactional templates | email | `references/web/email.md` |
 | charts: `recharts`, `d3`, `chart.js`, `Swift Charts`, `plotly`, `matplotlib` | data viz | `references/web/charts-dataviz.md` |
 | `cobra`, `clap`, `click`, `typer`, `argparse`, `commander`, `yargs`, `oclif`, `urfave/cli` | CLI | `references/terminal/cli.md` |
@@ -33,7 +35,22 @@ Paths below are relative to this skill's directory (`${CLAUDE_SKILL_DIR}`).
 | `Localizable`, `.xcstrings`, `i18n`, `locales/`, `gettext`, RTL | localization | `references/flows/i18n.md` |
 
 **Always load:** `references/core/principles.md`, `core/interaction-feedback.md`, `core/states-and-copy.md`, `core/accessibility.md`, `core/anti-slop.md`.
-**When creating visuals or copy:** also `references/taste/references.md` and the matching files in `examples/`. Examples beat rules: imitate the *good* halves.
+
+**Then only what the task needs:**
+
+| The task involves | Load |
+|---|---|
+| anything visual, new or changed | `core/ai-tells.md`, `design/type-color-layout.md`, `taste/references.md`, matching `examples/` |
+| "what should it look like", a new page or a redesign | `design/direction.md`, `design/page-shapes.md` |
+| motion, gestures, transitions | `core/motion.md` |
+| lists, tables, cards, forms, profiles | `core/stress-data.md` |
+| page copy, headlines, launch text | `core/copywriting.md` |
+| screenshots, icons, logos, social cards, slides | `design/visuals.md` |
+| tokens, components, an existing design system, handoff | `design/systems.md` |
+| user research, reviews, usability tests | `design/research.md` |
+| a score or a comparison | `core/scoring.md` |
+
+Examples beat rules: imitate the *good* halves.
 
 ## Step 2 — Pick the mode
 
@@ -47,8 +64,23 @@ Write a **UX spec** first (format: `templates/ux-spec.md`; keep it in the plan u
 4. Report with `templates/report.md`, P0 first. Fix in severity order unless the user asked for review only.
 5. For high-stakes reviews, or when you wrote the code yourself, delegate to the `ux-auditor` agent (fresh context, so you aren't grading your own work) and `ux-verifier` (runs and looks at the real thing).
 
+### DESIGN (what should it be?)
+Decide before drawing: `design/direction.md`. Say in one line which kind of surface this is (work, read, decide, experience) and what must stay. Three directions that differ in structure, one recommendation. Then BUILD.
+
 ### POLISH (user picks issues)
 Fix only the chosen items, smallest diff, in the product's own style; re-verify each.
+
+### Plain requests and the command behind them
+The commands are for people. If someone asks in their own words, follow the same file yourself.
+
+| They say | Follow |
+|---|---|
+| "make it pop", "too busy", "more premium" | `../ux-tune/SKILL.md` |
+| "redesign this" | `../ux-redesign/SKILL.md` |
+| "show me options" | `../ux-prototype/SKILL.md` |
+| "what if the name is really long" | `../ux-stress/SKILL.md` |
+| "this animation feels off" | `../ux-motion/SKILL.md` |
+| "always / never do that" | `../ux-learn/SKILL.md` |
 
 ## Severity
 - **P0 Broken trust** — data loss; destructive action with no undo/confirm; frozen UI; silent failure; double-submit; secrets exposed; CLI exits 0 on failure; terminal left broken; page unusable on mobile; fabricated testimonials/stats.
@@ -61,6 +93,7 @@ Fix only the chosen items, smallest diff, in the product's own style; re-verify 
 - Prefer platform components over custom ones.
 - Never block the UI thread / event loop with I/O.
 - Every async action follows `core/interaction-feedback.md` §2; every destructive action follows §4.
+- One AI tell is a question, a cluster is a finding (`core/ai-tells.md`). Never swap one default look for its opposite.
 - Write real, specific copy. No placeholder text, no emoji decoration, no marketing fluff inside tools. Never invent testimonials, metrics, logos or user counts.
 - Minimal diffs; no drive-by refactors; no new dependency without saying why.
 - Product decisions (removing features, pricing, brand changes) go under **Needs decision**. Don't guess.
@@ -72,15 +105,18 @@ Fix only the chosen items, smallest diff, in the product's own style; re-verify 
 - **Keyboard only** through the changed flow.
 - **Appearance:** light, dark, increased contrast, reduced motion, smallest and largest window/viewport (web 320 px), largest Dynamic Type (iOS).
 - **Terminal:** pipe through `| cat`, `NO_COLOR=1`, a 60-column window, and PowerShell if cross-platform.
-- **Web:** Lighthouse or equivalent, CLS ≈ 0, throttled network.
+- **Web:** `python3 scripts/render_check.py <dir or url>` measures the finished page in the Chrome you already have, at phone and desktop widths. Then Lighthouse or equivalent, and a throttled network.
+- **Worst-case data** in every list, table, card and form you touched.
 - **Look at it:** screenshot and inspect it like a picky designer. Ask "Could this be any product?" If yes, it isn't done.
 
 ## Files in this skill
-- `references/core/*` — principles, async/undo contract, states & copy, accessibility, anti-slop
-- `references/{macos,ios,desktop,web,terminal,flows}/*` — surface-specific rules
+- `references/core/*` — principles, async/undo contract, states & copy, accessibility, anti-slop, AI tells, motion, worst-case data, copywriting, scoring
+- `references/design/*` — direction, page shapes, type/colour/layout, visuals, systems, research
+- `references/{macos,ios,android,desktop,web,terminal,flows}/*` — surface-specific rules
 - `references/taste/references.md` — real products to study and what to take from each
-- `references/review-checklist.md` — ID'd checklist (C, M, MB, E, I, D, W, EM, DV, DS, F, T, TU)
+- `references/review-checklist.md` — ID'd checklist (C, A, MO, V, M, MB, E, I, AN, D, W, MW, WK, AG, EM, DV, DS, F, T, TU)
 - `examples/*.md` — bad → good pairs per surface
 - `templates/` — `DESIGN.md`, `ux-spec.md`, `report.md`
-- `scripts/ux_scan.py` — lead finder (`--json`, `--diff`, `handmade-ignore:` comments, `.handmaderc.json`)
+- `scripts/ux_scan.py` — lead finder over source files (`--json`, `--sarif`, `--github`, `--diff`, `handmade-ignore:` comments, `.handmaderc.json`)
+- `scripts/render_check.py` — measures the rendered page in an installed Chrome, Edge or Chromium
 - `references/sources.md` — upstream guidelines and companion skills

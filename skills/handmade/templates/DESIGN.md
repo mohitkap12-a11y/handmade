@@ -60,6 +60,18 @@ One memorable, specific thing that makes this product recognisable (e.g. "the me
 - Do:
 - Don't:
 
+## Kept on purpose
+Looks a reviewer might question, and why they stay (IDs from `ai-tells.md`):
+- 
+
+## Learned
+Corrections, dated, in the owner's words. Added by `/handmade:ux-learn`.
+- 
+
+## Direction log
+What was chosen before and what was rejected, so the next direction isn't the same one.
+- 
+
 ## 11. Accessibility commitments
 Contrast ≥ 4.5:1 · full keyboard · VoiceOver/screen reader labels · reduced motion · Dynamic Type/zoom 200%.
 

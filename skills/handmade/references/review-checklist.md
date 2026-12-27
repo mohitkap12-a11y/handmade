@@ -2,6 +2,8 @@
 
 Walk only the sections for detected surfaces. Each item: ✅ pass / ❌ issue (cite file:line) / n/a. Default severity in brackets.
 
+Checklist version 2.0. For a score, see `core/scoring.md`, and compare only scores taken with the same version and the same checks.
+
 ## C — Core (every surface)
 - C1 [P0] Every destructive action has undo or explicit confirmation (core/interaction-feedback §4).
 - C2 [P0] No I/O on UI thread / event loop; UI never freezes.
@@ -18,8 +20,33 @@ Walk only the sections for detected surfaces. Each item: ✅ pass / ❌ issue (c
 - C13 [P2] Reduce Motion / reduced transparency / high contrast respected.
 - C14 [P2] Copy: specific errors with next step, verbs on buttons, consistent nouns, no filler (core/states-and-copy).
 - C15 [P2] No AI slop visuals or copy (core/anti-slop).
-- C16 [P3] Motion 150–250 ms, explains state changes, no gratuitous animation.
+- C16 [P3] Motion explains state changes and nothing else (details: MO).
 - C17 [P3] Spacing/type scale consistent; alignment clean; long text truncates gracefully.
+
+- C18 [P1] Survives worst-case data: long, empty, zero, thousands, missing, other scripts (core/stress-data).
+
+## A — The AI look (core/ai-tells)
+Judge the page as a whole. One tell alone is a question for the owner, not a finding. Skip anything under "Kept on purpose" in DESIGN.md.
+- A0 [P2] No cluster: fewer than three of A1–A20 on one page.
+- A1 [P3] Cream ground, serif display, clay accent · A2 [P3] near-black with neon or glow · A3 [P3] label above a heading · A4 [P3] one accented headline word · A5 [P3] side stripe on a rounded card · A6 [P3] card in a card · A7 [P3] three equal icon cards · A8 [P3] numbered sections that aren't steps · A9 [P3] middle-dot strings, arrows on links · A10 [P3] decorative status dots · A11 [P3] mono as costume · A12 [P3] hairline plus wide shadow · A13 [P3] stat strip · A14 [P3] default face, unexamined · A15 [P3] grid, stripe, grain or blob texture · A16 [P3] marquee or typing cursor · A17 [P2] content hidden until scrolled to · A18 [P2] invented product screen · A19 [P3] hard offset shadow by reflex · A20 [P3] generated copy cadence.
+- A21 [P2] Swap test: with a rival's name on it, the page stops making sense.
+
+## V — Visual craft (design/type-color-layout, page-shapes, visuals)
+- V1 [P2] One clear first thing on every screen; reading order matches priority.
+- V2 [P2] Type roles are distinct; measure 45–75 characters; nothing under 12 px that must be read.
+- V3 [P2] Every colour has a role; the action colour isn't decoration.
+- V4 [P2] Space inside groups is clearly smaller than space between them; one scale.
+- V5 [P2] The page is built around the visitor's job, not hero, cards, quote, button.
+- V6 [P1] Pictures show the real thing, are current, and carry a fact.
+- V7 [P2] Tokens used where they exist; no second system beside the first.
+
+## MO — Motion (core/motion)
+- MO1 [P2] Nothing animates on actions seen 100+ times a day or started from the keyboard.
+- MO2 [P2] Ease-out in and out, exits shorter, within the duration table; no `scale(0)`.
+- MO3 [P1] Interruptible: reverses midway, never blocks input, ends in the last requested state.
+- MO4 [P2] Only transform and opacity, named properties; no `transition: all`.
+- MO5 [P1] Reduced motion drops movement and keeps meaning.
+- MO6 [P2] Gestures follow the finger, keep its speed, and have a visible alternative.
 
 ## M — macOS (native & web-shell)
 - M1 [P1] Standard menu bar structure; every command in a menu; items disable when unavailable.
@@ -66,6 +93,30 @@ Walk only the sections for detected surfaces. Each item: ✅ pass / ❌ issue (c
 - W9 [P2] Dark mode correct (if offered); `color-scheme` set.
 - W10 [P0] No fabricated testimonials, stats, or logos.
 
+## MW — Web on phones (web/mobile-web)
+- MW1 [P1] Full-height parts use `svh`/`dvh`, so nothing hides behind the browser bar.
+- MW2 [P1] Fields are 16 px or larger; no zoom on focus.
+- MW3 [P2] Fixed bars respect safe areas.
+- MW4 [P1] Targets 44 px, or 24 px with clear space.
+- MW5 [P2] Hover styles gated; nothing exists only on hover; presses show at once.
+- MW6 [P1] Nothing moves after it appears (CLS < 0.1).
+
+## WK — Work screens (web/dashboards)
+- WK1 [P1] The screen answers its question first; exceptions before totals.
+- WK2 [P2] Numbers have unit, comparison, range and freshness; failed data never shows as zero.
+- WK3 [P1] Tables: aligned figures, fixed headers, stable order under the pointer, keyboard selection.
+- WK4 [P1] Filters visible, removable, in the URL; "no results" offers to clear them.
+- WK5 [P2] Matches neighbouring screens in titles, actions and density.
+
+## AG — AI features and agents (web/ai-interfaces)
+- AG1 [P1] Waiting shows what is really happening, with a way to stop. No invented steps.
+- AG2 [P1] Streaming doesn't jump or steal scroll; stopping keeps what arrived.
+- AG3 [P2] Tool use reads as one human line each, details folded, failures visible.
+- AG4 [P0] Anything that sends, spends, deletes or publishes shows the exact action and waits for a yes.
+- AG5 [P1] Sources at the claim; doubt and gaps stated.
+- AG6 [P1] Agent changes can be listed and undone; the ones that can't say so.
+- AG7 [P1] The draft is never lost.
+
 ## T — CLI
 - T1 [P0] Non-zero exit on failure; documented exit codes; usage errors exit 2.
 - T2 [P0] Secrets never required as flags or echoed in output/logs.
@@ -99,6 +150,14 @@ Walk only the sections for detected surfaces. Each item: ✅ pass / ❌ issue (c
 - I6 [P2] iPad: split view, pointer, keyboard shortcuts, multitasking sizes.
 - I7 [P2] Haptics purposeful, not on every tap; state restoration via SceneStorage.
 - I8 [P2] No hamburger menus, stacked modals, alerts for success.
+
+## AN — Android (android/android)
+- AN1 [P1] System Back works everywhere, with predictive preview.
+- AN2 [P2] Navigation bar, rail or drawer by window size; two panes on large screens.
+- AN3 [P1] Edge to edge with correct insets, including the keyboard.
+- AN4 [P1] Targets 48 dp or more.
+- AN5 [P1] Text in `sp`, usable at 200%; TalkBack names on controls.
+- AN6 [P1] Permissions in context; denied twice links to settings.
 
 ## D — Windows & Linux desktop
 - D1 [P1] Standard Ctrl shortcuts, context menus, access keys/focus visuals.

@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # /ux-init — write the project's DESIGN.md
 
-Goal: a short, specific DESIGN.md that makes generic output impossible. Template: `${CLAUDE_SKILL_DIR}/../handmade/templates/DESIGN.md`. Taste references: `${CLAUDE_SKILL_DIR}/../handmade/references/taste/references.md`.
+Goal: a short, specific DESIGN.md that makes generic output impossible. Template: `${CLAUDE_SKILL_DIR}/../handmade/templates/DESIGN.md`. How to find a direction: `${CLAUDE_SKILL_DIR}/../handmade/references/design/direction.md`. Taste references: `${CLAUDE_SKILL_DIR}/../handmade/references/taste/references.md`.
 
 User notes: $ARGUMENTS
 

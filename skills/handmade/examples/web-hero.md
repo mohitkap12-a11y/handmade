@@ -22,7 +22,7 @@
     <p>Stash lives in your Mac's menu bar and keeps your clipboard history private and on-device.
        Press <kbd>⌥</kbd><kbd>Space</kbd>, type two letters, paste.</p>
     <a class="btn-primary" href="/download/mac" data-os-aware>Download for macOS</a>
-    <span class="meta">Free · macOS 14+ · Apple silicon & Intel · 6 MB</span>
+    <span class="meta">Free for macOS 14 and later. 6 MB, Apple silicon and Intel.</span>
     <a class="secondary" href="https://github.com/…/stash">View source on GitHub</a>
   </div>
   <video class="hero-shot" src="/media/stash-search.mp4" poster="/media/stash-search.avif"
