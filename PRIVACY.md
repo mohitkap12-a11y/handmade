@@ -1,10 +1,11 @@
 # Privacy
 
-Handmade collects no data. It has no telemetry, no analytics, no accounts, and no network calls of its own.
+Handmade collects no data. It has no telemetry, no analytics, no accounts, and no network calls of its own. The page check opens the pages you name, so your pages may load things from the network.
 
 ## What the plugin contains
 - **Skills and agents:** Markdown instructions that Claude reads. They run inside your Claude Code (or Cowork / claude.ai) session under your normal permissions and settings.
 - **`ux_scan.py`:** a local Python script that reads files in the directory you point it at and prints results to your terminal. It uses only the Python standard library. In `--diff` mode it runs read-only `git` commands (`git diff`, `git ls-files`). It writes nothing and sends nothing anywhere.
+- **`render_check.py`:** a local Python script that opens your pages in the Chrome, Edge, Chromium or Brave already on your computer, with a temporary profile that it deletes afterwards. A folder is served to 127.0.0.1 only while it runs. It loads whatever your pages load, and it saves screenshots only where you say with `--out`.
 - **No hooks and no MCP servers** ship with the plugin, so nothing runs automatically. `docs/optional-hooks.md` shows hooks you can add yourself.
 
 ## What the agents may do (only in your session, with your permissions)

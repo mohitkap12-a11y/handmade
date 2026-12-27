@@ -616,6 +616,8 @@ def markup_tells(text: str, ext: str, rules: List[CssRule]) -> List[Tuple[str, i
                 if k.tag in ("dl", "dt", "dd"):  # a definition list of figures is data
                     return False
                 leaf = [x for x in ([k] + list(nodes(k))) if x.text.strip()]
+                if k.tag == "li" and leaf and not NUM_ONLY.match(" ".join(leaf[0].text.split())):  # a price list, name first
+                    return False
                 return 2 <= len(leaf) <= 3 and any(NUM_ONLY.match(" ".join(x.text.split())) for x in leaf[:2]) and \
                     all(len(x.text.split()) <= 5 for x in leaf)
             if n.tag not in ("table", "tbody", "tr", "thead", "nav", "ol", "select", "dl") and not all(k.tag in ("dl", "dt", "dd") for k in kids) and 3 <= len(kids) <= 6 and sum(stat(k) for k in kids) >= 3:

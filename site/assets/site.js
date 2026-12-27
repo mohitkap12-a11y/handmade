@@ -75,7 +75,7 @@
     };
     var tell = function () {
       var left = fixes.filter(function (li) { return !("done" in li.dataset); }).length;
-      fixStatus.textContent = left ? left + (left === 1 ? " problem" : " problems") : "All fixed. Now it could only be this shop.";
+      fixStatus.textContent = left ? "Problems left: " + left : "All fixed. Now it could only be this shop.";
       allBtn.textContent = left ? (left === fixes.length ? "Fix all five" : "Fix the rest") : "Put them back";
       return left;
     };

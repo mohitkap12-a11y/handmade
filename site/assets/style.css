@@ -52,7 +52,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--s5); }
-body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.55 var(--text); }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.55 var(--text); overflow-wrap: break-word; }
 img { max-width: 100%; height: auto; }
 h1, h2, h3, h4, h5, p, ul, ol, dl, dd, figure, blockquote, pre { margin: 0; }
 h1, h2, h3, h4, h5 { font-weight: 750; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
@@ -60,6 +60,7 @@ h1 { font-size: clamp(38px, 5.4vw, 68px); font-weight: 800; line-height: 1.02; l
 h2 { font-size: clamp(28px, 3.3vw, 40px); letter-spacing: -0.022em; }
 h3 { font-size: 21px; }
 p { text-wrap: pretty; }
+a, button { overflow-wrap: anywhere; }
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 3px; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
@@ -79,7 +80,8 @@ pre { overflow-x: auto; line-height: 1.6; }
 .header-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--s5); padding-block: var(--s2); }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
 .brand:hover { text-decoration: underline; }
-.brand img { border-radius: 7px; }
+.brand img { border-radius: 7px; flex: none; }
+.header-row > *, .footer-row > * { min-width: 0; }
 .site-header ul { display: flex; flex-wrap: wrap; column-gap: var(--s5); list-style: none; padding: 0; }
 .site-header nav a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; font-size: 16px; }
 .site-header nav a:hover, .site-header nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
@@ -105,7 +107,7 @@ pre { overflow-x: auto; line-height: 1.6; }
 .cmd pre { flex: 1; min-width: 0; padding: var(--s3) var(--s4); font-size: 15px; }
 .cmd code { font-size: 1em; }
 .cmd :focus-visible { outline-color: var(--tape); outline-offset: -4px; }
-.copy { flex: none; font: 700 15px/1 var(--text); color: inherit; background: transparent; border: 0; border-left: 1px solid var(--edge); min-width: 84px; min-height: 48px; padding: 0 var(--s4); cursor: pointer; }
+.copy { flex: 0 1 auto; font: 700 15px/1 var(--text); color: inherit; background: transparent; border: 0; border-left: 1px solid var(--edge); min-width: 84px; min-height: 48px; padding: 0 var(--s4); cursor: pointer; }
 .copy:hover { background: var(--tape); color: var(--on-tape); }
 .copy:active { background: var(--ground); color: var(--ink); }
 @media (max-width: 560px) {
@@ -219,8 +221,9 @@ caption { text-align: left; color: var(--quiet); font-size: 16px; padding-bottom
 .prose > * + * { margin-top: var(--s4); }
 .prose > * + h2 { margin-top: var(--s8); }
 .prose > * + h3 { margin-top: var(--s6); }
-.prose p, .prose li { max-width: 42em; }
+.prose p, .prose li { max-width: 34em; }
 .prose ul, .prose ol { padding-left: 1.3em; }
+.prose li > a:first-child { display: inline-block; padding-block: 2px; }
 .prose li + li { margin-top: var(--s2); }
 .install-list { display: grid; gap: var(--s5); }
 .install-list h3 { margin-bottom: var(--s2); }

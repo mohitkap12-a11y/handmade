@@ -32,7 +32,7 @@
 @media (min-width: 820px) { .pair-grid { grid-template-columns: 1fr 1fr; } }
 .side .tag { margin-bottom: var(--s2); }
 .gap { margin-top: var(--s5); }
-.also, .cap { margin-top: var(--s4); max-width: 42em; }
+.also, .cap { margin-top: var(--s4); max-width: 34em; }
 .cap, .shot figcaption, .product figcaption { font-size: 15px; color: var(--quiet); }
 .shot figcaption, .product figcaption { margin-top: var(--s2); }
 .shot img { width: 100%; }
@@ -62,10 +62,10 @@
 .demo-foot .hint { flex: 1 1 280px; }
 .lists ul { padding-left: 1.2em; margin-top: var(--s3); }
 .lists li + li { margin-top: var(--s2); }
-.steps { max-width: 42em; padding-left: 0; list-style: none; border-top: 2px solid var(--ink); }
+.steps { max-width: 34em; padding-left: 0; list-style: none; border-top: 2px solid var(--ink); }
 .steps li { padding-block: var(--s4); border-bottom: 1px solid var(--line); }
 .steps h3 { margin-bottom: var(--s1); }
-.numbers { max-width: 42em; }
+.numbers { max-width: 34em; }
 .big-figure { font-size: 56px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; margin-bottom: var(--s3); }
 .footnote { margin-top: var(--s3); font-size: 16px; color: var(--quiet); }
 .cmd.one { max-width: 480px; }

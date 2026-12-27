@@ -170,8 +170,8 @@ AUDIT = r"""
   if (broken.length) add('V6', 'P1', `${broken.length} broken image${broken.length > 1 ? 's' : ''}`, broken[0], broken[0].getAttribute('src'));
   const seen1 = e => { const b = box(e); return b.top + scrollY < H - 20 && b.bottom + scrollY > 0; };
   if (h1[0] && !seen1(h1[0])) add('V5', 'P2', 'The h1 is below the first screen', h1[0]);
-  const main = document.querySelector('main') || document.body;
-  const firstAct = [...main.querySelectorAll('a[href],button,input')].some(e => !gone(e) && seen1(e));
+  // the site header and footer don't count; a docs side menu does, because moving on is the action there
+  const firstAct = [...document.querySelectorAll('a[href],button,input')].some(e => !e.closest('body > header, body > footer, [role=banner]') && !gone(e) && seen1(e) && box(e).top + scrollY >= 0 && !e.matches('[href="#main"],[href="#content"]'));
   if (!firstAct) add('V5', 'P2', 'Nothing to act on in the first screen');
 
   // measure

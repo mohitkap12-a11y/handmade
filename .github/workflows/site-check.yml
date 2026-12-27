@@ -58,6 +58,7 @@ jobs:
               if '-320-' in n or '-768-' in n: continue
               im=Image.open(f).convert('RGB')
               if '-390-' in n: im=im.resize((390*3//2,im.height*3//4))
+              im=im.crop((0,0,im.width,min(im.height,16000)))
               b=io.BytesIO(); im.save(b,'WEBP',quality=62,method=6)
               print('IMG',n,base64.b64encode(b.getvalue()).decode())
           P
