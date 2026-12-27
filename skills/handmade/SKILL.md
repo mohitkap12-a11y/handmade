@@ -41,10 +41,11 @@ Paths below are relative to this skill's directory (`${CLAUDE_SKILL_DIR}`).
 | The task involves | Load |
 |---|---|
 | anything visual, new or changed | `core/ai-tells.md`, `design/type-color-layout.md`, `taste/references.md`, matching `examples/` |
-| "what should it look like", a new page or a redesign | `design/direction.md`, `design/page-shapes.md` |
+| "what should it look like", a new page or a redesign | `design/direction.md`, `design/making.md`, `design/page-shapes.md` |
 | motion, gestures, transitions | `core/motion.md` |
 | lists, tables, cards, forms, profiles | `core/stress-data.md` |
 | page copy, headlines, launch text | `core/copywriting.md` |
+| a hero picture, a render, an illustration | `design/making.md` |
 | screenshots, icons, logos, social cards, slides | `design/visuals.md` |
 | tokens, components, an existing design system, handoff | `design/systems.md` |
 | user research, reviews, usability tests | `design/research.md` |
@@ -65,7 +66,7 @@ Write a **UX spec** first (format: `templates/ux-spec.md`; keep it in the plan u
 5. For high-stakes reviews, or when you wrote the code yourself, delegate to the `ux-auditor` agent (fresh context, so you aren't grading your own work) and `ux-verifier` (runs and looks at the real thing).
 
 ### DESIGN (what should it be?)
-Decide before drawing: `design/direction.md`. Say in one line which kind of surface this is (work, read, decide, experience) and what must stay. Three directions that differ in structure, one recommendation. Then BUILD.
+Decide before drawing: `design/direction.md`. Say in one line which kind of surface this is (work, read, decide, experience) and what must stay. Study real references that are open in front of you, find one idea in the subject, decide the one thing to make (`design/making.md`), then finish that one. A page that has to win somebody over follows `../ux-page/SKILL.md`, and the `ux-critic` agent judges its screenshots before the owner does.
 
 ### POLISH (user picks issues)
 Fix only the chosen items, smallest diff, in the product's own style; re-verify each.
@@ -76,6 +77,7 @@ The commands are for people. If someone asks in their own words, follow the same
 | They say | Follow |
 |---|---|
 | "make it pop", "too busy", "more premium" | `../ux-tune/SKILL.md` |
+| "make me a landing page", "it looks like AI" | `../ux-page/SKILL.md` |
 | "redesign this" | `../ux-redesign/SKILL.md` |
 | "show me options" | `../ux-prototype/SKILL.md` |
 | "what if the name is really long" | `../ux-stress/SKILL.md` |
@@ -107,11 +109,12 @@ The commands are for people. If someone asks in their own words, follow the same
 - **Terminal:** pipe through `| cat`, `NO_COLOR=1`, a 60-column window, and PowerShell if cross-platform.
 - **Web:** `python3 scripts/render_check.py <dir or url>` measures the finished page in the Chrome you already have, at phone and desktop widths. Then Lighthouse or equivalent, and a throttled network.
 - **Worst-case data** in every list, table, card and form you touched.
-- **Look at it:** screenshot and inspect it like a picky designer. Ask "Could this be any product?" If yes, it isn't done.
+- **Look at it:** screenshot and inspect it like a picky designer. Ask "Could this be any product?" and "What did somebody make here?" If the answers are yes and nothing, it isn't done.
+- **Let someone else look:** for any page, hand the screenshots to a new `ux-critic` agent without saying what you meant. You can't see your own page.
 
 ## Files in this skill
 - `references/core/*` — principles, async/undo contract, states & copy, accessibility, anti-slop, AI tells, motion, worst-case data, copywriting, scoring
-- `references/design/*` — direction, page shapes, type/colour/layout, visuals, systems, research
+- `references/design/*` — direction, making the picture, page shapes, type/colour/layout, visuals, systems, research
 - `references/{macos,ios,android,desktop,web,terminal,flows}/*` — surface-specific rules
 - `references/taste/references.md` — real products to study and what to take from each
 - `references/review-checklist.md` — ID'd checklist (C, A, MO, V, M, MB, E, I, AN, D, W, MW, WK, AG, EM, DV, DS, F, T, TU)

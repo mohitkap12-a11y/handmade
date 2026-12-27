@@ -1,5 +1,7 @@
 # Pictures, icons, brand pieces and slides
 
+The big picture a page is built around has its own guide: `design/making.md`. This file is for everything else, and for the rules all pictures follow.
+
 ## What to show, in order of preference
 
 1. **The real thing.** A capture of the product, a photo of the place or the object. Ask the owner for it early.
@@ -7,7 +9,8 @@
 3. **A working piece of it,** rebuilt small in the page.
 4. **A diagram** that explains something words can't.
 5. **A licensed photo** of the actual subject. Credit it as the licence asks.
-6. **Type, set well.** Better than a picture that says nothing.
+6. **A rendered object or a drawing with a system,** made with care (`design/making.md`).
+7. **Type, set well,** on work screens, docs and reports. A page that has to win somebody over needs something made.
 
 Never: an invented screen shown as the product, a stock photo of a laptop, a drawing built from circles and rectangles, a person who isn't a customer beside a quote. **Test:** take the picture away. If the page lost no fact, it was decoration.
 

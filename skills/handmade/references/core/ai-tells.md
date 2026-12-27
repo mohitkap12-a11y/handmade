@@ -14,6 +14,8 @@ For each tell you find, ask three questions in order:
 
 "This is fine" is a valid result. Don't invent findings to look thorough, and don't replace one default with its opposite: a page that swaps cream for near-black with one neon accent has only changed templates.
 
+**Passing this list is not the goal.** A page can have none of these and still look generated: neat type, neat rows, nothing made by anyone. That page needs an idea and a picture, not another cleanup. Go to `design/direction.md` and `design/making.md`.
+
 **Order your fixes by depth.** A page can fail on the surface (a colour), in its structure (every section is label, heading, paragraph, three cards) or in its idea (it could be about any product). Fix the deepest one first. New colours on a borrowed structure still read as borrowed.
 
 ## Surface
@@ -34,6 +36,7 @@ For each tell you find, ask three questions in order:
 
 | ID | Tell | Why it reads as generated | Fine when | Do instead |
 |---|---|---|---|---|
+| A21 | **The default skeleton:** heavy headline at the top left, grey paragraph, button or install line, a bordered panel beside or under it, then headings with rows or cards, and no picture anywhere | It is what is left when nobody made anything. New colours, a new font or a dark theme don't change it | A tool people work in, a plain document, a reference page | One made thing that carries the first screen (`design/making.md`) and a first screen composed around it (`design/page-shapes.md`) |
 | A6 | A card inside a card | Containers used instead of grouping | An editor or preview that shows a card | Spacing, a heading or one divider |
 | A7 | Three equal cards, each with a small icon tile, a heading and two lines | Fits any product, so it describes none | Three things that really are parallel and equal | Give the strongest one the space. Show it working |
 | A8 | 01, 02, 03 above sections or cards | A sequence that isn't one | Steps the reader does in order | Drop the numbers |
@@ -53,6 +56,10 @@ For each tell you find, ask three questions in order:
 
 Some specifics are themselves a tell: "Batch 047", "6:12 a.m.", "38% fewer re-runs". If nobody gave you the detail, it is decoration that lies. Leave it out or ask.
 
+**The invented example as the star.** A made-up bakery, bike shop or analytics dashboard in the hero says the maker had nothing real to show. Use the real product, a real before and after, or a real customer who agreed. If a sample is needed to explain something, keep it small and say it's a sample.
+
+**The clever line.** Short sentences with a twist, a contrast or a wink at the reader, one after another. Say what the thing is in the words you'd use on the phone. People who make good things describe them plainly.
+
 ## Over-correction
 
 Rules like these produce their own habits. Check for them after a cleanup.
@@ -64,6 +71,7 @@ Rules like these produce their own habits. Check for them after a cleanup.
 | No em dashes | Comma splices and stubby sentences | Colons, brackets, a full stop where one belongs |
 | No hype | Everything "quiet", "honest", "considered" | A fact in place of any adjective |
 | Be specific | Invented numbers | Ask, or write the plainer line |
+| Have a signature | A theme laid over the same boxes: ruler ticks, terminal chrome, ticket edges | A theme isn't an idea. Change what is on the page, not its costume |
 | Avoid the default font | A stranger font for no reason | The reason comes first |
 
 ## Keeping one on purpose
