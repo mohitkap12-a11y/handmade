@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handmade: design, build and check any interface with your agent</title>
+<meta name="description" content="A free plugin for Claude Code that covers websites, apps, dashboards, email and command-line tools.">
+<style>
+@font-face{font-family:Sansita;font-weight:700;src:url(fonts/sansita-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Sansita;font-weight:800;src:url(fonts/sansita-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Overpass;font-weight:400;src:url(fonts/overpass-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Overpass;font-weight:600;src:url(fonts/overpass-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Overpass Mono";font-weight:500;src:url(fonts/overpass-mono-latin-500-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+html{background:#6f543c}
+body{font-family:Overpass,sans-serif;color:#28313d;overflow-x:hidden}
+/* every size is a share of the picture's width, so the words stay on the boards */
+.loft{--u:calc(max(100vw,160vh)/1280);position:relative;height:100vh;min-height:calc(700*var(--u));overflow:hidden}
+.scene{position:absolute;left:0;top:0;width:calc(1280*var(--u));height:calc(800*var(--u))}
+.scene>img{display:block;width:100%;height:100%}
+.scene>*:not(img){position:absolute}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:calc(3*var(--u)) solid #28313d;outline-offset:calc(3*var(--u))}
+a:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:.1em}
+nav{left:calc(238*var(--u));top:calc(66*var(--u));width:calc(490*var(--u));height:calc(48*var(--u));display:flex;align-items:center;gap:calc(27*var(--u));font-weight:600;font-size:calc(16.5*var(--u))}
+nav .name{font:800 calc(25*var(--u))/1 Sansita,serif;margin-right:auto}
+h1{left:calc(97*var(--u));top:calc(138*var(--u));font:800 calc(51*var(--u))/1.06 Sansita,serif;letter-spacing:-.008em;white-space:nowrap}
+.sub{left:calc(99*var(--u));top:calc(313*var(--u));width:calc(450*var(--u));font-size:calc(18*var(--u));line-height:1.36}
+.cmd{left:calc(103*var(--u));top:calc(385*var(--u));width:calc(344*var(--u));height:calc(50*var(--u));display:flex;align-items:center;padding-left:calc(15*var(--u));font:500 calc(13.3*var(--u))/1 "Overpass Mono",monospace;color:#f7f1e4;white-space:nowrap}
+.copy{left:calc(450*var(--u));top:calc(390*var(--u));width:calc(86*var(--u));height:calc(40*var(--u));border:0;background:none;color:#28313d;font:700 calc(19*var(--u))/1 Sansita,serif;cursor:pointer}
+</style>
+</head>
+<body>
+<main class="loft"><div class="scene">
+<img src="loft.jpg" width="1920" height="1200" alt="Drawing of a sunlit workshop where interface parts are built taller than a person: an app window half painted, a cursor arrow in clamps, a switch, a red Publish button on trestles, a phone, stacked crates as a bar chart and a neon terminal prompt.">
+<nav aria-label="Main"><a class="name" href="./">Handmade</a><a href="real-fixes.html">Real fixes</a><a href="docs/">Docs</a><a href="https://github.com/mohitkap12-a11y/handmade">GitHub</a></nav>
+<h1>Design, build and<br>check any interface<br>with your agent</h1>
+<p class="sub">A free plugin for Claude Code, for websites, apps, dashboards, email and command-line tools.</p>
+<code class="cmd" id="cmd">claude plugin install handmade@handmade</code>
+<button class="copy" type="button">Copy</button>
+</div></main>
+<script>
+const b=document.querySelector('.copy');
+b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(document.getElementById('cmd'));b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1800)};
+</script>
+</body>
+</html>
