@@ -1,0 +1,1 @@
+{"alter":[1280,"document.querySelector('input[value=\"8\"]').click();document.getElementById('locks').scrollIntoView()"],"concurrently":[1280,"document.querySelector('input[value=\"4\"]').click();document.getElementById('locks').scrollIntoView()"],"w900":[900,""]}
