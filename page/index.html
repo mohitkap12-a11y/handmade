@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handmade: design, build and check any interface with your agent</title>
+<meta name="description" content="A free plugin for Claude Code that covers the whole job, for websites, apps, dashboards, email and command-line tools.">
+<style>
+@font-face{font-family:Sansita;font-weight:800;src:url(fonts/sansita-latin-800-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Andika;font-weight:400;src:url(fonts/andika-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Andika;font-weight:700;src:url(fonts/andika-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Fira Mono";font-weight:400;src:url(fonts/fira-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0}
+/* everything is set in units of the picture, so the words stay on the page of the book */
+body{--u:calc(max(100vw,160vh)/1280);background:#ee7f9d;color:#1b1f4a;font:400 max(16px,calc(17*var(--u)))/1.45 Andika,sans-serif}
+.open{position:relative;height:100vh;min-height:560px;overflow:hidden}
+.open>img{position:absolute;left:0;bottom:0;width:calc(1280*var(--u));height:calc(800*var(--u));max-width:none}
+nav{position:absolute;left:calc(44*var(--u));top:calc(22*var(--u));display:flex;gap:calc(30*var(--u));align-items:baseline}
+nav a{color:#fff;text-decoration:none;padding:6px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+nav .name{font:800 calc(27*var(--u))/1 Sansita,serif;margin-right:calc(6*var(--u))}
+
+.words{position:absolute;left:calc(46*var(--u));bottom:calc(32*var(--u));width:calc(600*var(--u))}
+h1{font:800 calc(42.5*var(--u))/1.03 Sansita,serif;letter-spacing:-.012em}
+.words p{margin:calc(9*var(--u)) 0 calc(14*var(--u));max-width:calc(520*var(--u))}
+.cmd{display:inline-flex;align-items:center;background:#1b1f4a;color:#fffdf6;border-radius:7px;font:400 max(14px,calc(15.5*var(--u)))/1 "Fira Mono",monospace;padding-left:calc(16*var(--u))}
+.cmd b{color:#ffc51c;font-weight:400;margin-right:.7em}
+.cmd button{all:unset;cursor:pointer;font:700 max(15px,calc(15*var(--u)))/1 Andika,sans-serif;color:#1b1f4a;background:#ffc51c;margin-left:calc(18*var(--u));padding:calc(15*var(--u)) calc(18*var(--u));border-radius:0 7px 7px 0}
+.cmd button:hover{background:#ffd65a}
+a:focus-visible,.cmd button:focus-visible{outline:3px solid #1746c8;outline-offset:3px;border-radius:3px}
+nav a:focus-visible{outline-color:#fff}
+</style>
+</head>
+<body>
+<main class="open">
+<img src="book.jpg" width="1920" height="1200" alt="A large pop-up book lies open. A paper app stands up out of its pages: a window with a bar chart, a terminal, a letter in an envelope, a phone, a green switch, a slider with a pull tab, and a cursor about to press a button that says Build.">
+<nav aria-label="Main"><a class="name" href="./">Handmade</a><a href="real-fixes.html">Real fixes</a><a href="docs/">Docs</a><a href="https://github.com/mohitkap12-a11y/handmade">GitHub</a></nav>
+<div class="words">
+<h1>Design, build and check any interface with your agent</h1>
+<p>Handmade is one free plugin for Claude Code. It covers websites, apps, dashboards, email and command-line tools.</p>
+<div class="cmd" id="install"><b aria-hidden="true">$</b><code style="font:inherit">claude plugin install handmade@handmade</code><button type="button">Copy</button></div>
+</div>
+</main>
+<script>
+const b=document.querySelector('.cmd button');b.onclick=()=>navigator.clipboard.writeText(document.querySelector('.cmd code').textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600)})
+</script>
+</body>
+</html>
