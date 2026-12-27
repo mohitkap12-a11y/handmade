@@ -724,6 +724,18 @@ def _css_of(text: str, path: str) -> List[CssRule]:
     return [r for m in re.finditer(r"<style[^>]*>(.*?)</style>", text, re.S | re.I) for r in parse_css(m.group(1), m.start(1))]
 
 
+def inline_rules(text: str, path: str) -> List[CssRule]:
+    """style="…" attributes, read as rules whose selector is the tag and its class."""
+    if path.endswith((".css", ".scss", ".sass", ".less")):
+        return []
+    out = []
+    for m in re.finditer(r"<(\w+)\b([^>]*?)\bstyle\s*=\s*\"([^\"]*)\"", text):
+        c = re.search(r"class\s*=\s*\"([^\"]*)", m.group(2))
+        sel = m.group(1) + ("." + c.group(1).split()[0] if c and c.group(1).split() else "")
+        out.append(CssRule(sel, m.group(3), m.start(), {d.group(1).lower(): d.group(2).strip() for d in DECL.finditer(m.group(3))}))
+    return out
+
+
 def check_ease_in(text: str, path: str) -> List[Tuple[int, str]]:
     return [(r.offset, f"{r.selector[:30]} {k}: {v[:50]}") for r in _css_of(text, path) for k, v in r.props.items()
             if k in ("transition", "transition-timing-function", "animation", "animation-timing-function") and re.search(r"\bease-in\b(?!-out)", v)]
@@ -1109,7 +1121,7 @@ def linked_css(path: str, text: str, texts: Dict[str, str]) -> List[str]:
 
 def tells_for_repo(files: List[str], texts: Dict[str, str]) -> Tuple[Dict[str, List[Tuple[str, int, str]]], Dict[str, Set[str]]]:
     """AI-look tells per file, and the set of tells each page shows once its stylesheets are counted."""
-    parsed = {p: _css_of(texts[p], p) for p in files
+    parsed = {p: _css_of(texts[p], p) + inline_rules(texts[p], p) for p in files
               if os.path.splitext(p)[1].lower() in CSS_LIKE and texts[p]}
 
     def props(rules: Iterable[CssRule]) -> Dict[str, str]:
