@@ -85,6 +85,21 @@ def sun(angle=(50, 0, 35), power=3, soft=1.0, color="#fff1dc"):
     return o
 
 
+def reflector(at=(0, 0, 6), look=(0, 0, 0), size=6, bars=5, power=2.0, color="#fff6ea"):
+    """Bright strips that only reflections can see. Polished metal, glass and glaze look flat without something to reflect."""
+    m = glow(color, power)
+    w = size / (bars * 2 - 1)
+    out = []
+    for i in range(bars):
+        o = plane(w, size, mat=m)
+        o.visible_camera = o.visible_diffuse = o.visible_shadow = False
+        q = (Vector(look) - Vector(at)).to_track_quat("-Z", "Y")
+        o.location = Vector(at) + q @ Vector((-size / 2 + w / 2 + 2 * w * i, 0, 0))
+        o.rotation_euler = q.to_euler()
+        out.append(o)
+    return out
+
+
 def window_light(at=(-9, -12, 12), look=(0, 0, 1), power=5, pane=.9, bars=.12, cols=4, rows=4, color="#ffe9cc"):
     """Low sun through a small-paned window that is never seen: only its shadow falls across the scene.
     The quickest way to make a render feel like a real room. Add a weak softbox for the shade."""
@@ -125,9 +140,13 @@ def camera(at=(2, -5, 2.4), look=(0, 0, .4), lens=70, fstop=None, focus=None, or
     return o
 
 
-def shoot(path, samples=64, percent=100, exposure=0.0):
+def shoot(path, samples=64, percent=100, exposure=0.0, crop=None):
+    """crop=(left, top, right, bottom) in 0 to 1 renders that part only, at full size: to check a material, or to repair one area."""
     import os
     s = bpy.context.scene
+    s.render.use_border = s.render.use_crop_to_border = bool(crop)
+    if crop:
+        s.render.border_min_x, s.render.border_max_x, s.render.border_min_y, s.render.border_max_y = crop[0], crop[2], 1 - crop[3], 1 - crop[1]
     s.cycles.samples, s.render.resolution_percentage, s.view_settings.exposure = samples, percent, exposure
     s.render.filepath = os.path.abspath(path)
     s.render.image_settings.file_format = "PNG"

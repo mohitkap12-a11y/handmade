@@ -185,6 +185,15 @@ AUDIT = r"""
   const cards = all.filter(e => isCard(e) && !gone(e)), nest = cards.filter(c => cards.some(p => p !== c && p.contains(c)));
   if (nest.length) add('A6', 'P3', `${nest.length} card${nest.length > 1 ? 's' : ''} inside another card`, nest[0]);
 
+  // how much of the first screen is something to look at: pictures, video, canvas, large drawings, background pictures
+  const G = 32, cols = Math.ceil(W / G), rows = Math.ceil(Math.min(H, 844) / G), cell = new Uint8Array(cols * rows);
+  for (const e of all) { const bgp = /url\(/.test(st(e).backgroundImage); if (!bgp && !e.matches('img,video,canvas,svg,picture,iframe')) continue; if (gone(e) || faded(e) < .1) continue;
+    const b = box(e), t = b.top + scrollY; if (b.width < 110 || b.height < 90) continue;
+    for (let y = Math.max(0, Math.floor(t / G)); y < Math.min(rows, Math.ceil((t + b.height) / G)); y++) for (let x = Math.max(0, Math.floor(b.left / G)); x < Math.min(cols, Math.ceil(b.right / G)); x++) cell[y * cols + x] = 1; }
+  const picture = Math.round(cell.reduce((a, v) => a + v, 0) / cell.length * 100);
+  const docs = document.querySelector('aside,nav nav,[class*=toc],[class*=side]'), h1px = h1[0] ? parseFloat(st(h1[0]).fontSize) : 0;
+  if (!phone && W >= 1000 && picture < 6 && h1px >= 36 && heads.filter(h => h.tagName === 'H2').length >= 3 && !docs && words < 1500 && firstAct) add('A21', 'P3', 'The first screen is only text and boxes', h1[0], `${picture}% of it is a picture`);
+
   const s = window.__hm || { cls: 0, moved: [], lcp: 0, errors: [] };
   if (s.cls > .1) add('MW6', 'P1', 'The page moves while it loads', null, `CLS ${s.cls.toFixed(3)}, moved: ${s.moved.join(', ')}`);
   if (s.errors.length) add('C3', 'P1', `${s.errors.length} script error${s.errors.length > 1 ? 's' : ''}`, null, s.errors[0].slice(0, 120));
@@ -192,7 +201,7 @@ AUDIT = r"""
   const spaces = {}; for (const e of all) for (const k of ['marginTop', 'paddingTop', 'rowGap']) { const v = parseFloat(st(e)[k]); if (v > 0 && !gone(e)) spaces[Math.round(v)] = 1; }
   const radii = {}, shadows = {}; for (const e of all) { if (gone(e)) continue; const r = st(e).borderTopLeftRadius, h = st(e).boxShadow; if (r !== '0px') radii[r] = 1; if (h !== 'none') shadows[h] = 1; }
   const kept = [...document.querySelectorAll('[data-handmade-ignore]')].map(e => e.dataset.handmadeIgnore || 'no reason given');
-  return JSON.stringify({ issues, metrics: { width: W, kept, height: document.documentElement.scrollHeight, words, unmeasured, cls: +s.cls.toFixed(4), lcp: Math.round(s.lcp), load: Math.round(nav.loadEventEnd || 0),
+  return JSON.stringify({ issues, metrics: { width: W, picture, kept, height: document.documentElement.scrollHeight, words, unmeasured, cls: +s.cls.toFixed(4), lcp: Math.round(s.lcp), load: Math.round(nav.loadEventEnd || 0),
     requests: res.length + 1, bytes: Math.round(res.reduce((a, r) => a + (r.encodedBodySize || 0), nav.encodedBodySize || 0)), scripts: Math.round(res.filter(r => r.initiatorType === 'script').reduce((a, r) => a + (r.encodedBodySize || 0), 0)),
     font_sizes: Object.keys(sizes).length, faces: Object.keys(faces), text_colours: Object.keys(inks).length, grounds: Object.keys(grounds).length, spacing_values: Object.keys(spaces).length, radii: Object.keys(radii).length, shadows: Object.keys(shadows).length, controls: live.length, headings: heads.length } });
 })
@@ -543,7 +552,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         for name, per in metrics.items():
             m = per[str(max(widths))]
             print(f"\n{name}: {m['words']} words, {m['bytes'] / 1024:.0f} KB in {m['requests']} requests, {m['scripts'] / 1024:.1f} KB of script, CLS {m['cls']}, "
-                  f"{m['font_sizes']} text sizes, {len(m['faces'])} face{'' if len(m['faces']) == 1 else 's'}, {m['text_colours']} text colours, {m['spacing_values']} spacing values, {m['radii']} radii, {m['shadows']} shadows")
+                  f"{m['picture']}% of the first screen is a picture, {m['font_sizes']} text sizes, {len(m['faces'])} face{'' if len(m['faces']) == 1 else 's'}, {m['text_colours']} text colours, {m['spacing_values']} spacing values, {m['radii']} radii, {m['shadows']} shadows")
             for why in m.get("kept", []):
                 print(f"  skipped on purpose: {why}")
         if a.out:

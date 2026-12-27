@@ -1,6 +1,6 @@
 # Scanner rules
 
-The 82 rules in `ux_scan.py` 2.0.0, written by `python3 docs/build_site.py`. Every finding is a **lead**: open the code before you believe it. IDs match `skills/handmade/references/review-checklist.md`.
+The 83 rules in `ux_scan.py` 2.0.0, written by `python3 docs/build_site.py`. Every finding is a **lead**: open the code before you believe it. IDs match `skills/handmade/references/review-checklist.md`.
 
 ## The AI look and generic copy
 
@@ -25,6 +25,7 @@ The 82 rules in `ux_scan.py` 2.0.0, written by `python3 docs/build_site.py`. Eve
 | `A19` | P3 | Hard offset shadow | Fine in a system that is brutalist all the way. Otherwise drop it. |
 | `A2` | P3 | Coloured glow or radial halo | Fine for real light. Otherwise build depth from surfaces and drop the glow. |
 | `A20` | P3 | Generated copy cadence | State the positive fact once, at the length it needs (core/copywriting.md). |
+| `A21` | P3 | Default page skeleton, with nothing made on it | Fine for docs, plain documents and work screens. Otherwise make one thing that carries the first screen (design/making.md). |
 | `A3` | P3 | Small label above a heading | Fine if readers navigate by it. Otherwise delete it, or put what it says in the heading. |
 | `A4` | P3 | One word of a headline set apart | Fine for a title or a foreign word. Otherwise reword the line so the stress falls there. |
 | `A5` | P3 | Coloured stripe down one side of a rounded box | Fine for quotes and diffs. Otherwise use a tint, a full border, or an icon with a word. |

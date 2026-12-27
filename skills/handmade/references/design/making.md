@@ -18,7 +18,11 @@ Work down. Stop at the first one that is true and possible.
 
 **Real places and people need a photograph.** A repair shop, a café, a clinic, a team: a visitor expects to see the actual one, and a render of it reads as a stand-in however good it is. Ask the owner for three phone photos by a window. Render what can't be photographed: an idea, a mechanism, something that doesn't exist, a scene that explains software.
 
-**Show the product as well.** A strong picture of an idea doesn't excuse a page for software that never shows its window or its output. If the made thing is a metaphor, the real screen or the real printed result comes in the next screen, large and readable.
+If no photograph of the people exists, say their names in the section that has the best picture of the work. Don't make a section of text about them.
+
+**Render what was manufactured.** Metal, enamel, glass, paper, wood, ceramics, machines, tools and rooms come out believable. Fruit, food, plants, snow, landscapes, cloth on a body, animals and faces turn to plastic, and everyone knows what they look like. Never render a stand-in for something whose whole point is being real: a photo app needs real photographs, a restaurant needs its real plates. With none to hand, choose another idea.
+
+**Show the product as well.** A strong picture of an idea doesn't excuse a page for software that never shows its window or its output. If the made thing is a metaphor, the real screen or the real printed result comes in the next screen, large and readable. If the product isn't built yet, build a small working part of it in the page and label it once.
 
 Say what it is. A render isn't a photo of stock on a shelf. An illustration of a feature isn't a screenshot. Never make a picture of a customer, a team or a feature that doesn't exist.
 
@@ -34,9 +38,9 @@ Work the way a photographer does:
 2. **Block it** with plain shapes at 480 px wide, 16 samples. Settle the camera and the crop first, and leave the calm area where the words will go before you place anything else. For a thing: eye level, a lens of 60 to 100 mm, closer than feels right, something leaving the frame. For things laid out on a bench: `above()`, straight down, with low light from one side.
 3. **Light it with one large light** from the side or behind, and much less from everywhere else. You want a bright side, a dark side and one soft shadow. Even light looks like clip art. `window_light()` throws the shadow of a paned window across the scene and does more for believability than any texture.
 4. **Add the second level of detail.** Seams, screws, a label, a stitched edge, a cable, wear where hands go. Cheap renders stop at the first level. Aim for at least three sizes of detail: the shape, the parts, the marks.
-5. **Place things like somebody left them:** in groups that make sense, a few degrees off straight, one out of line. Nothing passes through anything else. No evenly spaced rows unless a tidy person made the row.
+5. **Place things like somebody left them:** in groups that make sense, a few degrees off straight, one out of line. Nothing passes through anything else. Mechanisms work: wheels mesh, handles reach, cables arrive somewhere. Somebody who uses the real one will look. No evenly spaced rows unless a tidy person made the row.
 6. **Look at it, name the three worst things, fix them, look again.** Expect about ten looks. Before you call it done, render a crop of each main material at full size: wood, metal and fruit fail there, not in the small view.
-7. **Render the last one** at 2× the display size (1.5× is enough for a full-width picture) with 40 to 64 samples. The denoiser does the rest. On four processor cores allow about 5 to 10 minutes for 2000 × 1400. Lay the page out with a preview while it runs.
+7. **Render the last one** at 2× the display size (1.5× is enough for a full-width picture) with 40 to 64 samples. The denoiser does the rest. Time a 480 px preview and multiply by the pixels: about 5 to 10 minutes for 2000 × 1400 on four idle cores, three times that on a busy machine. Repair one area with `shoot(…, crop=…)` instead of starting over. Lay the page out with a preview while it runs.
 8. **If the subject is a photograph, take a photograph:** give it focus that misses, a flash, a tilt, a little bloom round bright points and a trace of noise.
 9. **Match the page to the picture.** Take the ground colour from the picture's own backdrop, so the image has no visible edge, or crop it hard on purpose. Set type where the picture is calm.
 
@@ -47,6 +51,9 @@ Work the way a photographer does:
 | Wear, stains or chips spread evenly like a stamp | Wear has a cause: edges, handles, where metal rubs, where rain runs. `worn()` works on edges |
 | Grain or a pattern that runs straight through a joint or round a curve | Turn it to the way each piece was cut (`figured(along=…)`) |
 | Two copies of one part | Change the turn, the marks and one feature of each |
+| Polished metal looks like flat mustard | It has nothing to reflect. Add `reflector()` above it, and `handled()` metal |
+| An object cut out and put on a flat ground | Render it again in its room. A changed state needs its own render |
+| A magnifier, a zoom or a crop on the weakest material | Point it at the best one |
 | It floats | Contact shadow, and something it stands on |
 | Everything is in the middle, seen from above at 45° | Eye level, a long lens, off centre, cropped |
 | Every part the same size | One big, a few medium, many small |
@@ -59,6 +66,7 @@ Work the way a photographer does:
 - Plan the calm area before rendering. A dark overlay added afterwards kills the light you made.
 - Set the words in units of the picture's width, or anchor both to the same edge, so they stay in the calm area. Look at 820, 900 and 1100 px wide: this is where they collide.
 - Check contrast on the actual pixels behind the words. `render_check.py` can't see pictures: give the block a background colour that matches the picture there, and look.
+- The phone's first screen keeps every part the idea needs. If two things explain each other, both are in the crop.
 - The phone gets its own render or its own crop, with the words above or below the busy part. Never the desktop one scaled down.
 
 ## Drawing in code
@@ -83,6 +91,7 @@ SVG and canvas can hold real drawings. What gives them away is circles, rectangl
 The first screen gets the attention and the rest gets leftovers: this is the most common way a good page turns generic halfway. Plan the pictures for the **whole** page before rendering the first.
 
 - Every main section has something made, at the finish of the first one. If you can't afford five, make the page three sections long.
+- One light effect across every picture becomes a filter. Change the time of day or the angle.
 - One asset can come back once, changed: seen from elsewhere, in another state, whole after being in pieces. Used five times it reads as the only thing you had.
 - The dullest facts (requirements, hours, licence) deserve the most thought about form: a ticket, a label, a plate, a timetable. Not a list of label and value.
 - Before the last look, cover the first screen and judge what's left as if it were the page.

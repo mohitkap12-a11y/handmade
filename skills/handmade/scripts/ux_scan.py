@@ -227,6 +227,7 @@ TELLS: Dict[str, Tuple[str, str, str]] = {
     "A18": ("P2", "Drawn window buttons around something that may not be a real screen", "Show a real capture, or say plainly that it is an illustration."),
     "A19": ("P3", "Hard offset shadow", "Fine in a system that is brutalist all the way. Otherwise drop it."),
     "A20": ("P3", "Generated copy cadence", "State the positive fact once, at the length it needs (core/copywriting.md)."),
+    "A21": ("P3", "Default page skeleton, with nothing made on it", "Fine for docs, plain documents and work screens. Otherwise make one thing that carries the first screen (design/making.md)."),
 }
 CLUSTER_AT = 3
 
@@ -662,6 +663,19 @@ def markup_tells(text: str, ext: str, rules: List[CssRule]) -> List[Tuple[str, i
     if m or trio:
         hit = trio or m
         out.append(("A18", hit.start(), " ".join(hit.group(0).split())[:60]))  # type: ignore[union-attr]
+    # A21: a whole pitch page (h1, a call to act right after it, several sections) without one picture
+    h1s, h2s = [n for n in all_nodes if n.tag == "h1"], [n for n in all_nodes if n.tag == "h2"]
+    if ext in (".html", ".htm") and "<body" in text.lower() and len(h1s) == 1 and len(h2s) >= 3 and h1s[0].offset < h2s[0].offset:
+        start, end = h1s[0].offset, h2s[0].offset
+        act = any(n.tag in ("button", "pre") or (n.tag == "a" and re.search(r"btn|button|cta", n.cls, re.I)) or (n.tag == "code" and len(n.full_text()) > 12)
+                  for n in all_nodes if start < n.offset < end)
+        big_svg = any(len(m.group(0)) > 2500 for m in re.finditer(r"<svg\b.*?</svg>", text, re.S | re.I))
+        made = big_svg or re.search(r"<(?:picture|video|canvas|iframe|model-viewer|object)\b|background(?:-image)?\s*:[^;}]*url\((?!['\"]?data:image/svg)", text, re.I) \
+            or any(n.tag == "img" and not re.search(r"icon|logo|avatar|badge|shields\.io|favicon", text[n.offset:n.offset + 400].split(">")[0], re.I) for n in all_nodes) \
+            or any(re.search(r"background[^:]*$", k) and "url(" in v and "data:image/svg" not in v for r in rules for k, v in r.props.items())
+        docs = any(n.tag == "aside" or (n.tag == "nav" and re.search(r"side|toc|contents", n.cls, re.I)) for n in all_nodes) or sum(len(n.text.split()) for n in all_nodes) > 1500
+        if act and not made and not docs:
+            out.append(("A21", h1s[0].offset, f"no picture on a page of {len(h2s)} sections"))
     # A14 from font links
     for m in re.finditer(r"fonts\.googleapis\.com/css2?\?([^\"'>]+)", text):
         fams = [f.replace("+", " ").lower() for f in re.findall(r"family=([^:&|]+)", m.group(1))]

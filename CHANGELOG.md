@@ -3,12 +3,14 @@
 ## 2.0.0
 Handmade now covers the whole job, from choosing a direction to checking the finished page. We read ten public design skills first and closed the gaps ([docs/coverage.md](docs/coverage.md)).
 
-**New commands:** `ux-direct`, `ux-prototype`, `ux-redesign`, `ux-tune`, `ux-motion`, `ux-stress`, `ux-copy`, `ux-system`, `ux-learn`. `ux-audit` takes `--score`.
+**A page has to be made, not only cleaned up.** Four pages built with an earlier draft of this version passed every rule and still looked generated. The skill now asks for references that are open in front of you, one idea from the subject, one made picture that carries the page (`design/making.md`), a first screen that isn't the default skeleton, and a verdict from `ux-critic`, a reviewer who sees only screenshots mixed with real sites. `studio.py` is a small photo studio for Blender, `blind.py` shuffles the screenshots.
 
-**New guides:** the second wave of AI look with when each one is fine, motion, worst-case data, copywriting, scoring, finding a direction, page shapes, type, colour and layout, pictures and brand pieces, design systems, research, websites on phones, dashboards, interfaces for AI features, Android. Five new examples.
+**New commands:** `ux-page`, `ux-direct`, `ux-prototype`, `ux-redesign`, `ux-tune`, `ux-motion`, `ux-stress`, `ux-copy`, `ux-system`, `ux-learn`. `ux-audit` takes `--score`.
+
+**New guides:** the second wave of AI look with when each one is fine, motion, worst-case data, copywriting, scoring, finding a direction, making the picture, page shapes, type, colour and layout, pictures and brand pieces, design systems, research, websites on phones, dashboards, interfaces for AI features, Android. Five new examples.
 
 **Scanner**
-- 34 new rules: twenty tells of the AI look and one for three or more on a page, plus motion, phones, AI features, Android and headings.
+- 35 new rules: twenty-one tells of the AI look and one for three or more on a page, plus motion, phones, AI features, Android and headings.
 - `--sarif` and `--github` output, `--unused-ignores`, reasons on ignore comments, `keep` for a look you chose, `words` for ones you never use.
 - A media query such as `(min-width: 1000px)` is no longer reported as a fixed width.
 

@@ -27,8 +27,8 @@ Checklist version 2.0. For a score, see `core/scoring.md`, and compare only scor
 
 ## A — The AI look (core/ai-tells)
 Judge the page as a whole. One tell alone is a question for the owner, not a finding. Skip anything under "Kept on purpose" in DESIGN.md.
-- A0 [P2] No cluster: fewer than three of A1–A20 on one page.
-- A1 [P3] Cream ground, serif display, clay accent · A2 [P3] near-black with neon or glow · A3 [P3] label above a heading · A4 [P3] one accented headline word · A5 [P3] side stripe on a rounded card · A6 [P3] card in a card · A7 [P3] three equal icon cards · A8 [P3] numbered sections that aren't steps · A9 [P3] middle-dot strings, arrows on links · A10 [P3] decorative status dots · A11 [P3] mono as costume · A12 [P3] hairline plus wide shadow · A13 [P3] stat strip · A14 [P3] default face, unexamined · A15 [P3] grid, stripe, grain or blob texture · A16 [P3] marquee or typing cursor · A17 [P2] content hidden until scrolled to · A18 [P2] invented product screen · A19 [P3] hard offset shadow by reflex · A20 [P3] generated copy cadence.
+- A0 [P2] No cluster: fewer than three of A1–A21 on one page.
+- A1 [P3] Cream ground, serif display, clay accent · A2 [P3] near-black with neon or glow · A3 [P3] label above a heading · A4 [P3] one accented headline word · A5 [P3] side stripe on a rounded card · A6 [P3] card in a card · A7 [P3] three equal icon cards · A8 [P3] numbered sections that aren't steps · A9 [P3] middle-dot strings, arrows on links · A10 [P3] decorative status dots · A11 [P3] mono as costume · A12 [P3] hairline plus wide shadow · A13 [P3] stat strip · A14 [P3] default face, unexamined · A15 [P3] grid, stripe, grain or blob texture · A16 [P3] marquee or typing cursor · A17 [P2] content hidden until scrolled to · A18 [P2] invented product screen · A19 [P3] hard offset shadow by reflex · A20 [P3] generated copy cadence · A21 [P3] default page skeleton with nothing made on it.
 - A21 [P2] Swap test: with a rival's name on it, the page stops making sense.
 
 ## V — Visual craft (design/type-color-layout, page-shapes, visuals)

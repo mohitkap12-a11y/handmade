@@ -52,6 +52,13 @@ class Scan(unittest.TestCase):
         self.write("s.css", ".eyebrow { text-transform: uppercase; }")
         self.assertNotIn("A0", self.ids())
 
+    def test_a_picture_answers_the_skeleton_tell(self):
+        page = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "ai-look", "skeleton.html"), encoding="utf-8").read()
+        self.write("p.html", page)
+        self.assertIn("A21", self.ids())
+        self.write("p.html", page.replace('<div class="demo">', '<img src="levers.webp" alt="A row of signal levers" width="1280" height="800"><div class="demo">'))
+        self.assertNotIn("A21", self.ids())
+
     def test_keep_accepts_a_tell_with_its_reason(self):
         self.write(".handmaderc.json", json.dumps({"keep": {"A1": "our paper since 1974"}}))
         d = self.found()

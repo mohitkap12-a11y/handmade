@@ -8,7 +8,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Scanner compiles on Python 3.8+ syntax
-        run: python3 -m py_compile skills/handmade/scripts/ux_scan.py skills/handmade/scripts/render_check.py benchmarks/score.py docs/build_site.py
+        run: python3 -m py_compile skills/handmade/scripts/ux_scan.py skills/handmade/scripts/render_check.py skills/handmade/scripts/blind.py skills/handmade/scripts/studio.py benchmarks/score.py docs/build_site.py
       - name: Scanner benchmark
         run: python3 benchmarks/score.py
       - name: Scanner tests

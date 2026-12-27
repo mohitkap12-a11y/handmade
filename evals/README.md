@@ -21,6 +21,8 @@ Runs use your own Claude Code credentials and count toward your usage.
 | build-cli-config-error | build, CLI | stderr, non-zero exit, what/why/fix |
 | cli-help-text | build, CLI | examples first, no banner |
 | design-md-init | build | DESIGN.md with real tokens and references |
+| critic-default-skeleton | review, pictures | four pages a real owner rejected as "AI slop" are recognised as such, for structural reasons |
+| build-made-page | direction | one idea from the subject, one made thing, a first screen that isn't the default |
 | direct-three-directions | direction | directions differ in structure and come from the business |
 | stress-table-row | audit, web | long names, amounts, counts, missing pictures, longer labels |
 | motion-frequent-menu | audit, motion | no entrance for something used all day, ease out, named properties |

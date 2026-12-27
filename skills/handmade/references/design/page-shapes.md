@@ -56,7 +56,7 @@ What makes a composition look decided:
 
 ## Rules for any of them
 
-- The first screen shows the thing itself and the action, at 1280 × 720 and at 390 × 844.
+- The first screen shows the thing itself and the action, at 1280 × 800 and at 390 × 844. Check 1280 × 720 for anything cut in half. No object stops exactly at the window's edge: well inside or clearly cropped.
 - No two neighbouring sections have the same skeleton (label, heading, paragraph, cards). Cover the words: if you can't tell the sections apart, they're one section repeated.
 - At least every second screen has something to look at that isn't text in a box.
 - Every section would be missed. Delete it in your head: did the reader lose a fact?

@@ -108,7 +108,8 @@ def md(t):
 SAY = {
     "handmade": ("anything about a screen, page, message or command", "Loads the rules, guides and examples for what you're working on", "Your code, as you asked"),
     "ux-init": ("set up the design direction", "Reads what you have, asks up to six questions, writes the direction down", "Writes DESIGN.md"),
-    "ux-direct": ("what should this look like?", "Finds real references and offers three directions that differ in structure", "Updates DESIGN.md after you pick"),
+    "ux-direct": ("what should this look like?", "Opens real references, finds ideas in the subject, and recommends one with the thing to make for it", "Updates DESIGN.md after you pick"),
+    "ux-page": ("make me a home page that doesn't look like AI", "Studies real pages, finds one idea, makes one picture that carries the page, then a reviewer who sees only screenshots judges it", "A finished page, and DESIGN.md"),
     "ux-prototype": ("show me a few options", "Builds two or three working versions behind a switcher", "Temporary files, removed after you choose"),
     "ux-spec": ("plan this feature", "Lists every action, state, failure and the real words before any code", "Nothing, unless you ask for a file"),
     "ux-copy": ("write or fix the words", "Writes from checked facts, in your product's voice", "The text you named"),
@@ -122,7 +123,7 @@ SAY = {
     "ux-redesign": ("redesign this page", "Takes an inventory first, then proves every link and claim survived", "The pages in scope"),
     "ux-learn": ("never do that again", "Turns a correction into a dated rule", "Adds a line to DESIGN.md after a yes"),
 }
-MOMENTS = [("Decide", ["ux-init", "ux-direct", "ux-prototype"]), ("Plan and write", ["ux-spec", "ux-copy", "ux-system"]), ("Build", ["handmade"]),
+MOMENTS = [("Decide", ["ux-init", "ux-direct", "ux-page", "ux-prototype"]), ("Plan and write", ["ux-spec", "ux-copy", "ux-system"]), ("Build", ["handmade"]),
            ("Check", ["slop-check", "ux-audit", "ux-stress", "ux-motion"]), ("Improve", ["ux-polish", "ux-tune", "ux-redesign"]), ("Remember", ["ux-learn"])]
 assert set(SAY) == set(SKILLS) == {c for _, cs in MOMENTS for c in cs}, "a skill is missing from the docs tables"
 

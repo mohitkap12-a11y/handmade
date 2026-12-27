@@ -8,7 +8,7 @@
 
 Handmade helps a coding agent choose a direction, write the words, build every state, and get its work reviewed by an agent that didn't write it. It covers websites, web apps, dashboards, AI features, email, Mac, iPhone, iPad, Android, Windows and Linux apps, command-line tools and terminal apps.
 
-It is a free Claude Code plugin: <!--n:skills-->15<!--/n--> skills, <!--n:agents-->2<!--/n--> reviewer agents, <!--n:guides-->38<!--/n--> guides, a source scanner with <!--n:rules-->82<!--/n--> rules, and a check that measures the finished page in your browser. The parts that aren't commands also work in Codex, Cursor, Gemini CLI and other agents that read skills.
+It is a free Claude Code plugin: <!--n:skills-->16<!--/n--> skills, <!--n:agents-->3<!--/n--> reviewer agents, <!--n:guides-->39<!--/n--> guides, a source scanner with <!--n:rules-->83<!--/n--> rules, and a check that measures the finished page in your browser. The parts that aren't commands also work in Codex, Cursor, Gemini CLI and other agents that read skills.
 
 [Website](https://mohitkap12-a11y.github.io/handmade/) · [Docs](https://mohitkap12-a11y.github.io/handmade/docs/) · [Changelog](CHANGELOG.md)
 
@@ -60,7 +60,8 @@ You can also just say it. The agent follows the same steps.
 |---|---|---|---|
 | **Decide** | | | |
 | `/handmade:ux-init` | "set up the design direction" | Asks up to six questions and writes the direction down | Writes `DESIGN.md` |
-| `/handmade:ux-direct` | "what should this look like?" | Finds real references, offers three directions that differ in structure | `DESIGN.md`, after you pick |
+| `/handmade:ux-direct` | "what should this look like?" | Opens real references, finds ideas in the subject, recommends one with the thing to make for it | `DESIGN.md`, after you pick |
+| `/handmade:ux-page` | "make me a home page that doesn't look like AI" | One idea, one made picture, one finished page, judged by a reviewer who sees only the screenshots | The page and `DESIGN.md` |
 | `/handmade:ux-prototype` | "show me a few options" | Two or three working versions behind a switcher | Temporary files |
 | **Plan and write** | | | |
 | `/handmade:ux-spec` | "plan this feature" | Every action, state, failure and the real words, before code | Nothing |
@@ -84,6 +85,7 @@ You can also just say it. The agent follows the same steps.
 
 | Agent | What it does | Can it change files? |
 |---|---|---|
+| `@agent-handmade:ux-critic` | Sees only screenshots, mixed with real sites, and says which look machine-made and why | No |
 | `@agent-handmade:ux-auditor` | Reads your code with fresh eyes and reports, P0 to P3, with the file, the line and the fix | No |
 | `@agent-handmade:ux-verifier` | Runs the product: pages at several widths, keyboard, terminal output, app windows | Only its own evidence, in `./.handmade/verify/` |
 
@@ -96,7 +98,7 @@ The verifier asks before installing anything. What it couldn't run is marked ski
 | P2 | Generic, or wrong for the platform | Three or more tells of an AI-made page, web habits in a Mac app |
 | P3 | Polish | Spacing, motion curves, a tell on its own |
 
-The [checklist](skills/handmade/references/review-checklist.md) has <!--n:checks-->166<!--/n--> checks. Reviews use the sections that fit.
+The [checklist](skills/handmade/references/review-checklist.md) has <!--n:checks-->167<!--/n--> checks. Reviews use the sections that fit.
 
 ## The two scripts
 
@@ -144,13 +146,13 @@ Nothing by itself. There are no hooks, no servers and no telemetry. The scanner 
 
 | Test | Version 1 | Version 2 |
 |---|---|---|
-| Planted problems found, no false alarms | 55 of 55 | <!--n:found-->89<!--/n--> of <!--n:seeds-->89<!--/n--> |
+| Planted problems found, no false alarms | 55 of 55 | <!--n:found-->90<!--/n--> of <!--n:seeds-->90<!--/n--> |
 | AI-look samples from other projects, kept aside while writing the rules | 5 of 33 | 24 of 33 |
 | Pages people made before mid-2022, wrongly called AI-made | not tested for | 0 of 85 |
 
 The first line only shows that nothing broke, because the problems were planted along with the rules. [How each test was run, and its limits](benchmarks/RESULTS.md).
 
-There are <!--n:evals-->15<!--/n--> cases for `claude plugin eval .`, which compares the agent with and without the plugin. They use your own Claude usage, and no results are published yet.
+There are <!--n:evals-->17<!--/n--> cases for `claude plugin eval .`, which compares the agent with and without the plugin. They use your own Claude usage, and no results are published yet.
 
 ## Common questions
 
