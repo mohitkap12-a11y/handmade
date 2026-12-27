@@ -1,0 +1,11 @@
+name: shots
+on: [push]
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 shoot.py
+      - if: always()
+        run: python3 render_check.py page --stress || true

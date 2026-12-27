@@ -1,0 +1,6 @@
+{"window": [1280, "document.getElementById('win').scrollIntoView({behavior:'instant',block:'center'})"],
+"zoomed": [1280, "(()=>{const w=document.getElementById('win');w.scrollIntoView({behavior:'instant',block:'center'});const v=w.querySelector('.view'),r=v.getBoundingClientRect();v.dispatchEvent(new MouseEvent('dblclick',{bubbles:true,clientX:r.left+r.width*.47,clientY:r.top+r.height*.33}))})()"],
+"tentgroup": [1280, "(()=>{const w=document.getElementById('win');w.scrollIntoView({behavior:'instant',block:'center'});w.querySelectorAll('#groups button')[3].click()})()"],
+"three": [1440, "(()=>{const w=document.getElementById('win');w.scrollIntoView({behavior:'instant',block:'center'});w.querySelectorAll('#groups button')[1].click();w.querySelector('[data-up=\"3\"]').click()})()"],
+"done": [390, "(()=>{const w=document.getElementById('win');w.scrollIntoView({behavior:'instant'});const k=s=>w.querySelector('.pane.on .act button'+(s?':last-child':':nth-of-type(1)')).click();k(0);k(1);k(1);k(1)})()"],
+"tablet": [900, "1"], "tablet2": [900, "document.getElementById('win').scrollIntoView({behavior:'instant'})"], "wide": [1920, "1"]}
