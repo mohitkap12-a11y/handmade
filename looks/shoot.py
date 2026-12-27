@@ -3,7 +3,7 @@ sys.path.insert(0,'skills/handmade/scripts'); sys.argv=[sys.argv[0]]
 import render_check as rc
 pages,srv=rc.pages_for('looks/site','1/index.html,2/index.html,3/index.html','/')
 b=rc.Browser(rc.find_browser(None),[])
-ACT={'1':"document.querySelector('.cmp input').value=0;document.querySelector('.cmp input').dispatchEvent(new Event('input'))",'2':"document.querySelector('#all').click()",'3':"document.querySelector('#go').click()"}
+ACT={'1':"document.querySelector('.seg button').click()",'2':"document.querySelector('#all').click()",'3':"document.querySelector('#go').click()"}
 def shot(n,w,act,full):
     t=b.call('Target.createTarget',{'url':'about:blank'})['targetId']; s=b.call('Target.attachToTarget',{'targetId':t,'flatten':True})['sessionId']; ph=w<500
     b.call('Page.enable',{},s); b.call('Emulation.setDeviceMetricsOverride',{'width':w,'height':844 if ph else 800,'deviceScaleFactor':2 if ph else 1,'mobile':ph},s)
