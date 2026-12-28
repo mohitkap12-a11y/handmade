@@ -70,6 +70,10 @@ Test each one:
 
 Pick one, with a reason. **Then finish that one.** Three quick versions are three sketches, and people judge sketches as finished pages. Show several only when the owner asks to choose, and then bring each to the same finish.
 
+**When the owner has already turned one down, agree the idea first.** Make the main picture of three different ideas as quick real renders, at the real size, with the real headline and action on them. Rough detail is fine if light, composition and charm are settled. Say they are drafts, name your pick, and finish only the one that is chosen.
+
+**Sell what it does, not what it prevents.** A picture of a mistake or a warning can be funny and still leave people unsure what they'd get. If the product does a whole job, the picture shows the whole job.
+
 ## 6. Make the thing first
 
 Build the made thing before the page. If it doesn't hold up by itself at full size, the page won't either: change it or change the idea now, while it's cheap. Then set the page around it, taking colours, light and mood from it.

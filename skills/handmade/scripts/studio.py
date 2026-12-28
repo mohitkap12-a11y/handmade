@@ -73,7 +73,9 @@ def light(name="key", at=(-3, -3, 4), look=(0, 0, 0), size=2.0, power=300, color
     d.energy, d.color, d.size = power, rgb(color)[:3], size
     if size_y:
         d.shape, d.size_y = "RECTANGLE", size_y
-    return put(bpy.data.objects.new(name, d), at, look)
+    o = put(bpy.data.objects.new(name, d), at, look)
+    o.visible_camera = False
+    return o
 
 
 def sun(angle=(50, 0, 35), power=3, soft=1.0, color="#fff1dc"):
@@ -130,6 +132,7 @@ def camera(at=(2, -5, 2.4), look=(0, 0, .4), lens=70, fstop=None, focus=None, or
     """lens 50 to 100 flatters objects; under 35 bends them. ortho=width gives a drawing-like view with no perspective."""
     d = bpy.data.cameras.new("cam")
     d.lens, d.shift_x, d.shift_y = lens, *shift
+    d.sensor_fit = "HORIZONTAL"  # so a lens means the same in an upright picture
     if ortho:
         d.type, d.ortho_scale = "ORTHO", ortho
     if fstop:

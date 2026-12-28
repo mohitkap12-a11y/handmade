@@ -43,6 +43,7 @@ Work the way a photographer does:
 7. **Render the last one** at 2× the display size (1.5× is enough for a full-width picture) with 40 to 64 samples. The denoiser does the rest. Time a 480 px preview and multiply by the pixels: about 5 to 10 minutes for 2000 × 1400 on four idle cores, three times that on a busy machine. Repair one area with `shoot(…, crop=…)` instead of starting over. Lay the page out with a preview while it runs.
 8. **If the subject is a photograph, take a photograph:** give it focus that misses, a flash, a tilt, a little bloom round bright points and a trace of noise.
 9. **Match the page to the picture.** Take the ground colour from the picture's own backdrop, so the image has no visible edge, or crop it hard on purpose. Set type where the picture is calm.
+10. **For a long page, build one place and move the camera.** A house, a street, a shop with several rooms gives every section its own scene from the same hand. Change distance, angle, colour and time of day between them, and check each room again from each camera: lamps and props that were fine from outside cover the words from inside.
 
 | Looks cheap because | Do |
 |---|---|
@@ -54,6 +55,9 @@ Work the way a photographer does:
 | Polished metal looks like flat mustard | It has nothing to reflect. Add `reflector()` above it, and `handled()` metal |
 | An object cut out and put on a flat ground | Render it again in its room. A changed state needs its own render |
 | A magnifier, a zoom or a crop on the weakest material | Point it at the best one |
+| Hard white rectangles in glossy things | Softboxes reflect. Turn off `visible_glossy` on the light and give the object a dim card to reflect |
+| A picture on a screen looks washed out | Lower the shine of the glass, and keep white paper out of its reflection |
+| Black patches on walls | Two surfaces in exactly the same place. Move one by a hair |
 | It floats | Contact shadow, and something it stands on |
 | Everything is in the middle, seen from above at 45° | Eye level, a long lens, off centre, cropped |
 | Every part the same size | One big, a few medium, many small |
