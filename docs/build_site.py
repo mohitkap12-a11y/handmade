@@ -303,7 +303,7 @@ def claims():
     for m in re.finditer(r"\]\((?!https?:|#|mailto:)([^)#\s]+)", texts["README.md"]):
         if not os.path.exists(path(m.group(1))):
             bad.append(f"README.md: broken link {m.group(1)}")
-    drawers = set(re.findall(r'<h4 id="c-([\w-]+)"', texts["site/index.html"]))
+    drawers = set(re.findall(r'<b class="cname" id="c-([\w-]+)"', texts["site/index.html"]))
     if drawers != set(SKILLS) - {"handmade"}:
         bad.append(f"site/index.html: commands differ from the plugin: {sorted(drawers ^ (set(SKILLS) - {'handmade'}))}")
     render = load("render_check", "skills", "handmade", "scripts", "render_check.py")

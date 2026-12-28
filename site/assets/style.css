@@ -179,6 +179,7 @@ table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.
 th, td { text-align: left; vertical-align: top; padding: var(--s3) var(--s5) var(--s3) 0; border-bottom: 1px solid var(--line); }
 thead th { border-bottom: 2px solid var(--ink); font-size: 15px; }
 tbody th { font-weight: 700; }
+.stack td { overflow-wrap: anywhere; }
 th code { font-weight: 500; }
 code.name { white-space: nowrap; }
 @media (min-width: 900px) { .stack th code { white-space: nowrap; } }

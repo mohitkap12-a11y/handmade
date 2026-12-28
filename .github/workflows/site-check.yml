@@ -49,22 +49,6 @@ jobs:
                 "out/lighthouse/${v%:*}-${page//\//_}.json" "${v%:*} $page"
             done
           done
-      - name: TEMP pictures in the log
-        if: always()
-        run: |
-          pip -q install pillow
-          python3 - <<'P'
-          import base64,glob,io,os
-          from PIL import Image
-          for f in sorted(glob.glob('out/clicks/*.png'))+sorted(glob.glob('out/after/*.png'))+sorted(glob.glob('out/before/index-*.png')):
-              n=f.replace('/','_')[4:-4]
-              if '-320-' in n or '-768-' in n: continue
-              im=Image.open(f).convert('RGB')
-              if '-390-' in n and 'clicks' not in n: im=im.resize((390*3//2,im.height*3//4))
-              im=im.crop((0,0,im.width,min(im.height,2400 if 'ref-' in n else 16000)))
-              b=io.BytesIO(); im.save(b,'WEBP',quality=60,method=6)
-              print('IMG',n,base64.b64encode(b.getvalue()).decode())
-          P
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: site-check, path: out, retention-days: 14 }

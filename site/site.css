@@ -33,7 +33,7 @@ p{text-wrap:pretty}
 h2+p,h3+p{margin-top:.8em}
 a{overflow-wrap:anywhere;color:inherit;text-decoration-thickness:1px;text-underline-offset:.28em}
 a:hover{text-decoration-thickness:2px}
-code,pre,.index h4,.card h3,.drawer *{font-family:"Spline Sans Mono",ui-monospace,Menlo,monospace;font-weight:500;letter-spacing:-.01em}
+code,pre,.cname,.card h3,.drawer *{font-family:"Spline Sans Mono",ui-monospace,Menlo,monospace;font-weight:500;letter-spacing:-.01em}
 p code{font-size:.94em;overflow-wrap:anywhere}
 :focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:3px}
 button{font:700 var(--small)/1 Solway,"Solway fallback",Georgia,serif;color:var(--lamp);background:none;border:0;cursor:pointer;display:none;min-height:44px;padding:0 .7em}
@@ -160,6 +160,7 @@ mark::after{content:"";position:absolute;inset:-.28em -.5em -.24em;border:2.5px 
 .copy{color:#7d1711}
 .store .card :focus-visible{outline-color:#b3261e}
 .index{padding:clamp(2.5rem,5vw,5rem) var(--side);columns:3;column-gap:clamp(24px,4vw,72px)}
+.cname{display:block;font-size:1.05em}
 .group{break-inside:avoid;padding-bottom:2rem}
 .group ul{list-style:none;margin-top:.6rem;display:grid;gap:.8rem}
 .group li{scroll-margin-top:40vh}
@@ -253,8 +254,8 @@ mark::after{content:"";position:absolute;inset:-.28em -.5em -.24em;border:2.5px 
   .live .group.open{display:block}
   .group ul{gap:4px}
   .group li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:#f4e8cf;color:var(--ink);border-radius:3px;padding:.3rem .9rem .75rem}
-  .group h4+p{margin-top:0}
-  .group h4{border-bottom:2px solid #b3261e;min-height:44px;display:flex;align-items:center}
+  .group .cname+p{margin-top:0}
+  .group .cname{border-bottom:2px solid #b3261e;min-height:44px;display:flex;align-items:center}
   .group p{grid-column:1/-1;margin-top:.5rem;line-height:1.42}
   .index .copy.on{display:block;grid-area:1/2;border-bottom:2px solid #b3261e;padding-right:0}
   .index :focus-visible{outline-color:#b3261e;outline-offset:-3px}
