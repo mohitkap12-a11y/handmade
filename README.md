@@ -170,6 +170,6 @@ The most useful things to send are pages the scanner gets wrong, new examples, a
 
 The guides are written fresh. They draw on the platform guidelines of Apple, Google, Microsoft, GNOME and KDE, WCAG, clig.dev, Vercel's interface guidelines, Nielsen Norman Group, and ten public design skills, all credited in [sources.md](skills/handmade/references/sources.md).
 
-Code is [MIT](LICENSE). Guidance is [CC BY 4.0](LICENSE-DOCS). The website's typeface, Atkinson Hyperlegible, is under the [SIL Open Font License](site/assets/fonts/OFL.txt).
+Code is [MIT](LICENSE). Guidance is [CC BY 4.0](LICENSE-DOCS). The website's typefaces, Solway and Spline Sans Mono, are under the [SIL Open Font License](site/fonts/OFL.txt).
 
 © 2026 Mohit Kapoor

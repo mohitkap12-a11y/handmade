@@ -40,9 +40,9 @@ class Page:
             self.b.call("Input.dispatchMouseEvent", {"type": t, "x": x, "y": y, "button": "none" if t == "mouseMoved" else "left", "clickCount": 1}, self.s)
         self.sleep(pause)
 
-    def key(self, key, code, vk, mods=0):
-        for t in ("rawKeyDown", "keyUp"):
-            self.b.call("Input.dispatchKeyEvent", {"type": t, "key": key, "code": code, "windowsVirtualKeyCode": vk, "modifiers": mods}, self.s)
+    def key(self, key, code, vk, mods=0, text=""):
+        for t in ("keyDown" if text else "rawKeyDown", "keyUp"):
+            self.b.call("Input.dispatchKeyEvent", {"type": t, "key": key, "code": code, "windowsVirtualKeyCode": vk, "modifiers": mods, **({"text": text} if text and t == "keyDown" else {})}, self.s)
         self.sleep(150)
 
     def sleep(self, ms):
@@ -61,6 +61,11 @@ def check(what, ok):
     print(("ok    " if ok else "WRONG ") + what)
 
 
+SHELL = "claude plugin marketplace add mohitkap12-a11y/handmade\nclaude plugin install handmade@handmade"
+SESSION = "/plugin marketplace add mohitkap12-a11y/handmade\n/plugin install handmade@handmade"
+OTHERS = "npx skills add https://github.com/mohitkap12-a11y/handmade"
+
+
 def text(p, sel):
     return p.js(f"(document.querySelector({json.dumps(sel)}) || {{}}).textContent || ''").strip()
 
@@ -72,42 +77,48 @@ pages, srv = rc.pages_for(os.path.join(ROOT, "site"), None, "/handmade/")
 base = pages[0][1].split("/handmade/")[0] + "/handmade/"
 b = rc.Browser(exe, [])
 try:
+    b.call("Browser.grantPermissions", {"origin": base.split("/handmade/")[0], "permissions": ["clipboardReadWrite", "clipboardSanitizedWrite"]})
     for w in (1280, 390):
         p = Page(b, base + "index.html", w)
-        tall = p.js("document.documentElement.scrollHeight")
-        check(f"{w}: five problems to start with", text(p, "[data-fix-status]") == "Problems left: 5")
-        p.click('[data-fix="2"] button')
-        check(f"{w}: fixing one leaves four", text(p, "[data-fix-status]") == "Problems left: 4" and text(p, '[data-fix="2"] button') == "Undo")
-        p.click("[data-fix-all]")
-        check(f"{w}: Fix the rest fixes them all", text(p, "[data-fix-status]") == "All five fixed" and p.js("[...document.querySelectorAll('#marked .was')].every(e => getComputedStyle(e).display === 'none' || getComputedStyle(e).visibility === 'hidden')"))
-        p.js("document.querySelector('#marked').scrollIntoView()"); p.sleep(200)
-        p.shot(f"fixed-{w}")
-        check(f"{w}: the page keeps its height while fixing", p.js("document.documentElement.scrollHeight") == tall)
-        p.click("[data-fix-all]")
-        check(f"{w}: and they can be put back", text(p, "[data-fix-status]") == "Problems left: 5")
+        copied = lambda: p.js("navigator.clipboard.readText().catch(e => 'no clipboard: ' + e)").replace("\r", "")  # noqa: E731
+        p.click(".sign button", 200)
+        check(f"{w}: Copy on the roof sign says so", text(p, ".sign button") == "Copied" and text(p, ".said") != "")
+        check(f"{w}: and copies both lines", copied() == SHELL)
+        for n, want in ((1, SESSION), (2, SHELL), (3, OTHERS)):
+            p.click(f".porch .block:nth-child({n}) button", 200)
+            check(f"{w}: the sign by the door, number {n}, copies its command", copied() == want)
+        if w == 1280:
+            check("1280: the first card is out", text(p, ".card h3") == "/handmade:ux-init")
+            for n in range(1, 16):
+                name = text(p, f".drawer:nth-child({n}) button")
+                p.click(f".drawer:nth-child({n}) button", 700)
+                p.click(".card .copy", 150)
+                check(f"1280: the {name} drawer opens, shows its card and copies it", text(p, ".card h3") == "/handmade:" + name and copied() == "/handmade:" + name
+                      and p.js(f"document.querySelector('.drawer:nth-child({n})').classList.contains('out') && document.querySelectorAll('.drawer.out').length === 1"))
+            p.shot("drawers-1280")
+            p.js("document.querySelector('.drawer:nth-child(7) button').focus()")
+            p.key("Enter", "Enter", 13, text="\r")
+            p.sleep(600)
+            check("1280: Enter opens a drawer too", text(p, ".card h3") == "/handmade:ux-system")
+        else:
+            seen = 0
+            for n in range(1, 6):
+                p.click(f".gdrawers li:nth-child({n}) button", 700)
+                seen += p.js("[...document.querySelectorAll('.group.open dt')].filter(e => e.offsetHeight).length")
+                check(f"390: drawer {n} is the only one open", p.js("document.querySelectorAll('.group.open').length === 1 && document.querySelectorAll('.gdrawers .out').length === 1"))
+            check("390: all 15 commands can be reached", seen == 15)
+            p.click(".group.open .copy", 150)
+            check("390: and copied", copied() == "/handmade:ux-learn")
+            p.shot("drawers-390")
+        for a in ("how", "write", "build", "check", "commands", "install"):
+            p.click(f'.rooms a[href="#{a}"]', 900)
+            check(f"{w}: {a} in the bar goes there", p.js(f"Math.abs(document.getElementById('{a}').getBoundingClientRect().top) < 70"))
+
+        p = Page(b, base + "docs/", w)
+        p.click(".cmd .copy", 200)
+        check(f"{w}: Copy works in the docs", copied() == SESSION and text(p, ".cmd .copy") == "Copied")
 
         after = '.pane[data-variant="after"]'
-        p.click(after + " .row:nth-child(2) button", 600)
-        check(f"{w}: Delete removes the row and offers Undo", p.js(f"document.querySelectorAll('{after} .row').length") == 3 and "Undo" in text(p, after + " [data-toast]"))
-        check(f"{w}: focus moves to the next row", p.js(f"document.querySelector('{after}').contains(document.activeElement)"))
-        p.shot(f"deleted-{w}")
-        check(f"{w}: the page keeps its height with the message showing", abs(p.js("document.documentElement.scrollHeight") - tall) <= 66)
-        p.click(after + " [data-toast] button")
-        check(f"{w}: Undo puts it back in place", text(p, after + " .row:nth-child(2) .row-text").startswith("git rebase"))
-        p.click(after + " .row:nth-child(1) button", 600)
-        p.key("z", "KeyZ", 90, 2)
-        p.key("z", "KeyZ", 90, 4)
-        check(f"{w}: the keyboard undoes it too", p.js(f"document.querySelectorAll('{after} .row').length") == 4)
-        before = '.pane[data-variant="before"]'
-        p.click(before + " .row button", 300)
-        check(f"{w}: the bad list says nothing at first", p.js(f"document.querySelectorAll('{before} .row:not(.is-gone)').length") == 4)
-        p.sleep(1600)
-        check(f"{w}: then the row vanishes without a word", p.js(f"document.querySelectorAll('{before} .row:not(.is-gone)').length") == 3)
-        p.click("[data-reset]")
-        check(f"{w}: Reset brings both back", p.js("document.querySelectorAll('.pane .row:not(.is-gone)').length") == 8)
-        p.click(".lead .copy", 150)
-        check(f"{w}: Copy answers on the button", text(p, ".lead .copy") != "Copy")
-
         p = Page(b, base + "real-fixes.html", w)
         p.click("[data-run]", 1300)
         check(f"{w}: the moving list starts", text(p, "[data-run]") == "Stop")

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the generated parts of the website from the plugin itself, so they can't disagree.
 
-Writes site/docs/*.html from docs/site/*.html, the shared header, footer and tape in every
-page, the counts marked <!--n:name-->…<!--/n-->, sitemap.xml and docs/scanner-rules.md.
+Writes site/docs/*.html from docs/site/*.html, the shared header and footer of every page but
+the home page, the counts marked <!--n:name-->…<!--/n-->, sitemap.xml and docs/scanner-rules.md.
 
 Usage:
   python3 docs/build_site.py          write
@@ -63,28 +63,21 @@ N = {
 }
 
 # ---------- shared parts ----------
-NAV = [("docs/", "Docs"), ("docs/commands.html", "Commands"), ("real-fixes.html", "Real fixes"), (REPO, "GitHub")]
+NAV = [("real-fixes.html", "Real fixes"), ("docs/", "Docs"), (REPO, "GitHub")]
+MARK = ('<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4.6 3.1" stroke-linecap="round"/>'
+        '<path d="M14.5 11v18M14.5 21.5c0-3.4 2.3-5.4 5.4-5.4s5.3 2 5.3 5.4V29" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/></svg>')
 
 
 def header(up, here):
     items = "".join(f'<li><a href="{h if h.startswith("http") else up + h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == here else ""}>{t}</a></li>' for h, t in NAV)
-    return (f'<header class="site-header"><div class="wrap header-row"><a class="brand" href="{up or "./"}"><img src="{up}assets/icon-64.png" alt="" width="30" height="30">'
+    return (f'<header class="site-header"><div class="wrap header-row"><a class="brand" href="{up or "./"}">{MARK}'
             f'Handmade</a><nav aria-label="Main"><ul>{items}</ul></nav></div></header>')
 
 
-def tape():
-    """A ruler in CSS pixels, with an arrow at each width render_check opens."""
-    w = 3000
-    ticks = "".join(f"M{x + .5} 0v{16 if x % 100 == 0 else 11 if x % 50 == 0 else 6}" for x in range(10, w, 10))
-    nums = "".join(f'<text x="{x - 5}" y="31" text-anchor="end">{x}</text>' for x in range(100, w, 100))
-    stops = "".join(f'<path class="stop" d="M{x} 30l7 13h-14z"/>' for x in (320, 390, 768, 1280))
-    return (f'<div class="tape" aria-hidden="true"><svg width="{w}" height="42"><path d="{ticks}" stroke="currentColor"/>{nums}{stops}</svg></div>')
-
-
 def footer(up):
-    return (f'<footer class="site-footer"><div class="wrap footer-row"><p>Made by Mohit Kapoor in Bengaluru. Code is MIT, guidance is CC&nbsp;BY&nbsp;4.0. '
-            f'This site has no analytics and sets no cookies.</p><ul><li><a href="{REPO}">GitHub</a></li><li><a href="{REPO}/blob/main/CHANGELOG.md">Changelog</a></li>'
-            f'<li><a href="{REPO}/blob/main/PRIVACY.md">Privacy</a></li><li><a href="{REPO}/issues">Report an issue</a></li></ul></div></footer>')
+    return (f'<footer class="site-footer"><div class="wrap footer-row"><p>Handmade {N["version"]}, made by Mohit Kapoor in Bengaluru. The code is MIT and the guidance is CC&nbsp;BY&nbsp;4.0. '
+            f'This site has no analytics and sets no cookies.</p><ul><li><a href="{up}real-fixes.html">Real fixes</a></li><li><a href="{up}docs/">Docs</a></li><li><a href="{REPO}">GitHub</a></li>'
+            f'<li><a href="{REPO}/blob/main/CHANGELOG.md">Changelog</a></li><li><a href="{REPO}/issues">Issues</a></li><li><a href="{REPO}/blob/main/PRIVACY.md">Privacy</a></li></ul></div></footer>')
 
 
 def part(text, name, new):
@@ -206,7 +199,6 @@ def docs_page(name, title):
     body = counts(re.sub(r"\{\{n:(\w+)\}\}", lambda m: str(N[m.group(1)]), body)).replace("{{repo}}", REPO)
     i = [d[0] for d in DOCS].index(name)
     nxt = f'<p class="docs-next">Next: <a href="{DOCS[i + 1][0]}">{DOCS[i + 1][1]}</a></p>' if i + 1 < len(DOCS) else f'<p class="docs-next">Something wrong or missing? <a href="{REPO}/issues">Open an issue</a>.</p>'
-    here = "docs/commands.html" if name == "commands.html" else "docs/"
     nav = "".join(f'<li><a href="{"./" if n == "index.html" else n}"{" aria-current=" + chr(34) + "page" + chr(34) if n == name else ""}>{t}</a></li>' for n, t in DOCS)
     url = LIVE + "docs/" + ("" if name == "index.html" else name)
     return f"""<!doctype html>
@@ -218,24 +210,22 @@ def docs_page(name, title):
 <title>{title} · Handmade docs</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FFD21F" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#232629" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0a1f33">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{title} · Handmade docs">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{LIVE}assets/og.png">
+<meta property="og:image" content="{LIVE}img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/icon-64.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
-<link rel="preload" href="../assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/solway-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-{header("../", here)}
-{tape()}
+{header("../", "docs/")}
 <div class="wrap docs">
 <nav class="docs-nav" aria-label="Docs"><ul>{nav}</ul></nav>
 <main id="main" class="docs-body prose">
@@ -269,10 +259,9 @@ def build():
     out = {}
     for name, title in DOCS:
         out[f"site/docs/{name}"] = docs_page(name, title)
-    for name, up, here in (("index.html", "", ""), ("real-fixes.html", "", "real-fixes.html"), ("404.html", "/handmade/", "")):
-        t = read("site", name)
-        t = part(part(part(t, "header", header(up, here)), "tape", tape()), "footer", footer(up))
-        out[f"site/{name}"] = counts(t)
+    out["site/index.html"] = counts(read("site", "index.html"))
+    for name, up, here in (("real-fixes.html", "", "real-fixes.html"), ("404.html", "/handmade/", "")):
+        out[f"site/{name}"] = counts(part(part(read("site", name), "header", header(up, here)), "footer", footer(up)))
     pages = [("", None), ("real-fixes.html", None)] + [("docs/" + ("" if n == "index.html" else n), None) for n, _ in DOCS]
     out["site/sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                + "".join(f"  <url><loc>{LIVE}{p}</loc></url>\n" for p, _ in pages) + "</urlset>\n")
@@ -313,6 +302,9 @@ def claims():
     for m in re.finditer(r"\]\((?!https?:|#|mailto:)([^)#\s]+)", texts["README.md"]):
         if not os.path.exists(path(m.group(1))):
             bad.append(f"README.md: broken link {m.group(1)}")
+    drawers = set(re.findall(r'<dt id="c-([\w-]+)"', texts["site/index.html"]))
+    if drawers != set(SKILLS) - {"handmade"}:
+        bad.append(f"site/index.html: commands differ from the plugin: {sorted(drawers ^ (set(SKILLS) - {'handmade'}))}")
     render = load("render_check", "skills", "handmade", "scripts", "render_check.py")
     if not (PLUGIN["version"] == scan.VERSION == render.VERSION):
         bad.append(f"versions differ: plugin {PLUGIN['version']}, scanner {scan.VERSION}, page check {render.VERSION}")

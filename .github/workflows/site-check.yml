@@ -62,7 +62,7 @@ jobs:
               im=Image.open(f).convert('RGB')
               if '-390-' in n and 'clicks' not in n: im=im.resize((390*3//2,im.height*3//4))
               im=im.crop((0,0,im.width,min(im.height,2400 if 'ref-' in n else 16000)))
-              b=io.BytesIO(); im.save(b,'WEBP',quality=62,method=6)
+              b=io.BytesIO(); im.save(b,'WEBP',quality=60,method=6)
               print('IMG',n,base64.b64encode(b.getvalue()).decode())
           P
       - uses: actions/upload-artifact@v4

@@ -139,8 +139,8 @@ The ten: [affectui](https://github.com/flohoeller/affectui), [design-anti-slop](
 - **Catalogues of themes, section templates and industry palettes.** Choosing from a list is how pages end up alike. Handmade spends the effort on finding a reason instead. If you want a starting style quickly, hallmark and ui-ux-pro-max do that well.
 - **A component library.** Your project has one, or should pick one that is maintained by people who do that full time. Handmade tells you how to choose. For AI chat and agent parts in React, look at affectui.
 - **Code recipes per framework.** They go stale. The agent should read the framework's current docs. Handmade says what the result has to do.
-- **Shader, 3D, illustration and scroll recipes.** A few pages need them. Most are worse for them. taste-skill covers them in depth.
-- **A photo library and image generation.** A stand-in picture says nothing true about a product. Handmade asks for the real one, or captures it.
+- **Shader and scroll recipes.** A few pages need them. Most are worse for them. taste-skill covers them in depth. For one made picture, Handmade has its own Blender script.
+- **A photo library and image generation.** A stand-in picture says nothing true about a product. Handmade asks for the real one, captures it, or renders a model that can’t be mistaken for a photograph.
 - **Live editing in the browser.** It needs an extension or a server running. Handmade starts nothing by itself. impeccable has a good one.
 - **Posters, generative art and office files.** Other skills make those. They aren't interfaces.
 
