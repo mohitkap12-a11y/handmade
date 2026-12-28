@@ -1,0 +1,276 @@
+@font-face{font-family:Solway;font-weight:400;font-display:swap;src:url(fonts/solway-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Solway;font-weight:700;font-display:swap;src:url(fonts/solway-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Spline Sans Mono";font-weight:500;font-display:swap;src:url(fonts/spline-sans-mono-latin-500-normal.woff2) format("woff2")}
+/* pack:start, written by work/pack.py */
+:root{--hero-phone-top:#041221;--hero-phone-foot:#453933;--drawing-top:#46444a;--drawing-foot:#4f372c;--drawing-phone-top:#48474d;--drawing-phone-foot:#373332;--writing-top:#763802;--writing-foot:#3d200f;--writing-phone-top:#874403;--writing-phone-foot:#140503;--making-top:#a08362;--making-foot:#4b2c14;--making-phone-top:#905b2a;--making-phone-foot:#a4591c;--testing-top:#a69e98;--testing-foot:#e6ecee;--testing-phone-top:#cbc9c1;--testing-phone-foot:#e6ecee;--stairs-top:#2b5f3e;--stairs-foot:#613e19;--stairs-phone-top:#211305;--stairs-phone-foot:#9e6933;--evidence-top:#a7b0b6;--evidence-foot:#55757f;--evidence-wall:#cdd8dd;--evidence-phone-top:#c6cfd2;--evidence-phone-foot:#3f5760;--evidence-phone-wall:#dbe1e2;--drawers-top:#061b10;--drawers-foot:#2d0f01;--drawers-phone-top:#144134;--drawers-phone-foot:#220b02;--night-top:#051d37;--night-foot:#253349;--night-phone-top:#051e38;--night-phone-foot:#2a3e59;}
+.drawer:nth-child(1){left:3.94%;top:34.51%;width:17.33%;height:18.46%;background-position:4.77% 42.32%;background-size:577.0% 541.7%}.drawer:nth-child(2){left:22.70%;top:34.51%;width:17.32%;height:18.46%;background-position:27.46% 42.32%;background-size:577.4% 541.7%}.drawer:nth-child(3){left:41.45%;top:34.51%;width:17.33%;height:18.46%;background-position:50.14% 42.32%;background-size:577.0% 541.7%}.drawer:nth-child(4){left:60.21%;top:34.51%;width:17.32%;height:18.46%;background-position:72.82% 42.32%;background-size:577.4% 541.7%}.drawer:nth-child(5){left:78.96%;top:34.51%;width:17.33%;height:18.46%;background-position:95.51% 42.32%;background-size:577.0% 541.7%}.drawer:nth-child(6){left:3.98%;top:55.25%;width:17.32%;height:18.45%;background-position:4.81% 67.75%;background-size:577.4% 542.0%}.drawer:nth-child(7){left:22.72%;top:55.25%;width:17.31%;height:18.45%;background-position:27.48% 67.75%;background-size:577.7% 542.0%}.drawer:nth-child(8){left:41.46%;top:55.25%;width:17.31%;height:18.45%;background-position:50.14% 67.75%;background-size:577.7% 542.0%}.drawer:nth-child(9){left:60.20%;top:55.25%;width:17.31%;height:18.45%;background-position:72.80% 67.75%;background-size:577.7% 542.0%}.drawer:nth-child(10){left:78.93%;top:55.25%;width:17.32%;height:18.45%;background-position:95.46% 67.75%;background-size:577.4% 542.0%}.drawer:nth-child(11){left:4.02%;top:75.94%;width:17.30%;height:18.44%;background-position:4.86% 93.11%;background-size:578.0% 542.3%}.drawer:nth-child(12){left:22.74%;top:75.94%;width:17.30%;height:18.44%;background-position:27.50% 93.11%;background-size:578.0% 542.3%}.drawer:nth-child(13){left:41.47%;top:75.94%;width:17.29%;height:18.44%;background-position:50.14% 93.11%;background-size:578.4% 542.3%}.drawer:nth-child(14){left:60.19%;top:75.94%;width:17.30%;height:18.44%;background-position:72.78% 93.11%;background-size:578.0% 542.3%}.drawer:nth-child(15){left:78.91%;top:75.94%;width:17.30%;height:18.44%;background-position:95.42% 93.11%;background-size:578.0% 542.3%}
+.steps li:nth-child(1){left:1.68%;top:42.29%;width:7.76%;height:4.62%}.steps li:nth-child(2){left:10.55%;top:47.41%;width:7.76%;height:4.62%}.steps li:nth-child(3){left:19.43%;top:52.53%;width:7.76%;height:4.62%}.steps li:nth-child(4){left:28.30%;top:57.64%;width:7.76%;height:4.62%}.steps li:nth-child(5){left:37.17%;top:62.76%;width:7.76%;height:4.62%}.steps li:nth-child(6){left:46.05%;top:67.88%;width:7.76%;height:4.62%}.steps li:nth-child(7){left:54.92%;top:73.00%;width:7.76%;height:4.62%}.steps li:nth-child(8){left:63.79%;top:78.12%;width:7.76%;height:4.61%}.steps li:nth-child(9){left:72.67%;top:83.24%;width:7.76%;height:4.61%}.steps li:nth-child(10){left:81.54%;top:88.36%;width:7.76%;height:4.62%}.steps li:nth-child(11){left:90.41%;top:93.47%;width:7.76%;height:4.62%}.print:nth-child(1){left:2.85%;top:43.69%;width:45.35%;height:25.34%}.print:nth-child(2){left:51.81%;top:43.69%;width:45.35%;height:25.34%}.cap:nth-child(1){left:2.85%;top:69.76%;width:45.34%;height:2.89%}.cap:nth-child(2){left:51.81%;top:69.76%;width:45.34%;height:2.89%}
+@media (max-width:1100px){.steps li:nth-child(1){left:6.57%;top:12.52%;width:36.23%;height:2.97%}.steps li:nth-child(2){left:57.19%;top:12.52%;width:36.23%;height:2.97%}.steps li:nth-child(3){left:6.57%;top:29.23%;width:36.23%;height:2.97%}.steps li:nth-child(4){left:57.19%;top:29.23%;width:36.23%;height:2.97%}.steps li:nth-child(5){left:6.57%;top:45.95%;width:36.23%;height:2.97%}.steps li:nth-child(6){left:57.19%;top:45.95%;width:36.23%;height:2.97%}.steps li:nth-child(7){left:6.57%;top:62.66%;width:36.23%;height:2.97%}.steps li:nth-child(8){left:57.19%;top:62.66%;width:36.23%;height:2.97%}.steps li:nth-child(9){left:6.57%;top:79.37%;width:36.23%;height:2.97%}.steps li:nth-child(10){left:57.19%;top:79.37%;width:36.23%;height:2.97%}.steps li:nth-child(11){left:6.57%;top:96.08%;width:36.23%;height:2.97%}}
+@media (max-width:760px){.print:nth-child(1){left:4.69%;top:31.75%;width:90.63%;height:24.69%}.print:nth-child(2){left:4.69%;top:66.30%;width:90.63%;height:24.68%}.cap:nth-child(1){left:4.69%;top:57.03%;width:90.62%;height:2.35%}.cap:nth-child(2){left:4.69%;top:91.59%;width:90.62%;height:2.35%}.gdrawers li:nth-child(1){left:26.32%;top:27.13%;width:47.36%;height:7.20%}.gdrawers li:nth-child(2){left:26.22%;top:42.19%;width:47.56%;height:7.23%}.gdrawers li:nth-child(3){left:26.32%;top:57.20%;width:47.36%;height:7.20%}.gdrawers li:nth-child(4){left:26.32%;top:72.24%;width:47.36%;height:7.20%}.gdrawers li:nth-child(5){left:26.32%;top:87.27%;width:47.36%;height:7.20%}}
+/* pack:end */
+:root{
+  --u:max(1vw,10.25px);
+  --cream:#f7eedc; --ink:#1a2a35; --lamp:#ffd08a;
+  --red:#6d211d; --green:#173f36; --tile:#cdd8d5; --store:#12302e;
+  --side:clamp(20px,3.75vw,72px); --ply:clamp(14px,1.7vw,30px);
+  --title:clamp(1.9rem,3.45vw,4.1rem); --head:clamp(1.65rem,2.7vw,3.2rem); --item:clamp(1.2rem,1.55vw,1.7rem); --small:.9375rem;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(16px,1.05vw,21px);scroll-padding-top:2.9rem;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{background:#0c2238;color:var(--cream);font:400 1.0625rem/1.55 Solway,Georgia,serif;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+picture img{width:100%;height:auto}
+h1,h2,h3{font-weight:700;letter-spacing:-.016em;text-wrap:balance}
+h1{font-size:var(--title);line-height:1.14}
+h2{font-size:var(--head);line-height:1.14}
+h3{font-size:var(--item);line-height:1.25}
+p{text-wrap:pretty}
+h2+p,h3+p{margin-top:.8em}
+a{overflow-wrap:anywhere;color:inherit;text-decoration-thickness:1px;text-underline-offset:.28em}
+a:hover{text-decoration-thickness:2px}
+code,pre,.index dt,.card h3,.drawer *{font-family:"Spline Sans Mono",ui-monospace,Menlo,monospace;font-weight:500;letter-spacing:-.01em}
+p code{font-size:.94em;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:3px}
+button{font:700 var(--small)/1 Solway,Georgia,serif;color:var(--lamp);background:none;border:0;cursor:pointer;display:none;min-height:44px;padding:0 .7em}
+button.on{display:inline-block}
+button{max-width:100%;overflow-wrap:anywhere}
+.sign button,.cmd button{max-width:45%}
+button:hover{text-decoration:underline;text-underline-offset:.3em}
+
+.skip{position:absolute;left:12px;bottom:100%;max-width:calc(100vw - 24px);overflow-wrap:anywhere;z-index:9;background:var(--cream);color:var(--ink);padding:.7em 1em}
+.skip:focus{top:12px;bottom:auto}
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* the floors and walls between rooms are the sawn plywood of the house itself */
+section::before{content:"";display:block;height:var(--ply);background:url(img/ply.webp) center/auto 100% repeat-x;position:relative;z-index:2}
+
+/* it gets later as you go down */
+.attic::before{filter:brightness(.72)}
+.writing::before,.writing::after{filter:brightness(.62)}
+.stairs::before{filter:brightness(.8)}
+.store::before{filter:brightness(.5)}
+.night::before{filter:brightness(.38)}
+
+/* ---------- the whole house. One unit is a hundredth of the picture, so the words keep their place on the roof ---------- */
+.house{position:relative;width:calc(100*var(--u));background:#0a2036}
+.top{flex-wrap:wrap;right:var(--side);position:absolute;z-index:2;left:calc(3.75*var(--u));top:calc(1.9*var(--u));display:flex;align-items:center;gap:calc(2.2*var(--u));font-size:max(1rem,calc(1.25*var(--u)))}
+.top a{text-decoration:none;padding:.6em 0;min-width:0;overflow-wrap:anywhere}
+.top a:hover{text-decoration:underline}
+.top .name{display:flex;align-items:center;gap:.42em;font-weight:700;font-size:1.4em;margin-right:calc(.6*var(--u));padding:.3em 0}
+.top svg{width:1.5em;flex:none}
+.house .words{position:absolute;left:calc(3.75*var(--u));bottom:calc(36.6*var(--u));width:calc(43*var(--u))}
+.house h1{font-size:calc(3.45*var(--u))}
+.house .words p{margin-top:calc(1.1*var(--u));font-size:max(15px,calc(1.42*var(--u)));line-height:1.48;max-width:29em}
+.sign{position:absolute;left:3.8%;top:46.4%;width:41.5%;height:9.8%;padding:0 1.1%;display:flex;align-items:center}
+.sign pre{font-size:calc(1.17*var(--u));line-height:2.05;white-space:pre}
+.sign button{position:absolute;right:.6%;bottom:5%;height:48%;min-height:0;font-size:max(15px,calc(1.17*var(--u)))}
+
+/* ---------- which room you are in ---------- */
+.rooms{overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;height:2.9rem;padding:0 var(--side);display:flex;align-items:center;gap:clamp(12px,2vw,30px);background:#0c2238;font-size:var(--small)}
+.rooms svg{width:48px;margin-right:4px}
+.rooms .shell{fill:#b98a50}
+.rooms .r{fill:#1d3a55;transition:fill .25s}
+.rooms .r.lit{fill:#ffb84d}
+.rooms a{text-decoration:none;height:100%;display:flex;align-items:center;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.rooms a:hover{border-bottom-color:currentColor}
+.rooms a[aria-current]{color:var(--lamp);border-bottom-color:var(--lamp)}
+
+/* ---------- under the roof: the words follow the slope of the ceiling ---------- */
+.attic{position:relative;overflow:hidden}
+.attic .words{position:absolute;left:var(--side);top:calc(var(--ply) + 2.6vw);width:60vw}
+.attic .words::before{content:"";float:right;width:60vw;height:24vw;shape-outside:polygon(100% 0,60vw 0,0 20vw,0 24vw,100% 24vw)}
+.attic h2{white-space:nowrap}
+.attic h2+p{margin-top:.55em;text-wrap:wrap}
+
+/* ---------- the red room: picture, wall, words ---------- */
+.writing{background:var(--red);display:grid;grid-template-columns:60% var(--ply) 1fr}
+.writing::before{grid-column:1/-1}
+.writing picture{position:relative}
+.writing picture img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:78% 60%}
+.writing::after{content:"";grid-column:2;grid-row:2;background:url(img/ply-up.webp) center/100% auto repeat-y}
+.writing .words{grid-column:3;grid-row:2;padding:clamp(2.4rem,4vw,5rem) var(--side) clamp(2.4rem,4vw,5rem) clamp(24px,3vw,60px)}
+.writing p+p{margin-top:.9em}
+.quotes{margin-top:1.5em;display:grid;gap:.9rem}
+.quotes dt{font-size:var(--small);margin-bottom:.35em}
+.quotes dd{display:grid;grid-template-columns:40px 1fr;gap:.8rem;align-items:start;background:#111217;color:#a9aab4;border-radius:5px;padding:.85rem 1rem .95rem .85rem;font:400 15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.quotes b{display:block;color:#f1f1f4;font-weight:600;font-size:16px}
+.quotes svg{width:40px;fill:none;stroke:#35c4dc;stroke-width:1.9;stroke-linecap:round}
+.quotes rect{fill:#1c1d25;stroke:#32333d;stroke-width:1}
+mark{background:none;margin:0 .35em 0 .4em;color:#f1f1f4;white-space:nowrap;position:relative}
+mark::after{content:"";position:absolute;inset:-.28em -.5em -.24em;border:2.5px solid #ff5a40;border-radius:52% 48% 50% 50%/62% 54% 58% 50%;transform:rotate(-1.6deg)}
+
+/* ---------- the making floor: the words lie on the boards ---------- */
+.making{position:relative}
+.making .words{position:absolute;left:47.5vw;right:var(--side);bottom:2.6vw}
+.making p{max-width:44rem}
+
+/* ---------- the stairs down ---------- */
+.stairs{position:relative;background:var(--green)}
+.flight,.cabinet,.front,.wall{position:relative}
+.steps{list-style:none}
+.steps li{position:absolute;display:grid;place-items:center;text-align:center;color:#1d1208;font-weight:700;font-size:clamp(12px,1.12vw,21px);line-height:1.05;padding:0 .2em}
+.stairs .words{position:absolute;left:52vw;right:var(--side);top:calc(var(--ply) + 4.2vw)}
+.stairs p{max-width:34em}
+
+/* ---------- the bright room ---------- */
+.testing{position:relative;color:var(--ink);background:var(--testing-foot,var(--tile))}
+.testing .words{position:absolute;left:8.4vw;width:72vw;bottom:2.2vw}
+.testing p{max-width:46rem}
+
+/* ---------- the evidence, on the wall of the same room ---------- */
+.real{position:relative;color:var(--ink);background:var(--evidence-wall,#ccd7dc)}
+.real :focus-visible{outline-color:#1c5b8f}
+.print{position:absolute;overflow:hidden;background:#16161c}
+.print>div{position:relative}
+.print img{width:100%;height:auto}
+.mark{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#ff4a30;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.real .words{position:absolute;left:var(--side);top:calc(var(--ply) + 3.2vw);width:56vw}
+.cap{position:absolute;display:flex;align-items:center;gap:.35em;font-size:max(15px,1.2vw);line-height:1;white-space:nowrap}
+.cap+.cap{justify-content:flex-end}
+.more{margin-top:.8em;font-weight:700}
+.more a{display:inline-block;padding:.3em 0}
+
+/* ---------- the drawers. A chosen one comes forward, and its card stands on the cabinet ---------- */
+.store{position:relative;background:var(--drawers-top,#061b10)}
+.cabinet{padding-top:max(3.4vw,15.6rem - 16.6vw)}
+.desk code{white-space:nowrap}
+.drawers,.gdrawers{list-style:none}
+.gdrawers{display:none}
+.drawer{position:absolute;display:grid;border-radius:2px;transition:transform .18s ease-out,box-shadow .18s ease-out}
+.drawer>*{display:grid;place-content:start center;width:100%;height:100%;min-height:0;padding:calc(22.8% - .5em) 0 0;color:#0d0603;text-align:center;text-decoration:none;font-size:clamp(12px,1.3vw,25px);line-height:1;white-space:nowrap;letter-spacing:-.01em}
+.drawer>:hover{text-decoration:underline;text-underline-offset:.3em}
+.drawer>:focus-visible{outline-offset:-1px}
+.live .drawer:has([aria-pressed=true]){background-image:url(img/drawers-1280.webp);transform:translateY(3%) scale(1.11);z-index:1;box-shadow:0 1.6vw 2vw -.3vw rgb(0 0 0/.75),0 .3vw .6vw rgb(0 0 0/.55)}
+@media (min-width:1281px),(min-resolution:1.3dppx){.live .drawer:has([aria-pressed=true]){background-image:url(img/drawers-1920.webp)}}
+.desk .words{position:absolute;left:var(--side);width:25.5vw;bottom:calc(62.5vw - 15vw);z-index:1}
+.card{position:absolute;z-index:1;left:43.4vw;width:33.4vw;height:max(14.4rem,16vw + 1.6rem);bottom:calc(62.5vw - 16.6vw);padding:.9rem 1.2rem .5rem;background:#f4e8cf linear-gradient(100deg,transparent 55%,#ffd99266);color:var(--ink);border-radius:3px;box-shadow:0 1.2vw 1.6vw -.6vw rgb(0 0 0/.7),0 2px 5px rgb(0 0 0/.4);display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.card .set{font-size:var(--small);padding-bottom:.45rem;border-bottom:2px solid #b3261e}
+.card h3{font-size:clamp(1rem,1.5vw,1.65rem);margin-top:.75rem;letter-spacing:-.02em}
+.card .does{margin-top:.4rem;line-height:1.45}
+.card .copy{margin:auto 0 0 -.7em;align-self:flex-start}
+.copy{color:#8f1d16}
+.store .card :focus-visible{outline-color:#b3261e}
+.index{padding:clamp(2.5rem,5vw,5rem) var(--side);columns:3;column-gap:clamp(24px,4vw,72px)}
+.group{break-inside:avoid;padding-bottom:2rem}
+.group dl{margin-top:.6rem;display:grid;gap:.8rem}
+.group dl div{scroll-margin-top:40vh}
+.index .copy{display:none}
+@media (min-width:761px){.live .index{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}}
+
+/* ---------- outside, late ---------- */
+.night{position:relative;background:var(--night-top,#07213a);display:flex;flex-direction:column}
+.night picture{order:2;margin-top:-9vw;-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
+.night .words{position:relative;z-index:1;padding:clamp(3rem,6vw,7rem) var(--side) 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem clamp(24px,3vw,56px)}
+.night h2{grid-column:1/-1}
+.night h3{font-size:1.0625rem}
+.cmd{display:flex;align-items:center;margin-top:.5rem;background:#04131f;border-radius:6px;padding-right:.3rem}
+.cmd pre{flex:1;min-width:0;overflow-x:auto;padding:.85rem 1rem;font-size:.875rem;line-height:1.7}
+.block p{margin-top:.5rem}
+.needs p+p{margin-top:.7em}
+.street{position:relative;z-index:1;margin-top:-8.5vw;padding:0 var(--side) 1.6rem;display:grid;grid-template-columns:1fr auto;gap:1rem 3rem;align-items:end;font-size:var(--small)}
+.street p{max-width:60ch}
+.street nav{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem}
+.street nav a{padding:.5em 0;min-width:0;overflow-wrap:anywhere}
+.needs{min-width:0}
+
+@media (max-width:1100px){
+  /* the stairs are too fine here: a shelf with the same models */
+  .stairs{display:grid;grid-template-columns:56% 1fr;align-items:center;background:url(img/boards.webp) right/auto 100% no-repeat}
+  .stairs::before{grid-column:1/-1}
+  .stairs .words{position:static;padding:0 var(--side)}
+  .steps li{font-size:clamp(15px,1.7vw,19px)}
+  .flight{order:1}
+  .stairs .words{order:2}
+  .stairs::before{order:0}
+}
+@media (max-width:760px){
+  :root{--u:3.9px}
+  body{background:#0c2238}
+  .top{background:none}
+  #top,.house{background:var(--hero-phone-top,#0a2036)}
+  .house{width:100%;display:flex;flex-direction:column}
+  .top,.house .words,.sign{position:static;width:auto}
+  .top{padding:.5rem var(--side) 0;gap:.2rem .8rem;font-size:var(--small);justify-content:space-between}
+  .top .name{font-size:1.25rem;margin-right:auto}
+  .top a:not(.name){padding:.8em 0}
+  .house .words{order:2;padding:1.1rem var(--side) 0}
+  .house h1{font-size:clamp(1.7rem,8vw,3rem)}
+  .house .words p{margin-top:.7rem;font-size:1.0625rem}
+  .sign{order:3;height:auto;margin:1.1rem var(--side) 0;padding:.6rem .3rem .6rem .9rem;background:#13283a;border:5px solid #b98a50;border-image:url(img/ply.webp) 12 / 5px stretch}
+  .sign pre{flex:1;min-width:0;font-size:13px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+  .sign pre span{display:block;padding-left:1em;text-indent:-1em}
+  .sign pre span+span{margin-top:.35rem}
+  .sign button{position:static;height:auto;min-height:44px;font-size:var(--small)}
+  .house picture{order:4;margin-top:-.5rem;-webkit-mask-image:linear-gradient(transparent,#000 8%);mask-image:linear-gradient(transparent,#000 8%)}
+  .rooms{gap:0;justify-content:space-between;padding:0 14px;font-size:14px}
+  .rooms svg{display:none}
+  .rooms a{padding:0 2px}
+  h2+p{margin-top:.6em}
+  /* a room on a phone: the picture, then the words on its floor */
+  .attic picture,.writing picture,.making picture{display:block;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+  .attic .words,.writing .words,.making .words,.testing .words,.stairs .words,.real .words,.desk .words{position:static;width:auto;padding:0 var(--side) 2.6rem}
+  .attic{background:var(--drawing-phone-foot)}
+  .attic .words::before{display:none}
+  .attic h2{white-space:normal}
+  .writing{display:block;background:#3b130c}
+  .writing::after{display:none}
+  .writing picture img{position:static;height:auto}
+  .making{background:var(--making-phone-foot)}
+  .testing .words{padding-top:0;margin-top:-1rem}
+  .stairs{grid-template-columns:none;background-position:0 0;background-size:auto 440px;background-color:#14382c}
+  .stairs .words{padding:2rem var(--side) 1.6rem;order:0}
+  .steps li{font-size:15px}
+  .real{display:flex;flex-direction:column}
+  .real .words{order:1;padding:2.2rem var(--side) 1.8rem;background:var(--evidence-phone-wall)}
+  .wall{order:2}
+  .cap{font-size:min(3.4vw,15px)}
+  .cap+.cap{justify-content:flex-start}
+  .print.one>div{transform:scale(1.7);transform-origin:100% 47%}
+  .store{background:var(--drawers-phone-top)}
+  .desk .words{padding:2.2rem var(--side) 1rem}
+  .card,.drawers{display:none}
+  .cabinet{padding:0}
+  .gdrawers{display:block}
+  .gdrawers li{position:absolute;display:grid}
+  .gdrawers li>*{display:grid;place-items:center;width:100%;height:100%;min-height:0;padding:0;color:#0d0603;text-decoration:none;font:700 1.125rem/1 Solway,Georgia,serif}
+  .gdrawers [aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:#b3261e;text-underline-offset:.35em}
+  .index{columns:1;padding:1.8rem var(--side) 2.6rem;background:var(--drawers-phone-foot)}
+  .live .group{display:none;padding:0}
+  .live .group.open{display:block}
+  .group dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(4.6em,auto);align-items:center}
+  .group dd{grid-column:1/-1;grid-row:2}
+  .index .copy.on{grid-area:1/2}
+  .index .copy.on{display:block;color:var(--lamp);margin-right:-.7em}
+  .night .words{grid-template-columns:minmax(0,1fr)}
+  .cmd pre{white-space:normal;overflow-wrap:anywhere}
+  .cmd pre span{display:block;padding-left:1.2em;text-indent:-1.2em}
+  .cmd pre span+span{margin-top:.35rem}
+  .street{grid-template-columns:1fr;margin-top:-20vw}
+}
+@media (max-width:359px){:root{--side:16px}.top svg{display:none}.top{gap:.2rem .55rem;}.top .name{font-size:1.1rem}.top a:not(.name){font-size:14px}}
+@media (max-width:1000px){.night picture{-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}.night{background:linear-gradient(var(--night-top,#07213a) 80%,#0c2238)}}
+@media (min-width:761px) and (max-width:1000px){
+  .attic .words{position:static;width:auto;padding:2rem var(--side) 2.4rem}
+  .attic .words::before{display:none}
+  .attic{background:var(--drawing-foot)}
+  .writing{grid-template-columns:1fr}
+  .writing::after{display:none}
+  .writing picture img{position:static;aspect-ratio:2}
+  .writing .words{grid-column:1;grid-row:auto;padding-left:var(--side)}
+  .quotes{grid-template-columns:1fr 1fr}
+  .making p,.testing p{font-size:1rem;line-height:1.45}
+  .real .words p{font-size:15px;line-height:1.45;margin-top:.45em}
+  .real .words{top:calc(var(--ply) + 2.6vw);width:62vw}
+  .real h2{font-size:3vw}
+  .cap{font-size:13px}
+  .desk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;padding:2rem var(--side) 0}
+  .desk .words,.card{position:static;width:auto}
+  .card{height:13rem}
+  .cabinet{padding-top:0}
+  .front{margin-top:1rem}
+  .index{columns:2}
+  .night .words{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+main code{overflow-wrap:anywhere}
