@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handmade: design, write, build and check any interface with your agent</title>
+<meta name="description" content="A free, open source plugin for Claude Code. It helps a coding agent decide how an interface should look, write its words, build every state and have it reviewed.">
+<meta name="theme-color" content="#0a1f33">
+<link rel="canonical" href="https://mohitkap12-a11y.github.io/handmade/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Handmade: design, write, build and check any interface with your agent">
+<meta property="og:description" content="A free, open source plugin for Claude Code that covers websites, Mac and phone apps, dashboards, email and the command line.">
+<meta property="og:url" content="https://mohitkap12-a11y.github.io/handmade/">
+<meta property="og:image" content="https://mohitkap12-a11y.github.io/handmade/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A model workshop house at dusk, cut open to show its rooms.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="fonts/solway-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/solway-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#how">Skip to how it works</a>
+
+<header id="top">
+  <nav class="top" aria-label="Main">
+    <a class="name" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4.6 3.1" stroke-linecap="round"/><path d="M14.5 11v18M14.5 21.5c0-3.4 2.3-5.4 5.4-5.4s5.3 2 5.3 5.4V29" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/></svg>Handmade</a>
+    <a href="real-fixes.html">Real fixes</a>
+    <a href="docs/">Docs</a>
+    <a href="https://github.com/mohitkap12-a11y/handmade">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<div class="house">
+  <picture>
+    <source media="(max-width:760px)" srcset="img/hero-phone-780.webp 780w, img/hero-phone-1080.webp 1080w" sizes="100vw" width="1080" height="1500">
+    <img src="img/hero-1920.webp" srcset="img/hero-1280.webp 1280w, img/hero-1920.webp 1920w, img/hero-2560.webp 2560w" sizes="100vw" width="2560" height="1600" fetchpriority="high" alt="A model workshop house at dusk, cut open to show its rooms. Plans hang in the attic, the word Send is on the writing room wall, the next room is full of card drawers, and a giant switch, a window and a phone stand on the ground floor.">
+  </picture>
+  <div class="words">
+    <h1>Design, write, build and check any interface with your agent</h1>
+    <p>A free plugin for Claude Code. It covers websites, Mac and phone apps, dashboards, email and the command line.</p>
+  </div>
+  <div class="sign">
+    <pre id="c-hero"><code><span>claude plugin marketplace add mohitkap12-a11y/handmade</span>
+<span>claude plugin install handmade@handmade</span></code></pre>
+    <button type="button" data-copy="c-hero" aria-label="Copy both install commands">Copy</button>
+  </div>
+</div>
+
+<nav class="rooms" aria-label="The rooms">
+  <svg viewBox="0 0 48 30" aria-hidden="true"><path class="shell" d="M1 29V15h21V9L34 1.5 47 9v20z"/><path class="r" data-room="how" d="M23.500 9.500 34 3.200 45.500 9.500z"/><path class="r" data-room="write" d="M23.500 11h9v6h-9z"/><path class="r" data-room="commands" d="M34 11h11.500v6H34z"/><path class="r" data-room="build" d="M2.500 18.5h22v9h-22z"/><path class="r" data-room="check" d="M26 18.5h19.500v9H26z"/></svg>
+  <a href="#how">Decide</a>
+  <a href="#write">Write</a>
+  <a href="#build">Build</a>
+  <a href="#check">Check</a>
+  <a href="#commands">Commands</a>
+  <a href="#install">Install</a>
+</nav>
+
+<section class="attic scene" id="how">
+  <picture>
+    <source media="(max-width:760px)" srcset="img/drawing-phone-780.webp 780w, img/drawing-phone-1080.webp 1080w" sizes="100vw" width="1080" height="1350">
+    <img src="img/drawing-1920.webp" srcset="img/drawing-1280.webp 1280w, img/drawing-1920.webp 1920w" sizes="100vw" width="1920" height="1200" loading="lazy" alt="The drawing room under the roof, with a sloping drawing board, plans on the wall and one lamp lit.">
+  </picture>
+  <div class="words">
+    <h2>Decide what it should look like</h2>
+    <p>The agent studies real work that people admire, finds one idea in your subject and writes it down in <code>DESIGN.md</code>.</p>
+  </div>
+</section>
+
+<section class="writing" id="write">
+  <picture>
+    <source media="(max-width:760px)" srcset="img/writing-phone-780.webp 780w, img/writing-phone-1080.webp 1080w" sizes="100vw" width="1080" height="1350">
+    <img src="img/writing-1280.webp" srcset="img/writing-900.webp 900w, img/writing-1280.webp 1280w, img/writing-1920.webp 1920w" sizes="64vw" width="1920" height="1080" loading="lazy" alt="The writing room at night, with red walls, a desk lamp, crumpled drafts and a sheet where Submit is crossed out and Send is written large.">
+  </picture>
+  <div class="words">
+    <h2>Plan it, then write it</h2>
+    <p>Before any code, the agent lists every action, every state and what happens when something fails. The words come from facts it has checked.</p>
+    <p>One Mac app’s first screen promised 30 days of history. Its free plan keeps 24 hours, so the promise came out.</p>
+    <dl class="quotes">
+      <div><dt>Before</dt><dd><svg viewBox="0 0 40 40" aria-hidden="true"><rect x=".5" y=".5" width="39" height="39" rx="8.5"/><circle cx="20" cy="20" r="8.2"/><path d="M20 20l-3.6-3.6M20 14.6v.2M14.6 20h.2M25.200 20h.2M23.800 16.200l.1-.1M16.200 23.800l.1-.1M23.800 23.800l.1.1"/></svg><blockquote><b>Live, every second</b> CPU, memory, disks and network for each Mac, with <mark>30 days of</mark> history, alerts and remote Peeks.</blockquote></dd></div>
+      <div><dt>After</dt><dd><svg viewBox="0 0 40 40" aria-hidden="true"><rect x=".5" y=".5" width="39" height="39" rx="8.5"/><circle cx="20" cy="20" r="8.2"/><path d="M20 20l-3.6-3.6M20 14.6v.2M14.6 20h.2M25.200 20h.2M23.800 16.200l.1-.1M16.200 23.800l.1-.1M23.800 23.800l.1.1"/></svg><blockquote><b>Live, every second</b> CPU, memory, disks and network for each Mac, with history, alerts and remote Peeks.</blockquote></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="build" id="build">
+  <div class="making">
+  <picture>
+    <source media="(max-width:760px)" srcset="img/making-phone-780.webp 780w, img/making-phone-1080.webp 1080w" sizes="100vw" width="1080" height="1350">
+    <img src="img/making-2200.webp" srcset="img/making-1280.webp 1280w, img/making-2200.webp 2200w" sizes="100vw" width="2200" height="1100" loading="lazy" alt="The making floor with every lamp on. Giant interface parts are being built by hand: a switch, a slider, a cursor, a window frame, among paint pots, saws and shavings.">
+  </picture>
+  <div class="words">
+    <h2>Build every part and every state</h2>
+    <p>That includes the empty list, the slow connection and the failed save. The plugin can make pictures too: its own Blender script rendered this house.</p>
+  </div>
+  </div>
+  <div class="stairs">
+  <div class="flight">
+    <picture>
+      <source media="(max-width:1100px)" srcset="img/stairs-phone-780.webp 780w, img/stairs-phone-1080.webp 1080w" sizes="(max-width:760px) 100vw, 56vw" width="1080" height="1600">
+      <img src="img/stairs-1920.webp" srcset="img/stairs-1280.webp 1280w, img/stairs-1920.webp 1920w" sizes="100vw" width="1920" height="1200" loading="lazy" alt="A wooden staircase against a green wall. Each of its eleven steps holds a small model: a browser window, a bar chart, an envelope, a laptop, a phone and others.">
+    </picture>
+    <ol class="steps" data-handmade-ignore="ink on the paper labels of a picture, measured on its pixels"><li><span>Websites</span></li><li><span>Web apps</span></li><li><span>Dashboards</span></li><li><span>AI features</span></li><li><span>Email</span></li><li><span>Mac</span></li><li><span>iPhone and iPad</span></li><li><span>Android</span></li><li><span>Windows</span></li><li><span>Linux</span></li><li><span>Command line</span></li></ol>
+  </div>
+  <div class="words">
+    <h3>Follow each platform’s own habits</h3>
+    <p>People expect a menu bar on a Mac, a Back gesture on Android and a useful exit code from a command. The plugin’s <!--n:guides-->39<!--/n--> guides spell this out for the agent, so you don’t have to.</p>
+  </div>
+  </div>
+</section>
+
+<section class="testing" id="check">
+  <picture>
+    <source media="(max-width:760px)" srcset="img/testing-phone-780.webp 780w, img/testing-phone-1080.webp 1080w" sizes="100vw" width="1080" height="1350">
+    <img src="img/testing-1920.webp" srcset="img/testing-1280.webp 1280w, img/testing-1920.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" alt="The testing room, tiled and brightly lit. A window and a phone stand under a lamp beside a long ruler marked 320, 390, 768 and 1280.">
+  </picture>
+  <div class="words">
+    <h2>Check it with fresh eyes</h2>
+    <p>An agent that didn’t build it does the review. A scanner with <!--n:rules-->83<!--/n--> rules reads the code, and a script opens the page in your own browser at the four widths marked on the ruler.</p>
+  </div>
+</section>
+
+<section class="real" id="real">
+  <div class="wall">
+    <picture>
+      <source media="(max-width:760px)" srcset="img/evidence-phone-780.webp 780w, img/evidence-phone-1080.webp 1080w" sizes="100vw" width="1080" height="1700">
+      <img src="img/evidence-1920.webp" srcset="img/evidence-1280.webp 1280w, img/evidence-1920.webp 1920w" sizes="100vw" width="1920" height="1300" loading="lazy" alt="The wall of the testing room. Two prints of an app window hang side by side, next to a clipboard with a score sheet stamped 43 out of 100.">
+    </picture>
+    <div class="prints">
+      <div class="print"><img src="img/usehere-before.webp" width="920" height="285" loading="lazy" alt="Before: a bar in the app says that MacPeek Remote is in use on Office iMac and your Macs are paused here. Nothing says that the action failed."><svg viewBox="0 0 920 285" aria-hidden="true"><path d="M83 107c62-3 121-1 188-3 96-3 170 3 268 1 118-3 218-4 344-2-40 4-96 4-150 7-30 2-66 2-92 1"/></svg></div>
+      <div class="print"><img src="img/usehere-after.webp" width="920" height="285" loading="lazy" alt="After: the same bar says, Could not reach MacPeek. Check your connection and try again."></div>
+    </div>
+    <div class="caps" data-handmade-ignore="ink on the white border of a printed picture, measured on its pixels">
+      <p class="cap"><span><b>Before:</b> the action failed and this line stayed the same</span></p>
+      <p class="cap"><span><b>After:</b> the app says what went wrong and what to do</span></p>
+    </div>
+  </div>
+  <div class="words">
+    <h2>A released Mac app scored 43 out of 100</h2>
+    <p>MacPeek Remote comes from the same maker as Handmade. The review ran 40 checks on December 21, 2026. One problem, shown with sample data: without a connection, Use Here failed and nothing on screen said so.</p>
+    <p class="more"><a href="real-fixes.html">See the problems with pictures, and what is still open</a></p>
+  </div>
+</section>
+
+<section class="store" id="commands">
+  <div class="cabinet">
+  <div class="desk">
+    <div class="words">
+      <h2><!--n:commands-->15<!--/n--> commands, one for each job</h2>
+      <p>Asking in plain words works too. Correct the agent once, and <code>ux-learn</code> remembers it for next time.</p>
+    </div>
+  </div>
+  <div class="front">
+    <picture>
+      <source media="(max-width:1000px)" srcset="img/drawers-phone-780.webp 780w, img/drawers-phone-1080.webp 1080w" sizes="(max-width:760px) 100vw, 50vw" width="1080" height="1350">
+      <img src="img/drawers-1920.webp" srcset="img/drawers-1280.webp 1280w, img/drawers-1920.webp 1920w" sizes="100vw" width="1920" height="1280" loading="lazy" alt="A wooden cabinet with fifteen labelled drawers. A blank index card stands on it beside a lamp.">
+    </picture>
+    <div class="open" aria-hidden="true"></div>
+    <div class="card" aria-live="polite" data-handmade-ignore="ink on the card in a picture, measured on its pixels" hidden></div>
+    <noscript><p class="card" data-handmade-ignore="ink on the card in a picture, measured on its pixels">Choose a drawer to go to its command in the list below.</p></noscript>
+    <ol class="drawers" data-handmade-ignore="ink on the paper labels of a picture, measured on its pixels" aria-label="Commands, one to a drawer">
+      <li class="drawer"><a href="#ux-init">ux-init</a></li>
+      <li class="drawer"><a href="#ux-direct">ux-direct</a></li>
+      <li class="drawer"><a href="#ux-page">ux-page</a></li>
+      <li class="drawer"><a href="#ux-prototype">ux-prototype</a></li>
+      <li class="drawer"><a href="#ux-spec">ux-spec</a></li>
+      <li class="drawer"><a href="#ux-copy">ux-copy</a></li>
+      <li class="drawer"><a href="#ux-system">ux-system</a></li>
+      <li class="drawer"><a href="#slop-check">slop-check</a></li>
+      <li class="drawer"><a href="#ux-audit">ux-audit</a></li>
+      <li class="drawer"><a href="#ux-stress">ux-stress</a></li>
+      <li class="drawer"><a href="#ux-motion">ux-motion</a></li>
+      <li class="drawer"><a href="#ux-polish">ux-polish</a></li>
+      <li class="drawer"><a href="#ux-tune">ux-tune</a></li>
+      <li class="drawer"><a href="#ux-redesign">ux-redesign</a></li>
+      <li class="drawer"><a href="#ux-learn">ux-learn</a></li>
+    </ol>
+    <ol class="gdrawers" data-handmade-ignore="ink on the paper labels of a picture, measured on its pixels" aria-label="Commands in five drawers"><li><a href="#g-decide">Decide</a></li><li><a href="#g-plan">Plan and write</a></li><li><a href="#g-review">Check</a></li><li><a href="#g-improve">Improve</a></li><li><a href="#g-remember">Remember</a></li></ol>
+  </div>
+  </div>
+  <div class="index">
+    <div class="group" id="g-decide"><h3>Decide</h3><ul>
+      <li id="ux-init"><b class="cname" id="c-ux-init">/handmade:ux-init</b><p>Writes DESIGN.md for your project: its direction, colours, type and voice. Run it once and every later screen follows it.</p></li>
+      <li id="ux-direct"><b class="cname" id="c-ux-direct">/handmade:ux-direct</b><p>For when you don’t know what it should look like. It studies real references, finds an idea in your subject and recommends one direction.</p></li>
+      <li id="ux-page"><b class="cname" id="c-ux-page">/handmade:ux-page</b><p>Takes one page all the way to finished, built around a picture made for it. A reviewer who sees only screenshots judges the result.</p></li>
+      <li id="ux-prototype"><b class="cname" id="c-ux-prototype">/handmade:ux-prototype</b><p>Builds two or three working versions that differ on purpose, so you can choose by using them.</p></li>
+    </ul></div>
+    <div class="group" id="g-plan"><h3>Plan and write</h3><ul>
+      <li id="ux-spec"><b class="cname" id="c-ux-spec">/handmade:ux-spec</b><p>Plans a feature before any code: every action, how it answers, how you undo it and what happens when it fails.</p></li>
+      <li id="ux-copy"><b class="cname" id="c-ux-copy">/handmade:ux-copy</b><p>Writes or edits headlines, buttons, errors and emails from checked facts. It never makes up a number or a quote.</p></li>
+      <li id="ux-system"><b class="cname" id="c-ux-system">/handmade:ux-system</b><p>Finds the colours, sizes and components your code already uses, and shows where they have drifted apart.</p></li>
+    </ul></div>
+    <div class="group" id="g-review"><h3>Check</h3><ul>
+      <li id="slop-check"><b class="cname" id="c-slop-check">/handmade:slop-check</b><p>Checks only what you’ve just changed, before you commit it.</p></li>
+      <li id="ux-audit"><b class="cname" id="c-ux-audit">/handmade:ux-audit</b><p>An agent that didn’t build it reviews everything and lists the problems, worst first. It changes nothing.</p></li>
+      <li id="ux-stress"><b class="cname" id="c-ux-stress">/handmade:ux-stress</b><p>Fills a screen with very long names, empty lists and huge numbers, then reports what breaks.</p></li>
+      <li id="ux-motion"><b class="cname" id="c-ux-motion">/handmade:ux-motion</b><p>Reviews the animation: what should move at all, how fast, and what happens for people who turn motion off.</p></li>
+    </ul></div>
+    <div class="group" id="g-improve"><h3>Improve</h3><ul>
+      <li id="ux-polish"><b class="cname" id="c-ux-polish">/handmade:ux-polish</b><p>Fixes the problems you pick from a review with the smallest change that works, and checks each one.</p></li>
+      <li id="ux-tune"><b class="cname" id="c-ux-tune">/handmade:ux-tune</b><p>Makes a design bolder, quieter, denser or warmer without redesigning it.</p></li>
+      <li id="ux-redesign"><b class="cname" id="c-ux-redesign">/handmade:ux-redesign</b><p>Redesigns a page you already have. It lists every link, claim and feature first, then proves that none went missing.</p></li>
+    </ul></div>
+    <div class="group" id="g-remember"><h3>Remember</h3><ul>
+      <li id="ux-learn"><b class="cname" id="c-ux-learn">/handmade:ux-learn</b><p>Remembers a correction in your own words, with the date. The agent reads it the next time, so you don’t have to say it twice.</p></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="porch" id="install">
+  <div class="wall1">
+    <h2>Install Handmade</h2>
+    <p>Then start with something you’ve already made: run <code>/handmade:ux-audit</code> in its folder. It lists what to fix and changes nothing.</p>
+  </div>
+  <div class="facade">
+  <picture>
+    <source media="(max-width:1000px)" srcset="img/porch-phone-780.webp 780w, img/porch-phone-1080.webp 1080w" sizes="100vw" width="1080" height="1700">
+    <img src="img/porch-1920.webp" srcset="img/porch-1280.webp 1280w, img/porch-1920.webp 1920w" sizes="100vw" width="1920" height="1250" loading="lazy" alt="The front of the house at night. The door stands ajar and warm light falls on the step, beside three lit sign boards.">
+  </picture>
+  <div class="signs">
+    <div class="block">
+      <h3 data-handmade-ignore="ink on the enamel strip of a picture, measured on its pixels">In a Claude Code session</h3>
+      <div class="cmd"><pre id="c-session" tabindex="0"><code><span>/plugin marketplace add <span>mohitkap12-a11y/handmade</span></span>
+<span>/plugin install handmade@handmade</span></code></pre><button type="button" data-copy="c-session" aria-label="Copy the two Claude Code session commands">Copy</button></div>
+    </div>
+    <div class="block">
+      <h3 data-handmade-ignore="ink on the enamel strip of a picture, measured on its pixels">From a shell</h3>
+      <div class="cmd"><pre id="c-shell" tabindex="0"><code><span>claude plugin marketplace add <span>mohitkap12-a11y/handmade</span></span>
+<span>claude plugin install handmade@handmade</span></code></pre><button type="button" data-copy="c-shell" aria-label="Copy the two shell commands">Copy</button></div>
+    </div>
+    <div class="block">
+      <h3 data-handmade-ignore="ink on the enamel strip of a picture, measured on its pixels">Codex, Cursor and others</h3>
+      <div class="cmd"><pre id="c-npx" tabindex="0"><code><span>npx skills add https://github.com/<wbr><span>mohitkap12-a11y/handmade</span></span></code></pre><button type="button" data-copy="c-npx" aria-label="Copy the command for other agents">Copy</button></div>
+    </div>
+  </div>
+  </div>
+  <div class="needs">
+    <p>Codex, Cursor, Gemini CLI and others get the same guides, and you ask in plain words. The slash commands work only in Claude Code.</p>
+    <p>The scripts need Python 3.8 or later, and the picture script needs Blender too.</p>
+  </div>
+</section>
+</main>
+
+<footer class="street">
+    <p>Handmade <!--n:version-->2.0.0<!--/n-->, made by Mohit Kapoor in Bengaluru. The code is MIT and the guidance is CC BY 4.0. This site has no analytics and sets no cookies.</p>
+    <nav aria-label="Footer">
+      <a href="real-fixes.html">Real fixes</a>
+      <a href="docs/">Docs</a>
+      <a href="https://github.com/mohitkap12-a11y/handmade">GitHub</a>
+      <a href="https://github.com/mohitkap12-a11y/handmade/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="https://github.com/mohitkap12-a11y/handmade/issues">Issues</a>
+      <a href="https://github.com/mohitkap12-a11y/handmade/blob/main/PRIVACY.md">Privacy</a>
+    </nav>
+</footer>
+<div class="said" role="status" aria-live="polite"></div>
+<script src="site.js" defer></script>
+</body>
+</html>
