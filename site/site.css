@@ -254,7 +254,6 @@ mark::after{content:"";position:absolute;inset:-.28em -.5em -.24em;border:2.5px 
   .live .group.open{display:block}
   .group ul{gap:4px}
   .group li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:#f4e8cf;color:var(--ink);border-radius:3px;padding:.3rem .9rem .75rem}
-  .group .cname+p{margin-top:0}
   .group .cname{border-bottom:2px solid #b3261e;min-height:44px;display:flex;align-items:center}
   .group p{grid-column:1/-1;margin-top:.5rem;line-height:1.42}
   .index .copy.on{display:block;grid-area:1/2;border-bottom:2px solid #b3261e;padding-right:0}

@@ -72,7 +72,7 @@ pre { overflow-x: auto; line-height: 1.6; }
 .quiet { color: var(--quiet); }
 
 /* Header */
-.site-header { background: var(--night) url("../img/boards-night.webp") 0 0 / 900px auto; color: var(--cream); }
+.site-header { background: var(--night) url("../img/boards-night.webp") 50% 30% / max(100%, 900px) auto; color: var(--cream); }
 /* the sawn plywood edge of the house, as between its floors */
 .site-header::after { content: ""; display: block; height: 14px; background: url("../img/ply.webp") center / auto 100% repeat-x; }
 .site-header :focus-visible, .lead :focus-visible, .site-footer :focus-visible { outline-color: var(--lamp); }
@@ -226,7 +226,7 @@ tr:target > * { background: var(--lamp); color: #1A2A35; }
 tr:target :is(code, .args) { background: none; color: inherit; }
 
 /* Footer */
-.site-footer { background: var(--night) url("../img/boards-night.webp") 0 0 / 900px auto; color: var(--cream); }
+.site-footer { background: var(--night) url("../img/boards-night.webp") 50% 30% / max(100%, 900px) auto; color: var(--cream); }
 .footer-row { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s7); justify-content: space-between; padding-block: var(--s6) var(--s7); font-size: 16px; }
 .footer-row p { max-width: 32em; }
 .footer-row ul { display: flex; flex-wrap: wrap; column-gap: var(--s5); list-style: none; padding: 0; }
