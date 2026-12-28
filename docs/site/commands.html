@@ -1,0 +1,17 @@
+<!-- description: Every Handmade command, what to say instead of typing it, what it does and what it changes. -->
+<p class="intro">There are {{n:commands}} commands. You don’t have to learn them: ask in your own words and the agent follows the same steps.</p>
+{{commands}}
+<h2 id="agents">The three reviewers</h2>
+<p>Each starts with a clean slate, so the session that wrote the code doesn’t grade itself.</p>
+<ul>
+<li><code>@agent-handmade:ux-auditor</code> reads your code and reports. It has no tools for changing files.</li>
+<li><code>@agent-handmade:ux-verifier</code> runs the product and looks at it: pages at several widths, the keyboard, terminal output with and without colour, app windows. It asks before installing anything, and marks what it couldn’t run as skipped.</li>
+<li><code>@agent-handmade:ux-critic</code> sees only screenshots, mixed with those of real sites, and says which look made by a machine and why. It has never read your brief or your code.</li>
+</ul>
+<h2 id="levels">What the levels mean</h2>
+<table class="stack"><thead><tr><th scope="col">Level</th><th scope="col">Meaning</th><th scope="col">For example</th></tr></thead><tbody>
+<tr><th scope="row">P0</th><td>Breaks trust</td><td>Data lost, a delete with no way back, a silent failure, invented testimonials</td></tr>
+<tr><th scope="row">P1</th><td>Feels broken</td><td>No answer to a press, a missing empty or error state, text too faint to read</td></tr>
+<tr><th scope="row">P2</th><td>Generic, or wrong for the platform</td><td>Three or more tells of an AI-made page, web habits in a Mac app</td></tr>
+<tr><th scope="row">P3</th><td>Polish</td><td>Motion curves, spacing, a tell on its own</td></tr>
+</tbody></table>

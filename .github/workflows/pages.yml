@@ -22,8 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Handmade slop check on the site
-        run: python3 skills/handmade/scripts/ux_scan.py site --fail-on P1
+      # The two excluded pages quote the very things the scanner looks for
+      - name: Handmade scan of the site
+        run: python3 skills/handmade/scripts/ux_scan.py site --config docs/site/handmaderc.json --fail-on P1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

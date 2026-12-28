@@ -1,6 +1,28 @@
 # Changelog
 
-## Unreleased
+## 2.0.0
+Handmade now covers the whole job, from choosing a direction to checking the finished page. We read ten public design skills first and closed the gaps ([docs/coverage.md](docs/coverage.md)).
+
+**A page has to be made, not only cleaned up.** Four pages built with an earlier draft of this version passed every rule and still looked generated. The skill now asks for references that are open in front of you, one idea from the subject, one made picture that carries the page (`design/making.md`), a first screen that isn't the default skeleton, and a verdict from `ux-critic`, a reviewer who sees only screenshots mixed with real sites. `studio.py` is a small photo studio for Blender, `blind.py` shuffles the screenshots.
+
+**New commands:** `ux-page`, `ux-direct`, `ux-prototype`, `ux-redesign`, `ux-tune`, `ux-motion`, `ux-stress`, `ux-copy`, `ux-system`, `ux-learn`. `ux-audit` takes `--score`.
+
+**New guides:** the second wave of AI look with when each one is fine, motion, worst-case data, copywriting, scoring, finding a direction, making the picture, page shapes, type, colour and layout, pictures and brand pieces, design systems, research, websites on phones, dashboards, interfaces for AI features, Android. Five new examples.
+
+**Scanner**
+- 35 new rules: twenty-one tells of the AI look and one for three or more on a page, plus motion, phones, AI features, Android and headings.
+- `--sarif` and `--github` output, `--unused-ignores`, reasons on ignore comments, `keep` for a look you chose, `words` for ones you never use.
+- A media query such as `(min-width: 1000px)` is no longer reported as a fixed width.
+
+**`render_check.py`** opens the finished page in the browser you already have and measures it at four widths, in light and dark.
+
+**Changed advice:** things now ease out when they leave as well as when they arrive, and leave a little faster. Version 1 said ease in, which delays the answer to a press. Android's own exit curve is the exception.
+
+**Website:** redesigned, with docs pages built from the plugin's own files so they can't disagree with it.
+
+**If you update:** rule IDs from version 1 keep their meaning. If CI uses `--fail-on P2` or `P3`, new rules may report existing pages. Scores from version 1 and 2 use different checklists, so don't compare them.
+
+## 1.0.1 (website only)
 Website fixes from a Handmade review of the site itself:
 - Install command now sits in the first screen on 1280×720 laptops (smaller desktop h1, even hero columns, 18 px lede).
 - Button outlines meet 3:1 (new `--edge` token); Copy buttons have distinct names and announce the result; 44 px targets on touch screens.

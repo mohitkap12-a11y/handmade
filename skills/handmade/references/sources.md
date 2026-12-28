@@ -20,6 +20,28 @@ Handmade distills the following (paraphrased, with credit; no text copied). Agen
 - Nielsen Norman Group — response time limits & usability heuristics: https://www.nngroup.com/articles/ten-usability-heuristics/
 - Deceptive design patterns catalogue: https://www.deceptive.design
 
+- Material Design 3 and Android quality guidelines: https://m3.material.io and https://developer.android.com/design
+- Design Tokens Community Group format: https://www.designtokens.org
+- Nielsen Norman Group on five-user tests: https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/
+
+## Skills we read before writing version 2
+In December 2026 we read ten public design skills end to end to find what Handmade was missing. The guides here were then written fresh: no text, code, data or images were copied from any of them. The ideas that shaped a guide are credited below.
+
+| Project | Licence | What it taught us |
+|---|---|---|
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) (Emil Kowalski) | MIT | The frequency gate for motion, ease-out in both directions, interruption tests, worst-case data as a routine, learning from corrections |
+| [anthropics/skills, frontend-design](https://github.com/anthropics/skills) | Apache-2.0 | Naming today's clusters of default looks; plan, then review the plan against the generic |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Paul Bakaus) | Apache-2.0 | Checking the rendered page and not only the source; CI output formats; words for turning a design up or down |
+| [prathameshagrawal/design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop) | no licence file, ideas only | Saying when a pattern is fine; fixing the deepest layer first |
+| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | MIT | Building a page around the visitor's job; waivers on the record; an inventory before a redesign |
+| [agshinrajabov/no-slop-design](https://github.com/agshinrajabov/no-slop-design) | MIT | Research before drawing; levels of an existing design system; checking for your own habits |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | Copy tells of the newer kind, and how rules over-correct |
+| [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) | MIT | Looking at the neighbouring screen first; restraint in operational tools |
+| [flohoeller/affectui](https://github.com/flohoeller/affectui) | MIT | What people need to see while an agent works |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | How wide "design work" is: brand pieces, slides, icons, many stacks |
+
+What Handmade leaves to them on purpose is listed in [docs/coverage.md](../../../docs/coverage.md).
+
 ## Companion agent skills (install alongside if desired)
 | Skill | Why | Install |
 |---|---|---|

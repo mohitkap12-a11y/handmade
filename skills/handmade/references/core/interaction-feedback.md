@@ -22,7 +22,7 @@ Any action that can take > 100 ms MUST implement all of:
 - **Pessimistic** (wait for confirmation) for: payments, sending messages/emails, publishing, irreversible external effects, anything where showing success then failing would mislead.
 
 ## §3 Motion that explains, not decorates
-- Animate **state changes** so the eye can follow: rows inserting/removing, panels expanding, items moving. 150–250 ms, ease-out for entering, ease-in for leaving.
+- Animate **state changes** so the eye can follow: rows inserting/removing, panels expanding, items moving. 150–250 ms, ease-out both ways, with the exit about a quarter shorter. Android's own exit curve is the exception. Values, gates and interruption rules: `motion.md`.
 - Removal: collapse the row's height smoothly — never a hard jump that shifts everything under the pointer.
 - Respect Reduce Motion / `prefers-reduced-motion`: replace movement with cross-fades or instant changes.
 - Never animate for its own sake on things the user does 100×/day. No bounce on every click.

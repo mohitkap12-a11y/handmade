@@ -4,309 +4,172 @@
 
 # Handmade
 
-**UX that feels handmade, not generated.**
+**One design plugin for every interface your coding agent builds.**
 
-[![License: MIT](https://img.shields.io/badge/code-MIT-black.svg)](LICENSE)
-[![License: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-black.svg)](LICENSE-DOCS)
-[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D96B43.svg)](#install)
-![Version](https://img.shields.io/badge/version-1.0.0-black.svg)
+Handmade helps a coding agent choose a direction, write the words, build every state, and get its work reviewed by an agent that didn't write it. It covers websites, web apps, dashboards, AI features, email, Mac, iPhone, iPad, Android, Windows and Linux apps, command-line tools and terminal apps.
 
-Handmade is a Claude Code plugin that makes coding agents design and review user experience like a careful senior product designer. It covers macOS, iOS, Windows and Linux desktop apps, websites, web apps, email, and command-line tools. It adds skills, two subagents, a local scanner, and an eval suite, so agent-built software stops looking and behaving the same.
+It is a free Claude Code plugin: <!--n:skills-->16<!--/n--> skills, <!--n:agents-->3<!--/n--> reviewer agents, <!--n:guides-->39<!--/n--> guides, a source scanner with <!--n:rules-->83<!--/n--> rules, and a check that measures the finished page in your browser. The parts that aren't commands also work in Codex, Cursor, Gemini CLI and other agents that read skills.
 
-**Website:** https://mohitkap12-a11y.github.io/handmade/
-
-[Install](#install) · [Quick start](#quick-start) · [Commands](#commands) · [Agents](#agents) · [Scanner](#scanner) · [How it works](#how-it-works) · [FAQ](#faq)
-
----
+[Website](https://mohitkap12-a11y.github.io/handmade/) · [Docs](https://mohitkap12-a11y.github.io/handmade/docs/) · [Changelog](CHANGELOG.md)
 
 ## Why
 
-Agent-written interfaces tend to fail in the same ways:
+Interfaces written by agents fail in three ways:
 
-- **They look generic:** purple gradients, emoji bullets, three identical feature cards, "Supercharge your workflow".
-- **They feel broken:** a Delete button that hangs for two seconds with no feedback, errors swallowed silently, no undo, no empty or error states.
-- **They ignore the platform:** iOS idioms in Mac apps, web habits in Electron, CLIs that print stack traces to stdout and exit 0.
+- **Nobody chose them.** First it was purple gradients and emoji. Now it is cream paper, a serif headline with one italic word, a small label above every heading and three equal cards. Both are what you get when no one decided anything.
+- **They break when you use them.** Delete hangs with no answer. Errors disappear. A long name pushes the button off the screen.
+- **They ignore where they are.** A Mac app that behaves like a phone, a command that fails and exits 0.
 
-Handmade gives the agent specific rules, real examples, and a project-level design direction. It also separates building from reviewing, so the agent that wrote the code doesn't grade it.
+Handmade gives the agent rules, examples and a written direction for your product. Then it separates building from reviewing.
 
 ## Install
 
-### Claude Code
-From inside a session:
+In a Claude Code session:
 ```text
 /plugin marketplace add mohitkap12-a11y/handmade
 /plugin install handmade@handmade
 ```
-Or from your shell:
+From your shell:
 ```bash
 claude plugin marketplace add mohitkap12-a11y/handmade
 claude plugin install handmade@handmade
 ```
-Update later with `claude plugin update handmade@handmade`.
-
-### Claude (claude.ai, desktop app, Cowork)
-Once the plugin is listed in Anthropic's directory, add it from **Customize › Plugins › Discover**, or run `/plugin directory` in Claude Code. A directory install also syncs to Claude Code.
-
-### Other coding agents (Codex, Cursor, Gemini CLI, OpenCode, Amp)
+In Codex, Cursor, Gemini CLI and others:
 ```bash
 npx skills add https://github.com/mohitkap12-a11y/handmade
 ```
-Or copy `skills/handmade/` into your agent's skills folder. Agents that read `AGENTS.md` can use the root [`AGENTS.md`](AGENTS.md).
+Agents that read `AGENTS.md` can start from the one in this repository.
 
-**Requirements:** Python 3.8+ for the scanner (standard library only). Everything else is Markdown.
+You need Python 3.8 or later for the two scripts, which use only the standard library. The page check also needs Chrome, Edge, Chromium or Brave. Everything else is Markdown.
 
 ## Quick start
 
 ```text
-/handmade:ux-init                 # 1. Write DESIGN.md: your product's direction, tokens, voice
-"Add a delete action to the snippet list"   # 2. Build as usual; the handmade skill loads automatically
-/handmade:slop-check              # 3. Check what you just changed
-/handmade:ux-audit                # 4. Full review by a fresh-eyes agent
-/handmade:ux-polish C5 W4         # 5. Fix the issues you pick
+/handmade:ux-init                          writes DESIGN.md, your product's direction
+"Add a delete action to the snippet list"  build as usual, the guides load by themselves
+/handmade:slop-check                       checks what you just changed
+/handmade:ux-audit                         full review by an agent with fresh eyes
+/handmade:ux-polish C5 W4                  fixes the issues you pick
 ```
-
-## What's included
-
-| Component | Type | How to use it | What it does |
-|---|---|---|---|
-| `handmade` | Skill (auto) | Loads by itself when you build or review UI. Manual: `/handmade:handmade` | Core rules, surface guides, examples, templates |
-| `ux-init` | Command | `/handmade:ux-init [notes]` | Creates or updates the project's `DESIGN.md` |
-| `ux-spec` | Command | `/handmade:ux-spec <feature>` | Plans a feature's UX before any code |
-| `ux-audit` | Command | `/handmade:ux-audit [paths \| diff [base]] [--verify]` | Full review via `ux-auditor`, optionally `ux-verifier` |
-| `slop-check` | Command (also auto) | `/handmade:slop-check [base]` | Fast check of the current git diff only |
-| `ux-polish` | Command | `/handmade:ux-polish <IDs or description>` | Fixes chosen issues with minimal diffs, then verifies |
-| `ux-auditor` | Subagent | `@agent-handmade:ux-auditor`, or via `/handmade:ux-audit` | Read-only reviewer with fresh context |
-| `ux-verifier` | Subagent | `@agent-handmade:ux-verifier`, or `/handmade:ux-audit --verify` | Runs the product and checks the real result |
-| `ux_scan.py` | Script | `python3 skills/handmade/scripts/ux_scan.py .` | Local lead finder: 48 rules, JSON, diff mode |
 
 ## Commands
 
-### `/handmade:ux-init` — set the design direction
-Reads your README, CSS, Tailwind config, asset catalog colors and current UI. Asks up to six short questions, then writes `DESIGN.md` at the repo root. It records:
-- product, audience and surfaces
-- personality: three words it is, three it isn't
-- references: which products to borrow from, and what to take from each
-- light and dark color tokens with checked contrast; type, spacing and motion scales
-- voice and copy rules, a glossary (one word per concept), and a signature detail
-- undo and confirm commitments, plus do/don't rules
+You can also just say it. The agent follows the same steps.
 
-The `handmade` skill reads `DESIGN.md` before every UI task. This is the main defence against generic output.
+| Command | Or say | What it does | What it changes |
+|---|---|---|---|
+| **Decide** | | | |
+| `/handmade:ux-init` | "set up the design direction" | Asks up to six questions and writes the direction down | Writes `DESIGN.md` |
+| `/handmade:ux-direct` | "what should this look like?" | Opens real references, finds ideas in the subject, recommends one with the thing to make for it | `DESIGN.md`, after you pick |
+| `/handmade:ux-page` | "make me a home page that doesn't look like AI" | One idea, one made picture, one finished page, judged by a reviewer who sees only the screenshots | The page and `DESIGN.md` |
+| `/handmade:ux-prototype` | "show me a few options" | Two or three working versions behind a switcher | Temporary files |
+| **Plan and write** | | | |
+| `/handmade:ux-spec` | "plan this feature" | Every action, state, failure and the real words, before code | Nothing |
+| `/handmade:ux-copy` | "write or fix the words" | Copy from checked facts, in your product's voice | The text you named |
+| `/handmade:ux-system` | "sort out our tokens" | Audit, extract, export or adopt a design system, or write a handoff | After you agree the names |
+| **Build** | | | |
+| `handmade` | anything people see or type | Loads the guides and examples for the platform | What you asked for |
+| **Check** | | | |
+| `/handmade:slop-check` | "check what I just changed" | Reads only the changed lines | Nothing until you say so |
+| `/handmade:ux-audit` | "review the whole thing" | Ranked report. `--verify` runs the product, `--score` gives a number | Nothing |
+| `/handmade:ux-stress` | "what if the name is really long?" | Worst-case data, and what breaks | With `--fix` or a yes |
+| `/handmade:ux-motion` | "this animation feels off" | Review, add, fix, remove or name motion | In add, fix and remove |
+| **Improve** | | | |
+| `/handmade:ux-polish` | "fix C5 and W4" | The issues you pick, smallest change first | Those issues |
+| `/handmade:ux-tune` | "make it pop", "make it calmer" | One quality up or down | The place you named |
+| `/handmade:ux-redesign` | "redesign this page" | Inventory first, then proof that nothing went missing | The pages in scope |
+| **Remember** | | | |
+| `/handmade:ux-learn` | "never do that again" | Turns a correction into a dated rule | A line in `DESIGN.md`, after a yes |
 
-### `/handmade:ux-spec <feature>`
-Writes a UX spec before coding, using `templates/ux-spec.md`. It covers every action with its latency class, the pending, success, failure and cancel behavior, undo or confirm, every state (loading, empty, error, offline, permission, overflow), the keyboard path, platform conventions, and **the final copy**. You approve it, then the agent builds it.
+## The reviewers
 
-### `/handmade:ux-audit [scope] [--verify]`
-1. Runs the scanner for leads.
-2. Delegates the review to `ux-auditor`, which runs in a fresh context.
-3. With `--verify`, also delegates to `ux-verifier` to run the product.
-4. Returns a report sorted from P0 to P3 and asks which issues to fix.
+| Agent | What it does | Can it change files? |
+|---|---|---|
+| `@agent-handmade:ux-critic` | Sees only screenshots, mixed with real sites, and says which look machine-made and why | No |
+| `@agent-handmade:ux-auditor` | Reads your code with fresh eyes and reports, P0 to P3, with the file, the line and the fix | No |
+| `@agent-handmade:ux-verifier` | Runs the product: pages at several widths, keyboard, terminal output, app windows | Only its own evidence, in `./.handmade/verify/` |
 
-Scope can be the whole repo (the default), specific paths, or `diff [base]`.
+The verifier asks before installing anything. What it couldn't run is marked skipped.
 
-### `/handmade:slop-check [base]`
-Checks only changed lines: generic copy and visuals, missing feedback or undo, missing states, accessibility misses, CLI etiquette. Claude may also run it on its own after building UI. The output is a compact list, `[P1] file:line — problem → fix`.
+| Level | Meaning | For example |
+|---|---|---|
+| P0 | Breaks trust | Lost data, a delete with no way back, a silent failure, invented testimonials |
+| P1 | Feels broken | No answer to a press, a missing error state, text too faint to read |
+| P2 | Generic, or wrong for the platform | Three or more tells of an AI-made page, web habits in a Mac app |
+| P3 | Polish | Spacing, motion curves, a tell on its own |
 
-### `/handmade:ux-polish <issues>`
-Fixes issues by ID (`C5 W4`) or by description, in your codebase's existing style. It verifies each fix (slow path, failure path, keyboard, appearance) and ends with a table of what changed and how it was checked.
+The [checklist](skills/handmade/references/review-checklist.md) has <!--n:checks-->167<!--/n--> checks. Reviews use the sections that fit.
 
-### Example finding
-```text
-### [P1] Delete button hangs with no feedback  `C5`
-- Where: Sources/Items/ItemRow.swift:142 (`delete()`)
-- User experiences: clicks Delete → nothing for ~1.5 s → row vanishes abruptly; failures are silent.
-- Rule: core/interaction-feedback.md §2, §4
-- Fix: optimistic removal with animation, register undo (⌘Z), restore + inline error on failure, block re-entry.
-- Effort: S
+## The two scripts
+
+**The scanner** reads source files and lists leads. It is often right and sometimes wrong, so open the code first.
+```bash
+python3 skills/handmade/scripts/ux_scan.py .                 # everything
+python3 skills/handmade/scripts/ux_scan.py . --diff main     # only changed lines
+python3 skills/handmade/scripts/ux_scan.py . --fail-on P1    # exit 1 for CI
+python3 skills/handmade/scripts/ux_scan.py . --sarif         # or --json, or --github
 ```
 
-## Agents
+**The page check** opens the finished page at 320, 390, 768 and 1280 pixels, in light and dark, and measures it: sideways scrolling, contrast, tap targets, cut-off text, content that never appears, jumping layout, focus rings, reduced motion.
+```bash
+python3 skills/handmade/scripts/render_check.py site/
+python3 skills/handmade/scripts/render_check.py http://localhost:3000 --stress --out shots/
+```
 
-| Agent | Invoke | Tools | Changes files? | Use it when |
-|---|---|---|---|---|
-| `ux-auditor` | `@agent-handmade:ux-auditor review src/settings` | Read, Glob, Grep, Bash (read-only use) | No. Write and Edit are disabled | You want an unbiased review, especially of code this session wrote |
-| `ux-verifier` | `@agent-handmade:ux-verifier check the signup page` | Read, Glob, Grep, Bash | Only temporary evidence in `./.handmade/verify/` | You want proof: screenshots, axe, Lighthouse, TTY and non-TTY runs, simulator captures |
+Options, settings and a GitHub Actions example are in [Checks and CI](https://mohitkap12-a11y.github.io/handmade/docs/checks.html). All rules are in [docs/scanner-rules.md](docs/scanner-rules.md).
 
-**What `ux-verifier` checks**
+To hide one finding, write `handmade-ignore: C5 -- why` in a comment on that line or the one above. To keep a look on purpose, say so once in `.handmaderc.json`:
+```json
+{ "keep": { "A1": "cream and oxblood since 1974" }, "disable": ["C11"], "exclude": ["legacy/"], "words": ["leverage"] }
+```
 
-| Surface | Checks |
-|---|---|
-| Web and Electron | screenshots at 320/768/1280/1920 px in light and dark; reduced motion; keyboard focus; axe; Lighthouse; throttled network |
-| CLI | `--help`, typos, exit codes, stdout vs stderr, `\| cat` (non-TTY), `NO_COLOR=1`, `--json` validity, Ctrl-C cleanup |
-| TUI | 80×24 and 60×12 runs in tmux, terminal restored after kill |
-| macOS and iOS | builds, window and simulator screenshots, largest Dynamic Type |
-
-The verifier uses tools already installed in your project and **asks before installing anything** or changing system settings. If it can't run a check, it marks the check skipped. It never reports a pass without evidence.
-
-## The `handmade` skill
-
-Claude loads it automatically for any task that touches something users see or type into. It works in three steps:
-
-1. **Direction:** read `DESIGN.md`. If there isn't one, propose a provisional direction and suggest `/handmade:ux-init`.
-2. **Detect and load:** find the surfaces in the repo and load only the guides they need.
-3. **Mode:** **Build** writes the UX spec, builds, then self-audits the changes. **Audit** scans, reviews against the checklist, and reports. **Polish** fixes the chosen issues.
-
-### Coverage
+## What it knows
 
 | Area | Guides |
 |---|---|
-| Core (always loaded) | principles and latency budget, async-action contract, destructive actions and undo, states and copy, accessibility, anti-slop |
-| macOS | menus and shortcuts, windows, full-screen, Settings, SwiftUI patterns for macOS 14+ (Liquid Glass gated to 26), menu bar apps, Electron/Tauri |
-| iOS / iPadOS | navigation, Dynamic Type, touch targets, haptics, permissions, iPad multitasking |
-| Windows / Linux | Fluent, High Contrast, Snap Layouts, DPI, installers; GNOME/KDE HIGs, Wayland, Flatpak |
-| Web | web apps and forms, product and landing sites, docs sites (Diátaxis), email, charts and dashboards |
-| Terminal | CLI (help, flags, output, errors, config, cross-platform) and TUI (keys, rendering, restore) |
-| Flows | onboarding, paywalls and pricing (dark patterns are P0), i18n and RTL |
-| Taste | real products to study per surface, and what to borrow from each |
+| Every surface | principles, async and undo, states and wording, accessibility, both waves of AI look, motion, worst-case data, copywriting, scoring |
+| Design | finding a direction, page shapes, type, colour and layout, pictures, icons, brand pieces and slides, design systems, research |
+| Web | web apps, phones, dashboards, AI features, product sites, docs, charts, email |
+| Apps | macOS (conventions, SwiftUI, menu bar, Electron and Tauri), iPhone and iPad, Android, Windows, Linux |
+| Terminal | command-line tools, full-screen terminal apps |
+| Flows | onboarding, pricing and paywalls, languages and right to left |
 
-### Examples
-`skills/handmade/examples/` holds bad → good pairs that the agent imitates: Mac row delete with ⌘Z, menu bar popover, iOS onboarding, landing hero, pricing table, empty and error states, CLI error, CLI help, TUI footer and safe exit.
+There are also <!--n:examples-->14<!--/n--> [worked examples](skills/handmade/examples/), each a bad version, what a person would run into, and a good one.
 
-## How it works
-
-```mermaid
-flowchart LR
-  A["/handmade:ux-init"] --> D[(DESIGN.md)]
-  D --> B["Build with the handmade skill"]
-  S["/handmade:ux-spec"] --> B
-  B --> C["/handmade:slop-check<br/>(diff)"]
-  C --> E["/handmade:ux-audit"]
-  E --> F["ux-auditor<br/>fresh context, read-only"]
-  E --> G["ux-verifier<br/>runs the product"]
-  F --> R[Report P0–P3]
-  G --> R
-  R --> P["/handmade:ux-polish"]
-  P --> C
-```
-
-**Severity**
-
-| Level | Meaning | Examples |
-|---|---|---|
-| P0 | Breaks trust | data loss, destructive action with no undo or confirm, frozen UI, silent failure, double-submit, CLI exits 0 on error, fabricated testimonials or stats |
-| P1 | Feels broken | no feedback on async actions, missing states, clipped layout, missing standard shortcut, inaccessible control, no `--help` |
-| P2 | Generic or non-native | web habits in a desktop app, slop visuals or copy, ignores dark mode or `NO_COLOR` |
-| P3 | Polish | motion, spacing rhythm, tooltips, copy tone |
-
-**Rule ID prefixes** (full list in [`review-checklist.md`](skills/handmade/references/review-checklist.md)): `C` core · `M` macOS · `MB` menu bar · `E` Electron/Tauri · `I` iOS · `D` Windows/Linux · `W` web · `F` flows · `EM` email · `DV` charts · `DS` docs · `T` CLI · `TU` TUI
-
-## Scanner
-
-`ux_scan.py` finds leads: likely issues worth a look. It is not a linter, so the agent or you confirm each one. Most UX problems can't be found with grep, which is why the agents exist.
-
-```bash
-python3 skills/handmade/scripts/ux_scan.py .                   # whole repo, human-readable
-python3 skills/handmade/scripts/ux_scan.py . --diff main       # only lines changed vs main (+ uncommitted)
-python3 skills/handmade/scripts/ux_scan.py . --json            # machine-readable
-python3 skills/handmade/scripts/ux_scan.py . --fail-on P1      # exit 1 if any P0/P1 lead (CI)
-python3 skills/handmade/scripts/ux_scan.py --list-rules
-```
-
-| Option | Description |
-|---|---|
-| `ROOT` | Directory to scan (default `.`) |
-| `--json` | JSON output: `rule`, `severity`, `surface`, `file`, `line`, `message`, `fix`, `snippet` |
-| `--diff [BASE]` | Only changed lines: vs `BASE` if given, plus staged, unstaged and untracked |
-| `--fail-on P0\|P1\|P2\|P3` | Exit 1 when a finding at or above that severity exists |
-| `--max-per-rule N` | Cap findings per rule (default 25) |
-| `--include-tests` | Also scan test files and folders (skipped by default) |
-| `--config PATH` | Config file (default `.handmaderc.json` in ROOT) |
-
-**Configuration** (`.handmaderc.json`):
-```json
-{ "disable": ["C11"], "exclude": ["Generated/", "legacy/"], "severity": { "M8": "P3" } }
-```
-**Suppress** a confirmed false positive with a `handmade-ignore: C5` comment, or a bare `handmade-ignore`, on the same line or the line above.
-
-**Exit codes:** `0` ran fine · `1` a finding at or above `--fail-on` · `2` bad arguments or path.
-
-All 48 rules are listed in [`docs/scanner-rules.md`](docs/scanner-rules.md).
-
-## Recipes
-
-| Goal | Do |
-|---|---|
-| Start a new product | `/handmade:ux-init`, then add `Before building UI, read DESIGN.md and use the handmade skill.` to your `CLAUDE.md` |
-| Build a feature well | `/handmade:ux-spec "export history as CSV"` → approve → build |
-| Check before committing | `/handmade:slop-check` |
-| Review an existing app | `/handmade:ux-audit --verify` |
-| Review a PR | `/handmade:ux-audit diff origin/main` |
-| Gate CI on serious issues | `python3 skills/handmade/scripts/ux_scan.py . --diff origin/main --fail-on P0` |
-| Automatic check after each turn | Add a Stop hook from [`docs/optional-hooks.md`](docs/optional-hooks.md) |
-
-## Where it runs
-
-| Component | Claude Code | Cowork | claude.ai chat |
-|---|---|---|---|
-| `handmade` skill | ✓ | ✓ | ✓ (applied when relevant) |
-| Commands (`/handmade:…`) | ✓ | ✓ | — |
-| Subagents (`ux-auditor`, `ux-verifier`) | ✓ | ✓ | — |
-| Scanner and verification | ✓ | ✓ (local sessions) | — |
+**What it leaves out on purpose:** theme catalogues, a component library, framework recipes, image generation, live editing in the browser. [Why, and what was compared](docs/coverage.md).
 
 ## What it runs
 
-Handmade ships **no hooks and no MCP servers**, so nothing runs unless you or Claude invoke it.
+Nothing by itself. There are no hooks, no servers and no telemetry. The scanner reads files and, with `--diff`, asks git what changed. The page check starts your browser with a temporary profile, serves the folder to your own computer while it runs, and closes both. See [PRIVACY.md](PRIVACY.md). If you want a check after every turn, [add a hook yourself](docs/optional-hooks.md).
 
-- `ux_scan.py` reads files locally, and runs read-only `git diff` and `git ls-files` in diff mode. It makes no network calls and writes nothing.
-- `ux-auditor` only reads. Write and Edit are disabled.
-- `ux-verifier` may build and run your project and use tools already installed in it. It asks before installing anything.
+## Measured
 
-There's no telemetry. See [PRIVACY.md](PRIVACY.md).
-
-## Benchmarks and evals
-
-| What | How | Result |
+| Test | Version 1 | Version 2 |
 |---|---|---|
-| Scanner, seeded fixtures | `python3 benchmarks/score.py` | 55/55 seeded issues found, 0 false positives* |
-| Scanner, real repos (Dec 2026, tests excluded) | `ux_scan.py <repo>` | GitHub CLI: 9 leads / 671 files · Maccy: 17 / 120 · taxonomy (Next.js): 16 / 150 |
-| Agent behavior, with vs without the plugin | `claude plugin eval .` | 10 cases. Run it with your own usage and share results in an issue |
+| Planted problems found, no false alarms | 55 of 55 | <!--n:found-->90<!--/n--> of <!--n:seeds-->90<!--/n--> |
+| AI-look samples from other projects, kept aside while writing the rules | 5 of 33 | 24 of 33 |
+| Pages people made before mid-2022, wrongly called AI-made | not tested for | 0 of 85 |
 
-\* The fixtures were written alongside the rules, so this is a regression test, not a claim about precision on your code.
+The first line only shows that nothing broke, because the problems were planted along with the rules. [How each test was run, and its limits](benchmarks/RESULTS.md).
 
-The eval cases cover audits (hanging delete, inaccessible form, iOS Dynamic Type, slop copy), builds (landing hero, menu bar popover, CLI error, CLI help, DESIGN.md), and one negative case: the skill must not load for unrelated questions. See [`evals/README.md`](evals/README.md).
+There are <!--n:evals-->17<!--/n--> cases for `claude plugin eval .`, which compares the agent with and without the plugin. They use your own Claude usage, and no results are published yet.
 
-## Repository layout
+## Common questions
 
-```text
-.claude-plugin/        plugin.json, marketplace.json, icon
-skills/
-  handmade/            master skill
-    SKILL.md
-    references/        core/ macos/ ios/ desktop/ web/ terminal/ flows/ taste/ + review-checklist.md, sources.md
-    examples/          bad → good pairs
-    templates/         DESIGN.md, ux-spec.md, report.md
-    scripts/ux_scan.py
-  ux-init/ ux-spec/ ux-audit/ slop-check/ ux-polish/
-agents/                ux-auditor.md, ux-verifier.md
-evals/                 claude plugin eval cases
-benchmarks/            scanner fixtures + score.py
-docs/                  scanner rules, optional hooks, publishing
-site/                  the GitHub Pages website (built with Handmade; see DESIGN.md)
-DESIGN.md              design direction for Handmade's own site and outputs
-AGENTS.md              entry point for non-Claude agents
-```
+**Will it change my app's look?** Not unless you ask. It follows your `DESIGN.md` and existing style. Brand, pricing and product questions come back to you.
 
-## FAQ
+**Does it slow down normal work?** The main skill loads only for work people see or type into, and opens only the guides that fit.
 
-**Will it change my app's look?** No. It follows your `DESIGN.md` and existing style, and it doesn't restyle unrelated screens. Product, brand and pricing questions go under **Needs decision** instead of being changed.
-
-**Does it slow down normal coding?** The main skill loads only for UI, copy and CLI-output work. Reference files load per surface, not all at once.
-
-**Does it work without Claude Code?** The skills follow the open Agent Skills format and work in any agent that supports skills. Subagents and slash commands need Claude Code or Cowork.
-
-**Is the scanner required?** No. It's a fast first pass. The guidance and agents work without it.
-
-**Can I add my own rules?** Yes. Add product rules to `DESIGN.md` (Do / Don't), and add scanner rules to `ux_scan.py` with a fixture in `benchmarks/`.
+**It flagged something I like.** Good. Keep it, and write down why, so nobody asks again.
 
 ## Contributing
 
-The most useful contributions are new bad → good examples, fixtures the scanner misses or wrongly flags, and eval cases. See [CONTRIBUTING.md](CONTRIBUTING.md).
+The most useful things to send are pages the scanner gets wrong, new examples, and eval cases. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Credits
+## Credits and licence
 
-Handmade paraphrases and builds on the Apple Human Interface Guidelines, Sindre Sorhus's HIG Extras, Mario Guzmán's Mac design guidelines, Vercel's Web Interface Guidelines, clig.dev, WCAG 2.2, Microsoft Fluent, the GNOME and KDE HIGs, Diátaxis, and Nielsen Norman Group research. Sources are listed in [`references/sources.md`](skills/handmade/references/sources.md). No text is copied.
+The guides are written fresh. They draw on the platform guidelines of Apple, Google, Microsoft, GNOME and KDE, WCAG, clig.dev, Vercel's interface guidelines, Nielsen Norman Group, and ten public design skills, all credited in [sources.md](skills/handmade/references/sources.md).
 
-## License
-
-Code (scanner, benchmarks, eval graders) is under the [MIT](LICENSE) license. Guidance (skills, references, examples, templates, agents, docs) is under [CC BY 4.0](LICENSE-DOCS).
+Code is [MIT](LICENSE). Guidance is [CC BY 4.0](LICENSE-DOCS). The website's typefaces, Solway and Spline Sans Mono, are under the [SIL Open Font License](site/fonts/OFL.txt).
 
 © 2026 Mohit Kapoor

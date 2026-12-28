@@ -1,0 +1,12 @@
+/* Near misses: each looks like a tell and has a job. None should be reported. */
+:root { --ground: #fff; --ink: #10222E; --flood: #0B5C8A; }
+body { background: var(--ground); color: var(--ink); font-family: "Atkinson Hyperlegible", system-ui, sans-serif; }
+.quote { border-left: 3px solid var(--flood); border-radius: 4px; }
+.feed { font-family: ui-monospace, monospace; }
+.menu { border: 1px solid #ccd5da; box-shadow: 0 12px 32px rgba(0,0,0,.18); transition: opacity .15s ease-out; }
+a:focus-visible { outline: 2px solid var(--flood); box-shadow: 0 0 0 4px #cfe6f3; }
+.spinner { width: 20px; height: 20px; border-radius: 50%; animation: turn 1s linear infinite; }
+@keyframes turn { to { transform: rotate(1turn); } }
+.panel { height: 100vh; height: 100dvh; }
+input { font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }

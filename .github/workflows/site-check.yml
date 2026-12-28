@@ -1,0 +1,54 @@
+name: Site check
+
+# Opens the website in a real browser at phone and desktop widths, next to the
+# version on main, and keeps the screenshots for 14 days.
+on:
+  push:
+    branches-ignore: [main]
+    paths: ["site/**", "skills/handmade/scripts/render_check.py", ".github/workflows/site-check.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: .before }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Measure this branch and main
+        run: |
+          check="python3 skills/handmade/scripts/render_check.py"
+          $check .before/site --base /handmade/ --out out/before --stress > out-before.txt 2>&1 & a=$!
+          $check site --base /handmade/ --out out/after --stress > out-after.txt 2>&1 & b=$!
+          wait $a || true; wait $b; code=$?
+          echo "::group::main"; cat out-before.txt; echo "::endgroup::"
+          cat out-after.txt
+          mv out-before.txt out-after.txt out/ || true
+          exit $code
+      - name: Press the buttons
+        run: python3 docs/click_site.py --out out/clicks
+      - name: Lighthouse, both versions
+        if: always()
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/lh" lighthouse@12.8.2 > /dev/null
+          python3 -m http.server 8101 --bind 127.0.0.1 --directory .before/site > /dev/null 2>&1 &
+          python3 -m http.server 8102 --bind 127.0.0.1 --directory site > /dev/null 2>&1 &
+          sleep 2; mkdir -p out/lighthouse
+          for v in before:8101 after:8102; do
+            for page in index.html real-fixes.html docs/index.html docs/rules.html; do
+              curl -sf -o /dev/null "http://127.0.0.1:${v#*:}/$page" || continue
+              "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" "http://127.0.0.1:${v#*:}/$page" --quiet --chrome-flags="--headless=new" \
+                --output=json --output-path="out/lighthouse/${v%:*}-${page//\//_}.json" || continue
+              python3 -c "import json,sys; d=json.load(open(sys.argv[1])); c=d['categories']; a=d['audits']; print(sys.argv[2], {k: round((v['score'] or 0)*100) for k, v in c.items()}, 'LCP', a['largest-contentful-paint']['displayValue'], 'CLS', a['cumulative-layout-shift']['displayValue'], 'TBT', a['total-blocking-time']['displayValue'], 'weight', a['total-byte-weight']['displayValue'], 'fails', [k for k, x in a.items() if x.get('score') == 0 and x.get('scoreDisplayMode') == 'binary'])" \
+                "out/lighthouse/${v%:*}-${page//\//_}.json" "${v%:*} $page"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: site-check, path: out, retention-days: 14 }

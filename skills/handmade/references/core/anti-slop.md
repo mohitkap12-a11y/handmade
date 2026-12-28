@@ -1,12 +1,14 @@
 # Anti-Slop Rules
 
-"AI slop" = output that is technically fine but generic, padded, decorative, and obviously made without a point of view. Users smell it instantly and trust the product less. Apply to every surface.
+"AI slop" = output that is technically fine but generic, padded, decorative, and obviously made without a point of view. Users notice it at once and trust the product less. Apply to every surface.
+
+This file is the first wave: what models do by default. `ai-tells.md` is the second: what they do once they've been told to avoid this. Read both before building anything visual.
 
 ## The test
 Before shipping any screen, page, or output, ask:
 1. **Could this be any product?** If you swap the logo and nothing feels wrong, it's slop.
 2. **Does every element earn its place?** Delete anything decorative that doesn't aid understanding or brand.
-3. **Would a senior designer at Apple / Linear / Stripe / Panic ship this?** If you have to squint, no.
+3. **Was it chosen?** Someone can say why this colour, this face, this layout, with a reason that belongs to this product. "It looks clean" isn't one.
 4. **Is every word doing work?** Read copy aloud; cut 30%.
 
 ## Visual slop — never by default

@@ -5,12 +5,12 @@
 # Replace the placeholder with your GitHub username (macOS sed shown)
 grep -rl mohitkap12-a11y . | xargs sed -i '' 's/mohitkap12-a11y/<your-username>/g'
 
-git init && git add -A && git commit -m "Handmade 1.0.0"
+git init && git add -A && git commit -m "First release"
 git branch -M main
 git remote add origin git@github.com:<your-username>/handmade.git
 git push -u origin main
 ```
-On GitHub, set the description to "UX that feels handmade, not generated. Anti-slop UX plugin for Claude Code and other coding agents." Add topics: `claude-code`, `claude-plugin`, `agent-skills`, `ux`, `design`, `accessibility`, `swiftui`, `cli`, `anti-slop`.
+On GitHub, set the description to "One design plugin for every interface your coding agent builds." Add topics: `claude-code`, `claude-plugin`, `agent-skills`, `ux`, `design`, `accessibility`, `swiftui`, `cli`, `anti-slop`.
 
 ## 2. Turn on the website (one-time)
 In the repo, open **Settings › Pages › Build and deployment** and set **Source** to **GitHub Actions**. Every push to `main` that changes `site/` then runs `.github/workflows/pages.yml`, which runs the Handmade scanner on the site and deploys it to `https://<your-username>.github.io/handmade/`. Run it by hand from **Actions › Deploy website › Run workflow**.
@@ -26,7 +26,7 @@ claude plugin eval . --tag smoke          # uses your Claude usage
 
 ## 4. Tag the release
 ```bash
-claude plugin tag --push                  # creates handmade--v1.0.0
+claude plugin tag --push                  # creates handmade--v<version>
 ```
 Create a GitHub Release with the CHANGELOG entry.
 
@@ -38,4 +38,5 @@ Create a GitHub Release with the CHANGELOG entry.
 ## 6. Every release
 - Bump `version` in `.claude-plugin/plugin.json` (users don't receive updates otherwise).
 - Add a CHANGELOG entry, then run `claude plugin validate . --strict` and `python3 benchmarks/score.py`.
-- After changing scanner rules: `python3 docs/gen_rules.py > docs/scanner-rules.md`.
+- Set the same version in `ux_scan.py` and `render_check.py`.
+- After changing a rule, command, guide or page: `python3 docs/build_site.py`. CI runs it with `--check`, which also fails on broken links, commands that don't exist and versions that differ.
