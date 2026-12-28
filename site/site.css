@@ -1,7 +1,10 @@
 @font-face{font-family:Solway;font-weight:400;font-display:swap;src:url(fonts/solway-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Solway;font-weight:700;font-display:swap;src:url(fonts/solway-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Spline Sans Mono";font-weight:500;font-display:swap;src:url(fonts/spline-sans-mono-latin-500-normal.woff2) format("woff2")}
-/* pack:start, written by work/pack.py */
+/* Same width as Solway while it loads, so nothing moves */
+@font-face{font-family:"Solway fallback";font-weight:400;src:local("Arial"),local("Liberation Sans");size-adjust:109.2%;ascent-override:87%;descent-override:22.9%;line-gap-override:0%}
+@font-face{font-family:"Solway fallback";font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:105.5%;ascent-override:90%;descent-override:23.7%;line-gap-override:0%}
+/* places of the words on each picture, as shares of it */
 :root{--hero-phone-top:#041221;--hero-phone-foot:#463831;--drawing-top:#46444a;--drawing-foot:#4f372c;--drawing-phone-top:#48474d;--drawing-phone-foot:#373332;--writing-top:#763802;--writing-foot:#562e17;--writing-phone-top:#874403;--writing-phone-foot:#140503;--making-top:#a08362;--making-foot:#4e2e14;--making-phone-top:#9c6f49;--making-phone-foot:#6c4223;--testing-top:#a69e98;--testing-foot:#e6ecee;--testing-phone-top:#cbc9c1;--testing-phone-foot:#e6ecee;--stairs-top:#2b5f3e;--stairs-foot:#613e19;--stairs-phone-top:#211305;--stairs-phone-foot:#9d6832;--evidence-top:#a6b6bd;--evidence-foot:#567f8d;--evidence-wall:#cbd7dc;--evidence-phone-top:#b3bfc3;--evidence-phone-foot:#2a434b;--evidence-phone-wall:#dee3e3;--evidence-phone-row:linear-gradient(90deg,#e3ebef 0%,#e4ecef 8%,#e0e8ec 17%,#c0ced5 42%,#b8c7ce 50%,#b0c0c8 58%,#a9bac2 67%,#a1b3bb 75%,#9aadb6 83%,#93a6af 92%,#8da2aa 100%);--drawers-top:#113324;--drawers-foot:#3b1601;--drawers-phone-top:#144436;--drawers-phone-foot:#361402;--drawers-phone-row:linear-gradient(90deg,#0d4036 0%,#0e4035 8%,#0c3c33 17%,#0f4136 25%,#124538 33%,#14483a 42%,#164939 50%,#194a39 58%,#194534 67%,#1b4431 75%,#174a38 83%,#144838 92%,#124636 100%);--porch-top:#12324e;--porch-foot:#292c37;--porch-phone-top:#2d4d68;--porch-phone-foot:#2b2f3b;}
 .drawer:nth-child(1){left:7.77%;top:43.78%;width:13.75%;height:4.91%}.drawer:nth-child(2){left:25.45%;top:43.78%;width:13.75%;height:4.91%}.drawer:nth-child(3){left:43.12%;top:43.78%;width:13.75%;height:4.91%}.drawer:nth-child(4){left:60.80%;top:43.78%;width:13.75%;height:4.91%}.drawer:nth-child(5){left:78.48%;top:43.78%;width:13.75%;height:4.91%}.drawer:nth-child(6){left:7.77%;top:62.11%;width:13.75%;height:4.91%}.drawer:nth-child(7){left:25.45%;top:62.11%;width:13.75%;height:4.91%}.drawer:nth-child(8){left:43.12%;top:62.11%;width:13.75%;height:4.91%}.drawer:nth-child(9){left:60.80%;top:62.11%;width:13.75%;height:4.91%}.drawer:nth-child(10){left:78.48%;top:62.11%;width:13.75%;height:4.91%}.drawer:nth-child(11){left:7.77%;top:80.44%;width:13.75%;height:4.91%}.drawer:nth-child(12){left:25.45%;top:80.44%;width:13.75%;height:4.91%}.drawer:nth-child(13){left:43.12%;top:80.44%;width:13.75%;height:4.91%}.drawer:nth-child(14){left:60.80%;top:80.44%;width:13.75%;height:4.91%}.drawer:nth-child(15){left:78.48%;top:80.44%;width:13.75%;height:4.91%}.o01{left:1.30%;top:34.06%;width:27.14%;height:47.73%}.drawer.out:nth-child(1){left:4.65%;top:48.08%;width:14.77%;height:5.28%}.o02{left:19.01%;top:34.06%;width:27.14%;height:47.73%}.drawer.out:nth-child(2){left:23.64%;top:48.08%;width:14.77%;height:5.28%}.o03{left:36.72%;top:34.06%;width:27.08%;height:47.73%}.drawer.out:nth-child(3){left:42.62%;top:48.08%;width:14.77%;height:5.28%}.o04{left:54.37%;top:34.06%;width:27.14%;height:47.73%}.drawer.out:nth-child(4){left:61.60%;top:48.08%;width:14.77%;height:5.28%}.o05{left:72.08%;top:34.06%;width:27.14%;height:47.73%}.drawer.out:nth-child(5){left:80.58%;top:48.08%;width:14.77%;height:5.28%}.o06{left:1.30%;top:52.42%;width:27.14%;height:47.58%}.drawer.out:nth-child(6){left:4.65%;top:67.76%;width:14.77%;height:5.27%}.o07{left:19.01%;top:52.42%;width:27.14%;height:47.58%}.drawer.out:nth-child(7){left:23.64%;top:67.76%;width:14.77%;height:5.27%}.o08{left:36.72%;top:52.42%;width:27.08%;height:47.58%}.drawer.out:nth-child(8){left:42.62%;top:67.76%;width:14.77%;height:5.27%}.o09{left:54.37%;top:52.42%;width:27.14%;height:47.58%}.drawer.out:nth-child(9){left:61.60%;top:67.76%;width:14.77%;height:5.27%}.o10{left:72.08%;top:52.42%;width:27.14%;height:47.58%}.drawer.out:nth-child(10){left:80.58%;top:67.76%;width:14.77%;height:5.27%}.o11{left:1.30%;top:70.78%;width:27.14%;height:29.22%}.drawer.out:nth-child(11){left:4.65%;top:87.44%;width:14.77%;height:5.28%}.o12{left:19.01%;top:70.78%;width:27.14%;height:29.22%}.drawer.out:nth-child(12){left:23.64%;top:87.44%;width:14.77%;height:5.28%}.o13{left:36.72%;top:70.78%;width:27.08%;height:29.22%}.drawer.out:nth-child(13){left:42.62%;top:87.44%;width:14.77%;height:5.28%}.o14{left:54.37%;top:70.78%;width:27.14%;height:29.22%}.drawer.out:nth-child(14){left:61.60%;top:87.44%;width:14.77%;height:5.28%}.o15{left:72.08%;top:70.78%;width:27.14%;height:29.22%}.drawer.out:nth-child(15){left:80.58%;top:87.44%;width:14.77%;height:5.28%}
 .steps li:nth-child(1){left:1.52%;top:42.29%;width:7.76%;height:4.62%}.steps li:nth-child(2){left:10.39%;top:47.41%;width:7.76%;height:4.62%}.steps li:nth-child(3){left:19.27%;top:52.53%;width:7.76%;height:4.62%}.steps li:nth-child(4){left:28.14%;top:57.64%;width:7.76%;height:4.62%}.steps li:nth-child(5){left:37.02%;top:62.76%;width:7.76%;height:4.62%}.steps li:nth-child(6){left:45.89%;top:67.88%;width:7.76%;height:4.62%}.steps li:nth-child(7){left:54.76%;top:73.00%;width:7.76%;height:4.62%}.steps li:nth-child(8){left:63.64%;top:78.12%;width:7.76%;height:4.61%}.steps li:nth-child(9){left:72.51%;top:83.24%;width:7.76%;height:4.61%}.steps li:nth-child(10){left:81.38%;top:88.36%;width:7.76%;height:4.62%}.steps li:nth-child(11){left:90.26%;top:93.47%;width:7.76%;height:4.62%}.print:nth-child(1){left:2.85%;top:43.69%;width:45.35%;height:20.75%}.print:nth-child(2){left:51.81%;top:43.69%;width:45.35%;height:20.75%}.cap:nth-child(1){left:2.85%;top:65.47%;width:45.34%;height:7.70%}.cap:nth-child(2){left:51.81%;top:65.47%;width:45.34%;height:7.70%}.card{left:43.22%;top:3.10%;width:33.17%;height:26.01%}
@@ -9,7 +12,6 @@
 @media (max-width:1100px){.steps li:nth-child(1){left:6.59%;top:12.52%;width:36.22%;height:2.97%}.steps li:nth-child(2){left:57.19%;top:12.52%;width:36.22%;height:2.97%}.steps li:nth-child(3){left:6.59%;top:29.23%;width:36.22%;height:2.97%}.steps li:nth-child(4){left:57.19%;top:29.23%;width:36.22%;height:2.97%}.steps li:nth-child(5){left:6.59%;top:45.95%;width:36.22%;height:2.97%}.steps li:nth-child(6){left:57.19%;top:45.95%;width:36.22%;height:2.97%}.steps li:nth-child(7){left:6.59%;top:62.66%;width:36.22%;height:2.97%}.steps li:nth-child(8){left:57.19%;top:62.66%;width:36.22%;height:2.97%}.steps li:nth-child(9){left:6.59%;top:79.37%;width:36.22%;height:2.97%}.steps li:nth-child(10){left:57.19%;top:79.37%;width:36.22%;height:2.97%}.steps li:nth-child(11){left:6.59%;top:96.08%;width:36.22%;height:2.97%}}
 @media (max-width:1000px){.gdrawers li:nth-child(1){left:26.32%;top:25.19%;width:47.36%;height:7.20%}.gdrawers li:nth-child(2){left:26.32%;top:39.81%;width:47.36%;height:7.20%}.gdrawers li:nth-child(3){left:26.32%;top:54.43%;width:47.36%;height:7.20%}.gdrawers li:nth-child(4){left:26.32%;top:69.05%;width:47.36%;height:7.20%}.gdrawers li:nth-child(5){left:26.32%;top:83.67%;width:47.36%;height:7.20%}.g01{left:0.00%;top:17.18%;width:100.00%;height:33.41%}.gdrawers li.out:nth-child(1){left:25.03%;top:28.21%;width:49.94%;height:7.60%}.g02{left:0.00%;top:31.85%;width:100.00%;height:33.33%}.gdrawers li.out:nth-child(2){left:25.03%;top:43.62%;width:49.94%;height:7.60%}.g03{left:0.00%;top:46.44%;width:100.00%;height:33.41%}.gdrawers li.out:nth-child(3){left:25.03%;top:59.04%;width:49.94%;height:7.60%}.g04{left:0.00%;top:61.11%;width:100.00%;height:33.33%}.gdrawers li.out:nth-child(4){left:25.03%;top:74.46%;width:49.94%;height:7.60%}.g05{left:0.00%;top:75.78%;width:100.00%;height:24.22%}.gdrawers li.out:nth-child(5){left:25.03%;top:89.88%;width:49.94%;height:7.60%}.block:nth-child(1) .cmd{left:3.73%;top:6.25%;width:86.51%;height:17.04%}.block:nth-child(1) h3{left:4.54%;top:1.69%;width:61.46%;height:3.19%}.block:nth-child(2) .cmd{left:3.73%;top:29.36%;width:86.51%;height:17.04%}.block:nth-child(2) h3{left:4.54%;top:24.77%;width:61.46%;height:3.19%}.block:nth-child(3) .cmd{left:3.73%;top:52.48%;width:86.51%;height:13.63%}.block:nth-child(3) h3{left:4.54%;top:47.86%;width:61.46%;height:3.19%}}
 @media (max-width:760px){.print:nth-child(1){left:4.69%;top:32.56%;width:90.63%;height:17.84%}.print:nth-child(2){left:4.69%;top:65.06%;width:90.63%;height:17.84%}.cap:nth-child(1){left:4.69%;top:51.14%;width:90.62%;height:8.50%}.cap:nth-child(2){left:4.69%;top:83.63%;width:90.62%;height:8.50%}}
-/* pack:end */
 :root{
   --u:max(1vw,10.25px);
   --cream:#f7eedc; --ink:#1a2a35; --lamp:#ffd08a;
@@ -19,7 +21,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:clamp(16px,1.05vw,21px);scroll-padding-top:2.9rem;overflow-x:clip;-webkit-text-size-adjust:100%}
-body{background:#0c2238;color:var(--cream);font:400 1.0625rem/1.55 Solway,Georgia,serif;overflow-x:clip}
+body{background:#0c2238;color:var(--cream);font:400 1.0625rem/1.55 Solway,"Solway fallback",Georgia,serif;overflow-x:clip}
 img,svg{display:block;max-width:100%}
 picture img{width:100%;height:auto}
 h1,h2,h3{font-weight:700;letter-spacing:-.016em;text-wrap:balance}
@@ -31,10 +33,10 @@ p{text-wrap:pretty}
 h2+p,h3+p{margin-top:.8em}
 a{overflow-wrap:anywhere;color:inherit;text-decoration-thickness:1px;text-underline-offset:.28em}
 a:hover{text-decoration-thickness:2px}
-code,pre,.index dt,.card h3,.drawer *{font-family:"Spline Sans Mono",ui-monospace,Menlo,monospace;font-weight:500;letter-spacing:-.01em}
+code,pre,.index h4,.card h3,.drawer *{font-family:"Spline Sans Mono",ui-monospace,Menlo,monospace;font-weight:500;letter-spacing:-.01em}
 p code{font-size:.94em;overflow-wrap:anywhere}
 :focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:3px}
-button{font:700 var(--small)/1 Solway,Georgia,serif;color:var(--lamp);background:none;border:0;cursor:pointer;display:none;min-height:44px;padding:0 .7em}
+button{font:700 var(--small)/1 Solway,"Solway fallback",Georgia,serif;color:var(--lamp);background:none;border:0;cursor:pointer;display:none;min-height:44px;padding:0 .7em}
 button.on{display:inline-block}
 button{max-width:100%;overflow-wrap:anywhere}
 .sign button{max-width:45%}
@@ -159,8 +161,8 @@ mark::after{content:"";position:absolute;inset:-.28em -.5em -.24em;border:2.5px 
 .store .card :focus-visible{outline-color:#b3261e}
 .index{padding:clamp(2.5rem,5vw,5rem) var(--side);columns:3;column-gap:clamp(24px,4vw,72px)}
 .group{break-inside:avoid;padding-bottom:2rem}
-.group dl{margin-top:.6rem;display:grid;gap:.8rem}
-.group dl div{scroll-margin-top:40vh}
+.group ul{list-style:none;margin-top:.6rem;display:grid;gap:.8rem}
+.group li{scroll-margin-top:40vh}
 .index .copy{display:none}
 @media (min-width:1001px){.live .index{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}}
 
@@ -244,15 +246,16 @@ mark::after{content:"";position:absolute;inset:-.28em -.5em -.24em;border:2.5px 
   .desk{background:var(--drawers-phone-row)}
   .card,.drawers,.open .wide{display:none}
   .gdrawers{display:block}
-  .gdrawers li>*{font:700 max(17px,1.1rem)/1 Solway,Georgia,serif}
+  .gdrawers li>*{font:700 max(17px,1.1rem)/1 Solway,"Solway fallback",Georgia,serif}
   .index{columns:1;padding:1rem 14px 2.6rem}
   .group h3{padding-left:6px}
   .live .group{display:none;padding:0}
   .live .group.open{display:block}
-  .group dl{gap:4px}
-  .group dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:#f4e8cf;color:var(--ink);border-radius:3px;padding:.3rem .9rem .75rem}
-  .group dt{border-bottom:2px solid #b3261e;min-height:44px;display:flex;align-items:center}
-  .group dd{grid-column:1/-1;margin-top:.5rem;line-height:1.42}
+  .group ul{gap:4px}
+  .group li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:#f4e8cf;color:var(--ink);border-radius:3px;padding:.3rem .9rem .75rem}
+  .group h4+p{margin-top:0}
+  .group h4{border-bottom:2px solid #b3261e;min-height:44px;display:flex;align-items:center}
+  .group p{grid-column:1/-1;margin-top:.5rem;line-height:1.42}
   .index .copy.on{display:block;grid-area:1/2;border-bottom:2px solid #b3261e;padding-right:0}
   .index :focus-visible{outline-color:#b3261e;outline-offset:-3px}
   /* the porch, taller */

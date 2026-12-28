@@ -126,7 +126,7 @@ def nob(t):
 
 
 def commands():
-    waits = [f"<code>{n}</code>" for _, names in MOMENTS for n in names if "disable-model-invocation" in SKILLS[n]]
+    waits = [f'<code class="name">{n}</code>' for _, names in MOMENTS for n in names if "disable-model-invocation" in SKILLS[n]]
     out = [f"<p>{' and '.join([', '.join(waits[:-1]), waits[-1]])} start only when you type the command. Claude can start the others when your request fits.</p>"]
     for moment, names in MOMENTS:
         rows = ""
@@ -221,6 +221,7 @@ def docs_page(name, title):
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/icon-64.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="preload" href="../fonts/solway-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/solway-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -302,7 +303,7 @@ def claims():
     for m in re.finditer(r"\]\((?!https?:|#|mailto:)([^)#\s]+)", texts["README.md"]):
         if not os.path.exists(path(m.group(1))):
             bad.append(f"README.md: broken link {m.group(1)}")
-    drawers = set(re.findall(r'<dt id="c-([\w-]+)"', texts["site/index.html"]))
+    drawers = set(re.findall(r'<h4 id="c-([\w-]+)"', texts["site/index.html"]))
     if drawers != set(SKILLS) - {"handmade"}:
         bad.append(f"site/index.html: commands differ from the plugin: {sorted(drawers ^ (set(SKILLS) - {'handmade'}))}")
     render = load("render_check", "skills", "handmade", "scripts", "render_check.py")

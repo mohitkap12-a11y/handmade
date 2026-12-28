@@ -104,7 +104,7 @@ try:
             seen = 0
             for n in range(1, 6):
                 p.click(f".gdrawers li:nth-child({n}) button", 700)
-                seen += p.js("[...document.querySelectorAll('.group.open dt')].filter(e => e.offsetHeight).length")
+                seen += p.js("[...document.querySelectorAll('.group.open h4')].filter(e => e.offsetHeight).length")
                 check(f"390: drawer {n} is the only one open", p.js("document.querySelectorAll('.group.open').length === 1 && document.querySelectorAll('.gdrawers .out').length === 1"))
             check("390: all 15 commands can be reached", seen == 15)
             p.click(".group.open .copy", 150)

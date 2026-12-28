@@ -20,6 +20,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/icon-64.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preload" href="fonts/solway-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/solway-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -184,31 +185,31 @@
   </div>
   </div>
   <div class="index">
-    <div class="group" id="g-decide"><h3>Decide</h3><dl>
-      <div id="ux-init"><dt id="c-ux-init">/handmade:ux-init</dt><dd>Writes DESIGN.md for your project: its direction, colours, type and voice. Run it once and every later screen follows it.</dd></div>
-      <div id="ux-direct"><dt id="c-ux-direct">/handmade:ux-direct</dt><dd>For when you don’t know what it should look like. It studies real references, finds an idea in your subject and recommends one direction.</dd></div>
-      <div id="ux-page"><dt id="c-ux-page">/handmade:ux-page</dt><dd>Takes one page all the way to finished, built around a picture made for it. A reviewer who sees only screenshots judges the result.</dd></div>
-      <div id="ux-prototype"><dt id="c-ux-prototype">/handmade:ux-prototype</dt><dd>Builds two or three working versions that differ on purpose, so you can choose by using them.</dd></div>
-    </dl></div>
-    <div class="group" id="g-plan"><h3>Plan and write</h3><dl>
-      <div id="ux-spec"><dt id="c-ux-spec">/handmade:ux-spec</dt><dd>Plans a feature before any code: every action, how it answers, how you undo it and what happens when it fails.</dd></div>
-      <div id="ux-copy"><dt id="c-ux-copy">/handmade:ux-copy</dt><dd>Writes or edits headlines, buttons, errors and emails from checked facts. It never makes up a number or a quote.</dd></div>
-      <div id="ux-system"><dt id="c-ux-system">/handmade:ux-system</dt><dd>Finds the colours, sizes and components your code already uses, and shows where they have drifted apart.</dd></div>
-    </dl></div>
-    <div class="group" id="g-review"><h3>Check</h3><dl>
-      <div id="slop-check"><dt id="c-slop-check">/handmade:slop-check</dt><dd>Checks only what you’ve just changed, before you commit it.</dd></div>
-      <div id="ux-audit"><dt id="c-ux-audit">/handmade:ux-audit</dt><dd>An agent that didn’t build it reviews everything and lists the problems, worst first. It changes nothing.</dd></div>
-      <div id="ux-stress"><dt id="c-ux-stress">/handmade:ux-stress</dt><dd>Fills a screen with very long names, empty lists and huge numbers, then reports what breaks.</dd></div>
-      <div id="ux-motion"><dt id="c-ux-motion">/handmade:ux-motion</dt><dd>Reviews the animation: what should move at all, how fast, and what happens for people who turn motion off.</dd></div>
-    </dl></div>
-    <div class="group" id="g-improve"><h3>Improve</h3><dl>
-      <div id="ux-polish"><dt id="c-ux-polish">/handmade:ux-polish</dt><dd>Fixes the problems you pick from a review with the smallest change that works, and checks each one.</dd></div>
-      <div id="ux-tune"><dt id="c-ux-tune">/handmade:ux-tune</dt><dd>Makes a design bolder, quieter, denser or warmer without redesigning it.</dd></div>
-      <div id="ux-redesign"><dt id="c-ux-redesign">/handmade:ux-redesign</dt><dd>Redesigns a page you already have. It lists every link, claim and feature first, then proves that none went missing.</dd></div>
-    </dl></div>
-    <div class="group" id="g-remember"><h3>Remember</h3><dl>
-      <div id="ux-learn"><dt id="c-ux-learn">/handmade:ux-learn</dt><dd>Remembers a correction in your own words, with the date. The agent reads it the next time, so you don’t have to say it twice.</dd></div>
-    </dl></div>
+    <div class="group" id="g-decide"><h3>Decide</h3><ul>
+      <li id="ux-init"><h4 id="c-ux-init">/handmade:ux-init</h4><p>Writes DESIGN.md for your project: its direction, colours, type and voice. Run it once and every later screen follows it.</p></li>
+      <li id="ux-direct"><h4 id="c-ux-direct">/handmade:ux-direct</h4><p>For when you don’t know what it should look like. It studies real references, finds an idea in your subject and recommends one direction.</p></li>
+      <li id="ux-page"><h4 id="c-ux-page">/handmade:ux-page</h4><p>Takes one page all the way to finished, built around a picture made for it. A reviewer who sees only screenshots judges the result.</p></li>
+      <li id="ux-prototype"><h4 id="c-ux-prototype">/handmade:ux-prototype</h4><p>Builds two or three working versions that differ on purpose, so you can choose by using them.</p></li>
+    </ul></div>
+    <div class="group" id="g-plan"><h3>Plan and write</h3><ul>
+      <li id="ux-spec"><h4 id="c-ux-spec">/handmade:ux-spec</h4><p>Plans a feature before any code: every action, how it answers, how you undo it and what happens when it fails.</p></li>
+      <li id="ux-copy"><h4 id="c-ux-copy">/handmade:ux-copy</h4><p>Writes or edits headlines, buttons, errors and emails from checked facts. It never makes up a number or a quote.</p></li>
+      <li id="ux-system"><h4 id="c-ux-system">/handmade:ux-system</h4><p>Finds the colours, sizes and components your code already uses, and shows where they have drifted apart.</p></li>
+    </ul></div>
+    <div class="group" id="g-review"><h3>Check</h3><ul>
+      <li id="slop-check"><h4 id="c-slop-check">/handmade:slop-check</h4><p>Checks only what you’ve just changed, before you commit it.</p></li>
+      <li id="ux-audit"><h4 id="c-ux-audit">/handmade:ux-audit</h4><p>An agent that didn’t build it reviews everything and lists the problems, worst first. It changes nothing.</p></li>
+      <li id="ux-stress"><h4 id="c-ux-stress">/handmade:ux-stress</h4><p>Fills a screen with very long names, empty lists and huge numbers, then reports what breaks.</p></li>
+      <li id="ux-motion"><h4 id="c-ux-motion">/handmade:ux-motion</h4><p>Reviews the animation: what should move at all, how fast, and what happens for people who turn motion off.</p></li>
+    </ul></div>
+    <div class="group" id="g-improve"><h3>Improve</h3><ul>
+      <li id="ux-polish"><h4 id="c-ux-polish">/handmade:ux-polish</h4><p>Fixes the problems you pick from a review with the smallest change that works, and checks each one.</p></li>
+      <li id="ux-tune"><h4 id="c-ux-tune">/handmade:ux-tune</h4><p>Makes a design bolder, quieter, denser or warmer without redesigning it.</p></li>
+      <li id="ux-redesign"><h4 id="c-ux-redesign">/handmade:ux-redesign</h4><p>Redesigns a page you already have. It lists every link, claim and feature first, then proves that none went missing.</p></li>
+    </ul></div>
+    <div class="group" id="g-remember"><h3>Remember</h3><ul>
+      <li id="ux-learn"><h4 id="c-ux-learn">/handmade:ux-learn</h4><p>Remembers a correction in your own words, with the date. The agent reads it the next time, so you don’t have to say it twice.</p></li>
+    </ul></div>
   </div>
 </section>
 

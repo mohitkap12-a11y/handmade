@@ -2,6 +2,9 @@
 @font-face { font-family: Solway; font-weight: 400; font-display: swap; src: url("../fonts/solway-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: Solway; font-weight: 700; font-display: swap; src: url("../fonts/solway-latin-700-normal.woff2") format("woff2"); }
 @font-face { font-family: "Spline Sans Mono"; font-weight: 500; font-display: swap; src: url("../fonts/spline-sans-mono-latin-500-normal.woff2") format("woff2"); }
+/* Same width as Solway while it loads, so nothing moves */
+@font-face{font-family:"Solway fallback";font-weight:400;src:local("Arial"),local("Liberation Sans");size-adjust:109.2%;ascent-override:87%;descent-override:22.9%;line-gap-override:0%}
+@font-face{font-family:"Solway fallback";font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:105.5%;ascent-override:90%;descent-override:23.7%;line-gap-override:0%}
 
 :root {
   /* the pale wall of the testing room */
@@ -20,7 +23,7 @@
   --dusk: #C6D1D9;
   --lamp: #FFD08A;
 
-  --text: Solway, Rockwell, "Roboto Slab", Georgia, serif;
+  --text: Solway, "Solway fallback", Georgia, serif;
   --code: "Spline Sans Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
@@ -57,7 +60,7 @@ a, button { overflow-wrap: anywhere; }
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 3px; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
-code, kbd, pre, samp { font-family: var(--code); font-size: 0.92em; }
+code, kbd, pre, samp { font-family: var(--code); font-weight: 500; font-size: 0.92em; }
 :not(pre) > code { background: var(--sheet); border-radius: 3px; padding: 0.08em 0.32em; overflow-wrap: anywhere; }
 kbd { display: inline-block; min-width: 1.7em; padding: 0 0.4em; border: 1px solid var(--edge); border-radius: 4px; text-align: center; line-height: 1.5; background: var(--ground); }
 pre { overflow-x: auto; line-height: 1.6; }
@@ -69,7 +72,7 @@ pre { overflow-x: auto; line-height: 1.6; }
 .quiet { color: var(--quiet); }
 
 /* Header */
-.site-header { background: var(--night) url("../img/boards-night.webp") center / cover; color: var(--cream); }
+.site-header { background: var(--night) url("../img/boards-night.webp") 0 0 / 900px auto; color: var(--cream); }
 /* the sawn plywood edge of the house, as between its floors */
 .site-header::after { content: ""; display: block; height: 14px; background: url("../img/ply.webp") center / auto 100% repeat-x; }
 .site-header :focus-visible, .lead :focus-visible, .site-footer :focus-visible { outline-color: var(--lamp); }
@@ -100,9 +103,7 @@ pre { overflow-x: auto; line-height: 1.6; }
 .copy:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 .copy:active { color: var(--cream); }
 @media (max-width: 560px) {
-  .cmd { flex-direction: column; }
   .cmd pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-  .cmd .copy { align-self: flex-start; }
 }
 
 /* Sections */
@@ -178,12 +179,14 @@ table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.
 th, td { text-align: left; vertical-align: top; padding: var(--s3) var(--s5) var(--s3) 0; border-bottom: 1px solid var(--line); }
 thead th { border-bottom: 2px solid var(--ink); font-size: 15px; }
 tbody th { font-weight: 700; }
-.stack th code { white-space: nowrap; }
+th code { font-weight: 500; }
+code.name { white-space: nowrap; }
+@media (min-width: 900px) { .stack th code { white-space: nowrap; } }
 @media (min-width: 641px) { .nob { white-space: nowrap; } }
 .args { font-weight: 400; font-size: 15px; color: var(--quiet); }
 @media (min-width: 641px) {
   .cmds, .rules, .tells { table-layout: fixed; } .cmds td, .rules td, .tells td, .tells th { overflow-wrap: anywhere; }
-  .rules th:nth-child(1) { width: 62px; } .rules th:nth-child(2) { width: 62px; } .tells tr > :nth-child(1) { width: 58px; }
+  .rules th:nth-child(1) { width: 62px; } .rules th:nth-child(2) { width: 78px; } .tells tr > :nth-child(1) { width: 58px; }
   .cmds th:nth-child(1) { width: 32%; } .cmds th:nth-child(2) { width: 19%; } .cmds th:nth-child(4) { width: 19%; } }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 caption { text-align: left; color: var(--quiet); font-size: 16px; padding-bottom: var(--s3); }
@@ -222,7 +225,7 @@ tr:target > * { background: var(--lamp); color: #1A2A35; }
 tr:target :is(code, .args) { background: none; color: inherit; }
 
 /* Footer */
-.site-footer { background: var(--night) url("../img/boards-night.webp") center / cover; color: var(--cream); }
+.site-footer { background: var(--night) url("../img/boards-night.webp") 0 0 / 900px auto; color: var(--cream); }
 .footer-row { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s7); justify-content: space-between; padding-block: var(--s6) var(--s7); font-size: 16px; }
 .footer-row p { max-width: 32em; }
 .footer-row ul { display: flex; flex-wrap: wrap; column-gap: var(--s5); list-style: none; padding: 0; }

@@ -33,11 +33,11 @@ async function pull(b) {
   all.forEach(k => { k.parentNode.classList.toggle('out', k === b); pictures.get(k)?.classList.toggle('on', k === b); });
 }
 function openDrawer(id) {
-  const item = document.getElementById(id), name = item.querySelector('dt').textContent;
+  const item = document.getElementById(id), name = item.querySelector('h4').textContent;
   card.innerHTML = '<p class="set"><span></span><button type="button" class="copy on">Copy</button></p><h3 id="c-card"></h3><p class="does"></p>';
   card.querySelector('span').textContent = item.closest('.group').querySelector('h3').textContent;
   card.querySelector('h3').textContent = name;
-  card.querySelector('.does').textContent = item.querySelector('dd').textContent;
+  card.querySelector('.does').textContent = item.querySelector('p').textContent;
   const c = card.querySelector('button'); c.dataset.copy = 'c-card'; c.setAttribute('aria-label', 'Copy ' + name);
   press(drawers, id);
 }
@@ -56,7 +56,7 @@ for (const b of sets) b.addEventListener('click', () => { openSet(b.dataset.id);
 // The first drawer opens when the cabinet comes near.
 const pullChosen = () => pull((small.matches ? sets : drawers).find(b => b.getAttribute('aria-pressed') === 'true'));
 new IntersectionObserver((e, me) => { if (e[0].isIntersecting) { me.disconnect(); pullChosen(); small.addEventListener('change', pullChosen); } }, { rootMargin: '600px' }).observe(store);
-for (const d of store.querySelectorAll('dt')) {
+for (const d of store.querySelectorAll('h4')) {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy'; b.dataset.copy = d.id; b.setAttribute('aria-label', 'Copy ' + d.textContent);
   d.parentNode.append(b);
